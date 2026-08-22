@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sovereign Timeline — Round Pound 1983–2015</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;600;700&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#edbc1d;--gold-dim:#a8872a;--gold-glow:#f5d76e;
+  --ink:#f0e6d2;--ink-dim:#9e9585;
+  --dark:#0a0a0c;--dark-warm:#12100e;--dark-panel:#1a1714;
+  --serif:'EB Garamond',Georgia,serif;
+  --display:'Cormorant Garamond','EB Garamond',Georgia,serif;
+}
+html{background:var(--dark)}
+body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x:hidden;line-height:1.7;-webkit-font-smoothing:antialiased}
+
+/* SCROLL PROGRESS */
+.scroll-progress{position:fixed;top:0;left:0;height:2px;background:var(--gold);z-index:1000;width:0%;box-shadow:0 0 12px rgba(237,188,29,.6)}
+
+/* YEAR NAV — floating year indicator */
+.year-nav{
+  position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:100;
+  display:flex;flex-direction:column;gap:3px;
+  opacity:.3;transition:opacity .4s;
+}
+.year-nav:hover{opacity:.9}
+.year-nav a{
+  display:block;width:3px;height:12px;background:var(--ink-dim);border-radius:2px;
+  transition:background .3s,height .3s,width .3s;text-decoration:none;
+}
+.year-nav a.active{background:var(--gold);height:20px;width:4px}
+@media(max-width:800px){.year-nav{display:none}}
+
+/* FLOATING PARTICLES */
+.particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.particle{
+  position:absolute;width:2px;height:2px;border-radius:50%;
+  background:var(--gold);opacity:0;
+  animation:float-particle linear infinite;
+}
+@keyframes float-particle{
+  0%{opacity:0;transform:translateY(100vh) scale(0)}
+  10%{opacity:.25}90%{opacity:.25}
+  100%{opacity:0;transform:translateY(-20vh) scale(1)}
+}
+
+/* HERO */
+.hero{
+  height:150vh;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 60%,#1a150e 0%,var(--dark) 70%);
+}
+.hero-coin-bg{
+  position:absolute;inset:-20%;
+  background-image:url('assets/coins/1389_back.webp');
+  background-size:60%;background-position:center 40%;background-repeat:no-repeat;
+  filter:blur(60px) brightness(.3) saturate(.6);opacity:.4;
+  will-change:transform;
+}
+.hero-content{
+  position:sticky;top:0;height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  will-change:transform,opacity;z-index:2;
+}
+.hero-coin-wrap{
+  position:relative;width:260px;height:260px;margin-bottom:48px;
+}
+.hero-coin{
+  width:100%;height:100%;border-radius:50%;object-fit:cover;
+  border:2px solid var(--gold);
+  box-shadow:0 0 80px rgba(237,188,29,.2),0 0 160px rgba(237,188,29,.05);
+  animation:hero-float 6s ease-in-out infinite;
+}
+@keyframes hero-float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-15px) rotate(2deg)}}
+.hero-coin-glow{
+  position:absolute;inset:-50px;border-radius:50%;
+  background:radial-gradient(circle,rgba(237,188,29,.12) 0%,transparent 70%);
+  animation:glow-pulse 4s ease-in-out infinite alternate;
+}
+@keyframes glow-pulse{from{transform:scale(.9);opacity:.5}to{transform:scale(1.3);opacity:1}}
+.hero h1{
+  font-family:var(--display);font-weight:300;font-size:clamp(2.8rem,7vw,5.5rem);
+  color:var(--gold);letter-spacing:.15em;text-transform:uppercase;
+  text-align:center;text-shadow:0 0 60px rgba(237,188,29,.2);
+}
+.hero .subtitle{
+  font-family:var(--serif);font-size:clamp(.85rem,1.8vw,1.1rem);
+  color:var(--ink-dim);letter-spacing:.3em;text-transform:uppercase;margin-top:16px;
+}
+.hero .scroll-cue{
+  position:absolute;bottom:15vh;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+}
+.scroll-cue span{font-size:.65rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold-dim)}
+.scroll-arrow{
+  width:20px;height:20px;border-right:1px solid var(--gold-dim);border-bottom:1px solid var(--gold-dim);
+  transform:rotate(45deg);animation:arrow-bob 2s ease-in-out infinite;
+}
+@keyframes arrow-bob{0%,100%{transform:rotate(45deg) translate(0,0);opacity:.4}50%{transform:rotate(45deg) translate(4px,4px);opacity:1}}
+
+/* SCENE */
+.scene{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  padding:10vh 24px;overflow:hidden;
+}
+
+/* SCENE BACKGROUND — blurred coin image */
+.scene-bg{
+  position:absolute;inset:-10%;z-index:0;
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  filter:blur(50px) brightness(.2) saturate(.5);
+  opacity:0;transition:opacity 1.5s ease;
+  will-change:opacity;
+}
+.scene.in-view .scene-bg{opacity:.35}
+
+/* CHAPTER SCENES */
+.scene-chapter{min-height:100vh;flex-direction:column;text-align:center;padding:0 24px}
+.scene-chapter .chapter-num{
+  font-family:var(--display);font-size:.7rem;letter-spacing:.5em;
+  text-transform:uppercase;color:var(--gold-dim);margin-bottom:12px;
+  opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s ease;z-index:1;
+}
+.scene-chapter .chapter-title{
+  font-family:var(--display);font-weight:300;font-size:clamp(2.2rem,5.5vw,4.5rem);
+  color:var(--gold);letter-spacing:.1em;
+  opacity:0;transform:translateY(40px);transition:opacity 1.2s ease .1s,transform 1.2s ease .1s;
+  text-shadow:0 0 40px rgba(237,188,29,.15);z-index:1;
+}
+.scene-chapter .chapter-years{
+  font-size:.8rem;color:var(--ink-dim);letter-spacing:.3em;margin-top:10px;
+  opacity:0;transform:translateY(20px);transition:opacity 1s ease .3s,transform 1s ease .3s;z-index:1;
+}
+.scene-chapter .chapter-desc{
+  max-width:550px;margin:28px auto 0;font-size:1rem;color:var(--ink-dim);
+  line-height:1.9;font-style:italic;
+  opacity:0;transform:translateY(20px);transition:opacity 1s ease .5s,transform 1s ease .5s;z-index:1;
+}
+.scene-chapter.in-view .chapter-num,
+.scene-chapter.in-view .chapter-title,
+.scene-chapter.in-view .chapter-years,
+.scene-chapter.in-view .chapter-desc{opacity:1;transform:translateY(0)}
+.scene-chapter::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 50%,rgba(237,188,29,.04) 0%,transparent 60%);
+  pointer-events:none;
+}
+
+/* COIN SCENES */
+.scene-coin{min-height:90vh;gap:clamp(30px,6vw,80px);max-width:1100px;margin:0 auto;z-index:1}
+.scene-coin .scene-content{display:flex;align-items:center;gap:clamp(30px,6vw,80px);z-index:1;position:relative;width:100%}
+.scene-coin .scene-content.from-left{flex-direction:row}
+.scene-coin .scene-content.from-right{flex-direction:row-reverse}
+@media(max-width:800px){
+  .scene-coin .scene-content,.scene-coin .scene-content.from-left,.scene-coin .scene-content.from-right{
+    flex-direction:column;text-align:center;
+  }
+}
+
+/* COIN VISUAL */
+.coin-float{
+  flex:0 0 auto;position:relative;
+  width:clamp(200px,30vw,360px);height:clamp(200px,30vw,360px);
+  will-change:transform;
+  opacity:0;transform:translateX(-80px) scale(.8) rotate(-8deg);
+  transition:opacity 1s cubic-bezier(.19,1,.22,1),transform 1.2s cubic-bezier(.19,1,.22,1);
+}
+.from-right .coin-float{transform:translateX(80px) scale(.8) rotate(8deg)}
+.scene-coin.in-view .coin-float{opacity:1;transform:translateX(0) scale(1) rotate(0deg);animation:coin-drift 8s ease-in-out infinite 1.2s}
+@keyframes coin-drift{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-12px) rotate(1.5deg)}75%{transform:translateY(8px) rotate(-1deg)}}
+
+.coin-float .coin-img{
+  width:100%;height:100%;border-radius:50%;object-fit:cover;
+  border:2px solid var(--gold);
+  box-shadow:0 10px 60px rgba(0,0,0,.7),0 0 40px rgba(237,188,29,.12);
+  cursor:pointer;position:relative;z-index:2;background:var(--dark-panel);
+  transition:box-shadow .5s,transform .6s,opacity .6s;
+}
+.coin-float:hover .coin-img{box-shadow:0 15px 80px rgba(0,0,0,.8),0 0 60px rgba(237,188,29,.25)}
+.coin-float .coin-shadow{
+  position:absolute;bottom:-20px;left:10%;right:10%;height:40px;
+  background:radial-gradient(ellipse,rgba(237,188,29,.1) 0%,transparent 70%);
+  filter:blur(15px);z-index:1;
+}
+.coin-float .coin-back-img{
+  position:absolute;top:0;left:0;width:100%;height:100%;border-radius:50%;
+  object-fit:cover;border:2px solid var(--gold);background:var(--dark-panel);
+  opacity:0;z-index:3;transform:rotateY(180deg);
+  transition:opacity .6s,transform .6s;
+}
+.coin-float.flipped .coin-img{opacity:0;transform:rotateY(180deg)}
+.coin-float.flipped .coin-back-img{opacity:1;transform:rotateY(0)}
+
+/* COIN INFO */
+.coin-info{flex:1;min-width:0;z-index:1}
+.coin-info .coin-year{
+  font-family:var(--display);font-size:clamp(3rem,6vw,5rem);font-weight:300;
+  color:var(--gold);line-height:1;margin-bottom:4px;
+  opacity:0;transform:translateY(30px);transition:opacity .8s ease .2s,transform .8s ease .2s;
+  text-shadow:0 0 30px rgba(237,188,29,.1);
+}
+.coin-info .coin-name{
+  font-family:var(--serif);font-size:clamp(1.2rem,2.5vw,1.8rem);font-weight:600;
+  color:var(--ink);margin-bottom:12px;
+  opacity:0;transform:translateY(20px);transition:opacity .8s ease .35s,transform .8s ease .35s;
+}
+.coin-info .coin-note{
+  font-size:1rem;color:var(--ink);opacity:0;line-height:1.8;max-width:440px;
+  transform:translateY(20px);transition:opacity .8s ease .5s,transform .8s ease .5s;
+}
+.coin-info .coin-history{
+  margin-top:16px;padding-top:14px;border-top:1px solid rgba(237,188,29,.15);
+  font-size:.85rem;color:var(--gold-dim);line-height:1.6;max-width:440px;
+  font-style:italic;letter-spacing:.01em;
+  opacity:0;transform:translateY(15px);transition:opacity .8s ease .7s,transform .8s ease .7s;
+}
+.coin-info .coin-history::before{
+  content:'Meanwhile — ';font-weight:600;color:var(--gold);font-style:normal;
+}
+.scene-coin.in-view .coin-info .coin-year,
+.scene-coin.in-view .coin-info .coin-name{opacity:1;transform:translateY(0)}
+.scene-coin.in-view .coin-info .coin-note{opacity:.75;transform:translateY(0)}
+.scene-coin.in-view .coin-info .coin-history{opacity:1;transform:translateY(0)}
+
+.from-right .coin-info{text-align:right}
+.from-right .coin-info .coin-note,.from-right .coin-info .coin-history{margin-left:auto}
+@media(max-width:800px){
+  .from-right .coin-info{text-align:center}
+  .from-right .coin-info .coin-note,.from-right .coin-info .coin-history{margin:0 auto}
+  .coin-info .coin-note,.coin-info .coin-history{margin:0 auto}
+  .coin-info .coin-history{margin-top:12px;padding-top:12px}
+}
+
+/* MULTI-COIN SCENES */
+.scene-multi{min-height:90vh;flex-direction:column;text-align:center}
+.scene-multi .multi-year-label{
+  font-family:var(--display);font-size:clamp(3rem,6vw,5rem);font-weight:300;
+  color:var(--gold);margin-bottom:12px;z-index:1;
+  opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s ease;
+  text-shadow:0 0 30px rgba(237,188,29,.1);
+}
+.scene-multi .multi-history{
+  font-size:.9rem;color:var(--gold-dim);font-style:italic;margin-bottom:40px;z-index:1;
+  max-width:500px;
+  opacity:0;transform:translateY(20px);transition:opacity .8s ease .2s,transform .8s ease .2s;
+}
+.scene-multi.in-view .multi-year-label,.scene-multi.in-view .multi-history{opacity:1;transform:translateY(0)}
+
+.multi-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(24px,4vw,50px);z-index:1}
+.multi-card{
+  width:clamp(140px,20vw,200px);text-align:center;
+  opacity:0;transform:translateY(40px) scale(.85);
+  transition:opacity .8s cubic-bezier(.19,1,.22,1),transform .8s cubic-bezier(.19,1,.22,1);
+}
+.multi-card.in-view{opacity:1;transform:translateY(0) scale(1)}
+.multi-card .mc-coin{
+  position:relative;width:100%;aspect-ratio:1;cursor:pointer;
+}
+.multi-card .mc-coin img{
+  width:100%;height:100%;border-radius:50%;object-fit:cover;
+  border:2px solid var(--gold);
+  box-shadow:0 8px 40px rgba(0,0,0,.6),0 0 25px rgba(237,188,29,.1);
+  transition:transform .5s cubic-bezier(.19,1,.22,1),box-shadow .5s,opacity .5s;
+  background:var(--dark-panel);
+}
+.multi-card:hover .mc-coin img{transform:scale(1.1) translateY(-8px);box-shadow:0 16px 60px rgba(0,0,0,.8),0 0 50px rgba(237,188,29,.2)}
+.multi-card .mc-coin .mc-back{
+  position:absolute;top:0;left:0;opacity:0;z-index:2;transform:rotateY(180deg);
+}
+.multi-card .mc-coin.flipped .mc-front{opacity:0;transform:rotateY(180deg)}
+.multi-card .mc-coin.flipped .mc-back{opacity:1;transform:rotateY(0)}
+.multi-card .mc-name{font-size:.9rem;color:var(--ink);margin-top:14px;font-weight:600;letter-spacing:.02em}
+
+/* ERA DIVIDER — seamless gradient bridge */
+.era-divider{
+  height:15vh;position:relative;
+  background:linear-gradient(to bottom,transparent,rgba(237,188,29,.02),transparent);
+}
+
+/* FINALE */
+.finale{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:80px 24px;text-align:center;position:relative;
+  overflow:hidden;
+}
+.finale .scene-bg{
+  background-image:url('assets/coins/71494_back.webp');
+  filter:blur(80px) brightness(.15) saturate(.4);
+}
+.finale h2{
+  font-family:var(--display);font-weight:300;font-size:clamp(2rem,4vw,3.5rem);
+  color:var(--gold);letter-spacing:.1em;margin-bottom:50px;z-index:1;
+  opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s ease;
+}
+.finale.in-view h2{opacity:1;transform:translateY(0)}
+.stat-row{display:flex;justify-content:center;gap:clamp(30px,6vw,80px);margin-bottom:50px;flex-wrap:wrap;z-index:1}
+.stat{text-align:center;opacity:0;transform:translateY(30px) scale(.9);transition:opacity .8s ease,transform .8s ease}
+.finale.in-view .stat{opacity:1;transform:translateY(0) scale(1)}
+.finale.in-view .stat:nth-child(2){transition-delay:.1s}
+.finale.in-view .stat:nth-child(3){transition-delay:.2s}
+.finale.in-view .stat:nth-child(4){transition-delay:.3s}
+.stat b{
+  display:block;font-family:var(--display);font-size:clamp(2.5rem,5vw,4rem);
+  font-weight:300;color:var(--gold);line-height:1.2;text-shadow:0 0 30px rgba(237,188,29,.15);
+}
+.stat span{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--ink-dim)}
+.finale p{
+  font-size:1rem;color:var(--ink-dim);max-width:560px;line-height:1.9;z-index:1;
+  opacity:0;transform:translateY(20px);transition:opacity 1s ease .5s,transform 1s ease .5s;
+}
+.finale.in-view p{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="particles" id="particles"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-coin-bg"></div>
+  <div class="hero-content" id="heroContent">
+    <div class="hero-coin-wrap">
+      <div class="hero-coin-glow"></div>
+      <img class="hero-coin" src="assets/coins/1389_back.webp" alt="Royal Arms 1983">
+    </div>
+    <h1>The Sovereign<br>Timeline</h1>
+    <p class="subtitle">Every Round Pound · 1983 – 2015</p>
+  </div>
+  <div class="scroll-cue">
+    <span>Scroll to begin</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ═══ CHAPTER I — THE GENESIS ═══ -->
+<div class="scene scene-chapter" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/1389_back.webp')"></div>
+  <p class="chapter-num">Chapter I</p>
+  <h2 class="chapter-title">The Genesis</h2>
+  <p class="chapter-years">1983 – 1987</p>
+  <p class="chapter-desc">Britain abandons the banknote pound for a coin. The Royal Arms appear first, then four floral emblems — one for each nation — rotate through the years that follow.</p>
+</div>
+
+<div class="scene scene-coin" data-reveal data-coin-bg="assets/coins/1389_back.webp">
+  <div class="scene-bg" style="background-image:url('assets/coins/1389_back.webp')"></div>
+  <div class="scene-content from-left">
+    <div class="coin-float" onclick="this.classList.toggle('flipped')">
+      <img class="coin-img" src="assets/coins/1389_back.webp" alt="Royal Arms">
+      <img class="coin-back-img" src="assets/coins/1389_front.webp" alt="Obverse">
+      <div class="coin-shadow"></div>
+    </div>
+    <div class="coin-info">
+      <p class="coin-year">1983</p>
+      <p class="coin-name">Royal Arms</p>
+      <p class="coin-note">The first round pound. After nearly a decade of the widely disliked paper note, a thick nickel-brass coin takes its place. Eric Sewell's Royal Arms reverse sets the template.</p>
+      <p class="coin-history">Margaret Thatcher wins a landslide second term. The £1 note is withdrawn. The Brinks-Mat robbery steals £26 million in gold from Heathrow.</p>
+    </div>
+  </div>
+</div>
+
+<div class="scene scene-coin" data-reveal data-coin-bg="assets/coins/1393_back.webp">
+  <div class="scene-bg" style="background-image:url('assets/coins/1393_back.webp')"></div>
+  <div class="scene-content from-right">
+    <div class="coin-float" onclick="this.classList.toggle('flipped')">
+      <img class="coin-img" src="assets/coins/1393_back.webp" alt="Scottish Thistle">
+      <img class="coin-back-img" src="assets/coins/1393_front.webp" alt="Obverse">
+      <div class="coin-shadow"></div>
+    </div>
+    <div class="coin-info">
+      <p class="coin-year">1984</p>
+      <p class="coin-name">Scottish Thistle</p>
+      <p class="coin-note">The first floral emblem. Leslie Durbin begins a four-year cycle — one bloom for each nation of the United Kingdom, crowned by a royal diadem.</p>
+      <p class="coin-history">The Miners' Strike begins — the longest and most bitter industrial dispute in British history. Band Aid records "Do They Know It's Christmas?"</p>
+    </div>
+  </div>
+</div>
+
+<div class="scene scene-coin" data-reveal data-coin-bg="assets/coins/863_back.webp">
+  <div class="scene-bg" style="background-image:url('assets/coins/863_back.webp')"></div>
+  <div class="scene-content from-left">
+    <div class="coin-float" onclick="this.classList.toggle('flipped')">
+      <img class="coin-img" src="assets/coins/863_back.webp" alt="Welsh Leek">
+      <img class="coin-back-img" src="assets/coins/863_front.webp" alt="Obverse">
+      <div class="coin-shadow"></div>
+    </div>
+    <div class="coin-info">
+      <p class="coin-year">1985</p>
+      <p class="coin-name">Welsh Leek</p>
+      <p class="coin-note">Wales gets its leek — the older of its two national emblems, worn by Welsh soldiers since the Battle of Agincourt.</p>
+      <p class="coin-history">Live Aid rocks Wembley and Philadelphia. The Bradford City fire kills 56 at Valley Parade. The miners return to work after a year on strike.</p>
+    </div>
+  </div>
+</div>
+
+<div class="scene scene-coin" data-reveal data-coin-bg="assets/coins/1387_back.webp">
+  <div class="scene-bg" style="background-image:url('assets/coins/1387_back.webp')"></div>
+  <div class="scene-content from-right">
+    <div class="coin-float" onclick="this.classList.toggle('flipped')">
+      <img class="coin-img" src="assets/coins/1387_back.webp" alt="Northern Irish Flax">
+      <img class="coin-back-img" src="assets/coins/1387_front.webp" alt="Obverse">
+      <div class="coin-shadow"></div>
+    </div>
+    <div class="coin-info">
+      <p class="coin-year">1986</p>
+      <p class="coin-name">Northern Irish Flax</p>
+      <p class="coin-note">The flax plant — the raw material of Northern Ireland's once-great linen industry, and a quiet nod to the province's industrial heritage.</p>
+      <p class="coin-history">The Big Bang deregulates the City of London. Prince Andrew marries Sarah Ferguson at Westminster Abbey. Maradona's Hand of God knocks England out of the World Cup.</p>
+    </div>
+  </div>
+</div>
+
+<div class="scene scene-coin" data-reveal data-coin-bg="assets/coins/1392_back.webp">
+  <div class="scene-bg" style="background-image:url('assets/coins/1392_back.webp')"></div>
+  <div class="scene-content from-left">
+    <div class="coin-float" onclick="this.classList.toggle('flipped')">
+      <img class="coin-img" src="assets/coins/1392_back.webp" alt="English Oak">
+      <img class="coin-back-img" src="assets/coins/1392_front.webp" alt="Obverse">
+      <div class="coin-shadow"></div>
+    </div>
+    <div class="coin-info">
+      <p class="coin-year">1987</p>
+      <p class="coin-name">English Oak</p>
+      <p class="coin-note">The English oak completes the first cycle. Four years, four nations, four plants — a pattern that would repeat once more before the Mint moved on.</p>
+      <p class="coin-history">The Great Storm flattens 15 million trees across southern England overnight. Black Monday crashes global markets. Thatcher wins a third term — no PM had done it in 160 years.</p>
+    </div>
+  </div>
+</div>
+
+<div class="era-divider"></div>
+
+<!-- ═══ CHAPTER II — THE FLORAL RETURN ═══ -->
+<div class="scene scene-chapter" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/7405_back.webp')"></div>
+  <p class="chapter-num">Chapter II</p>
+  <h2 class="chapter-title">The Floral Return</h2>
+  <p class="chapter-years">1988 – 1992</p>
+  <p class="chapter-desc">A one-off shield design in 1988, then the same four flowers come round again — this time under Raphael Maklouf's third portrait of the Queen.</p>
+</div>
+
+<div class="scene scene-coin" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/7405_back.webp')"></div>
+  <div class="scene-content from-right">
+    <div class="coin-float" onclick="this.classList.toggle('flipped')">
+      <img class="coin-img" src="assets/coins/7405_back.webp" alt="Crowned Royal Shield">
+      <img class="coin-back-img" src="assets/coins/7405_front.webp" alt="Obverse">
+      <div class="coin-shadow"></div>
+    </div>
+    <div class="coin-info">
+      <p class="coin-year">1988</p>
+      <p class="coin-name">Crowned Royal Shield</p>
+      <p class="coin-note">Derek Gorringe's quartered shield — the only year this specific composition appears. A one-off interruption between the two floral cycles.</p>
+      <p class="coin-history">The Piper Alpha oil rig disaster kills 167 in the North Sea. The Copyright, Designs and Patents Act modernises British IP law. Australia celebrates its bicentenary.</p>
+    </div>
+  </div>
+</div>
+
+<div class="scene scene-coin" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/1388_back.webp')"></div>
+  <div class="scene-content from-left">
+    <div class="coin-float" onclick="this.classList.toggle('flipped')">
+      <img class="coin-img" src="assets/coins/1388_back.webp" alt="Scottish Thistle">
+      <img class="coin-back-img" src="assets/coins/1388_front.webp" alt="Obverse">
+      <div class="coin-shadow"></div>
+    </div>
+    <div class="coin-info">
+      <p class="coin-year">1989</p>
+      <p class="coin-name">Scottish Thistle</p>
+      <p class="coin-note">The thistle returns for round two. Same Leslie Durbin design, but now paired with Maklouf's more naturalistic portrait of Elizabeth.</p>
+      <p class="coin-history">The Berlin Wall falls. The Hillsborough disaster kills 97 Liverpool supporters. Tim Berners-Lee proposes the World Wide Web at CERN.</p>
+    </div>
+  </div>
+</div>
+
+<div class="scene scene-coin" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/863_back.webp')"></div>
+  <div class="scene-content from-right">
+    <div class="coin-float" onclick="this.classList.toggle('flipped')">
+      <img class="coin-img" src="assets/coins/863_back.webp" alt="Welsh Leek">
+      <img class="coin-back-img" src="assets/coins/863_front.webp" alt="Obverse">
+      <div class="coin-shadow"></div>
+    </div>
+    <div class="coin-info">
+      <p class="coin-year">1990</p>
+      <p class="coin-name">Welsh Leek</p>
+      <p class="coin-note">The leek again — same reverse die, new obverse portrait. Coin collectors distinguish the two runs by the Queen's face, not the vegetable.</p>
+      <p class="coin-history">Margaret Thatcher resigns after 11 years. Nelson Mandela walks free. The Channel Tunnel workers meet 40 metres below the seabed. The Poll Tax riots shake London.</p>
+    </div>
+  </div>
+</div>
+
+<div class="scene scene-coin" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/1387_back.webp')"></div>
+  <div class="scene-content from-left">
+    <div class="coin-float" onclick="this.classList.toggle('flipped')">
+      <img class="coin-img" src="assets/coins/1387_back.webp" alt="Northern Irish Flax">
+      <img class="coin-back-img" src="assets/coins/1387_front.webp" alt="Obverse">
+      <div class="coin-shadow"></div>
+    </div>
+    <div class="coin-info">
+      <p class="coin-year">1991</p>
+      <p class="coin-name">Northern Irish Flax</p>
+      <p class="coin-note">The flax plant returns. Northern Ireland's linen trade had mostly faded by now, but the symbol endured on the coin.</p>
+      <p class="coin-history">The Gulf War — Operation Desert Storm ends in 100 hours. The Soviet Union dissolves. John Major replaces the Poll Tax with Council Tax.</p>
+    </div>
+  </div>
+</div>
+
+<div class="scene scene-coin" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/1392_back.webp')"></div>
+  <div class="scene-content from-right">
+    <div class="coin-float" onclick="this.classList.toggle('flipped')">
+      <img class="coin-img" src="assets/coins/1392_back.webp" alt="English Oak">
+      <img class="coin-back-img" src="assets/coins/1392_front.webp" alt="Obverse">
+      <div class="coin-shadow"></div>
+    </div>
+    <div class="coin-info">
+      <p class="coin-year">1992</p>
+      <p class="coin-name">English Oak</p>
+      <p class="coin-note">The oak closes the second floral cycle. Ten years of round pounds, eight of them flowers and trees — the Mint was ready for something fiercer.</p>
+      <p class="coin-history">Black Wednesday — the pound crashes out of the ERM, costing billions. Windsor Castle catches fire. The Barcelona Olympics. Eurotunnel begins test runs.</p>
+    </div>
+  </div>
+</div>
+
+<div class="era-divider"></div>
+
+<!-- ═══ CHAPTER III — THE HERALDIC BEASTS ═══ -->
+<div class="scene scene-chapter" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/1391_back.webp')"></div>
+  <p class="chapter-num">Chapter III</p>
+  <h2 class="chapter-title">The Heraldic Beasts</h2>
+  <p class="chapter-years">1993 – 1997</p>
+  <p class="chapter-desc">Plants give way to the heraldic animals and symbols of the four nations. Norman Sillman's bolder designs carry more visual weight — lions, dragons, and a Celtic cross.</p>
+</div>
+
+<div class="scene scene-coin" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/1384_back.webp')"></div>
+  <div class="scene-content from-left">
+    <div class="coin-float" onclick="this.classList.toggle('flipped')">
+      <img class="coin-img" src="assets/coins/1384_back.webp" alt="Royal Arms">
+      <img class="coin-back-img" src="assets/coins/1384_front.webp" alt="Obverse">
+      <div class="coin-shadow"></div>
+    </div>
+    <div class="coin-info">
+      <p class="coin-year">1993</p>
+      <p class="coin-name">Royal Arms</p>
+      <p class="coin-note">The Royal Arms return to mark a decade of the round pound. Same Eric Sewell composition as 1983, now under the third portrait.</p>
+      <p class="coin-history">The Downing Street Declaration starts the Northern Ireland peace process. The murder of Stephen Lawrence in Eltham. Buckingham Palace opens to the public for the first time.</p>
+    </div>
+  </div>
+</div>
+
+<div class="scene scene-coin" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/1391_back.webp')"></div>
+  <div class="scene-content from-right">
+    <div class="coin-float" onclick="this.classList.toggle('flipped')">
+      <img class="coin-img" src="assets/coins/1391_back.webp" alt="Scottish Lion">
+      <img class="coin-back-img" src="assets/coins/1391_front.webp" alt="Obverse">
+      <div class="coin-shadow"></div>
+    </div>
+    <div class="coin-info">
+      <p class="coin-year">1994</p>
+      <p class="coin-name">Scottish Lion Rampant</p>
+      <p class="coin-note">Norman Sillman's lion — red and fierce on the flag, gold on the coin. Scotland's most recognizable heraldic beast, claws out, tongue extended.</p>
+      <p class="coin-history">The Channel Tunnel opens — passengers travel from London to Paris under the sea for the first time. Tony Blair becomes Labour leader. The National Lottery launches.</p>
+    </div>
+  </div>
+</div>
+
+<div class="scene scene-coin" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/2577_back.webp')"></div>
+  <div class="scene-content from-left">
+    <div class="coin-float" onclick="this.classList.toggle('flipped')">
+      <img class="coin-img" src="assets/coins/2577_back.webp" alt="Welsh Dragon">
+      <img class="coin-back-img" src="assets/coins/2577_front.webp" alt="Obverse">
+      <div class="coin-shadow"></div>
+    </div>
+    <div class="coin-info">
+      <p class="coin-year">1995</p>
+      <p class="coin-name">Welsh Dragon</p>
+      <p class="coin-note">Y Ddraig Goch — the red dragon of Wales, passant on the coin. The oldest national symbol still in use in Europe.</p>
+      <p class="coin-history">Barings Bank collapses after Nick Leeson's rogue trading. The Brixton riots. The first full year of the National Lottery creates 65 millionaires.</p>
+    </div>
+  </div>
+</div>
+
+<div class="scene scene-coin" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/1390_back.webp')"></div>
+  <div class="scene-content from-right">
+    <div class="coin-float" onclick="this.classList.toggle('flipped')">
+      <img class="coin-img" src="assets/coins/1390_back.webp" alt="Celtic Cross">
+      <img class="coin-back-img" src="assets/coins/1390_front.webp" alt="Obverse">
+      <div class="coin-shadow"></div>
+    </div>
+    <div class="coin-info">
+      <p class="coin-year">1996</p>
+      <p class="coin-name">Celtic Cross</p>
+      <p class="coin-note">Northern Ireland's pimpernel-adorned Celtic cross with the Broighter Collar — ancient gold jewellery dredged from a field in County Derry in 1896.</p>
+      <p class="coin-history">Euro '96 — football comes home to England. The IRA bombs Manchester's Arndale Centre. Dolly the sheep is cloned in Edinburgh. Charles and Diana's divorce is finalised.</p>
+    </div>
+  </div>
+</div>
+
+<div class="scene scene-coin" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/1397_back.webp')"></div>
+  <div class="scene-content from-left">
+    <div class="coin-float" onclick="this.classList.toggle('flipped')">
+      <img class="coin-img" src="assets/coins/1397_back.webp" alt="English Lions">
+      <img class="coin-back-img" src="assets/coins/1397_front.webp" alt="Obverse">
+      <div class="coin-shadow"></div>
+    </div>
+    <div class="coin-info">
+      <p class="coin-year">1997</p>
+      <p class="coin-name">Three Lions Passant</p>
+      <p class="coin-note">England's three lions — the arms of the Plantagenets, carried from the Crusades to the Football Association. The heraldic cycle ends.</p>
+      <p class="coin-history">Tony Blair's Labour wins in a landslide. Diana, Princess of Wales, is killed in Paris. Hong Kong returns to China. Harry Potter and the Philosopher's Stone is published.</p>
+    </div>
+  </div>
+</div>
+
+<div class="era-divider"></div>
+
+<!-- ═══ CHAPTER IV — A NEW PORTRAIT ═══ -->
+<div class="scene scene-chapter" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/10609_back.webp')"></div>
+  <p class="chapter-num">Chapter IV</p>
+  <h2 class="chapter-title">A New Portrait</h2>
+  <p class="chapter-years">1999 – 2003</p>
+  <p class="chapter-desc">Ian Rank-Broadley's fourth portrait replaces Maklouf's — a more mature Queen wearing the diadem. The same four heraldic reverses cycle through once more.</p>
+</div>
+
+<div class="scene scene-coin" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/10609_back.webp')"></div>
+  <div class="scene-content from-right">
+    <div class="coin-float" onclick="this.classList.toggle('flipped')">
+      <img class="coin-img" src="assets/coins/10609_back.webp" alt="Scottish Lion">
+      <img class="coin-back-img" src="assets/coins/10609_front.webp" alt="Obverse">
+      <div class="coin-shadow"></div>
+    </div>
+    <div class="coin-info">
+      <p class="coin-year">1999</p>
+      <p class="coin-name">Scottish Lion Rampant</p>
+      <p class="coin-note">Same Sillman lion, new obverse. The fourth portrait arrives — no 1998 pound was struck for circulation, making it the rarest gap in the series.</p>
+      <p class="coin-history">The Scottish Parliament reconvenes for the first time since 1707. The Euro launches across 11 countries — but Britain stays out. The Millennium Dome rises in Greenwich.</p>
+    </div>
+  </div>
+</div>
+
+<div class="scene scene-coin" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/1396_back.webp')"></div>
+  <div class="scene-content from-left">
+    <div class="coin-float" onclick="this.classList.toggle('flipped')">
+      <img class="coin-img" src="assets/coins/1396_back.webp" alt="Welsh Dragon">
+      <img class="coin-back-img" src="assets/coins/1396_front.webp" alt="Obverse">
+      <div class="coin-shadow"></div>
+    </div>
+    <div class="coin-info">
+      <p class="coin-year">2000</p>
+      <p class="coin-name">Welsh Dragon</p>
+      <p class="coin-note">The dragon strides into the millennium. Same reverse design as 1995 but paired with the fourth portrait — a subtle shift in the Queen's age on the obverse.</p>
+      <p class="coin-history">The Millennium Dome opens to mixed reviews. The Tate Modern launches in a converted power station. The fuel protests bring Britain to a standstill for days.</p>
+    </div>
+  </div>
+</div>
+
+<div class="scene scene-coin" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/1395_back.webp')"></div>
+  <div class="scene-content from-right">
+    <div class="coin-float" onclick="this.classList.toggle('flipped')">
+      <img class="coin-img" src="assets/coins/1395_back.webp" alt="Celtic Cross">
+      <img class="coin-back-img" src="assets/coins/1395_front.webp" alt="Obverse">
+      <div class="coin-shadow"></div>
+    </div>
+    <div class="coin-info">
+      <p class="coin-year">2001</p>
+      <p class="coin-name">Celtic Cross</p>
+      <p class="coin-note">The Broighter Collar cross returns. In Northern Ireland the pound coin was less popular than in England — notes from local banks still circulated widely.</p>
+      <p class="coin-history">The September 11 attacks reshape the world. Foot-and-mouth disease devastates British farming — 6 million animals culled. The iPod launches. Blair wins a second landslide.</p>
+    </div>
+  </div>
+</div>
+
+<div class="scene scene-coin" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/1394_back.webp')"></div>
+  <div class="scene-content from-left">
+    <div class="coin-float" onclick="this.classList.toggle('flipped')">
+      <img class="coin-img" src="assets/coins/1394_back.webp" alt="English Lions">
+      <img class="coin-back-img" src="assets/coins/1394_front.webp" alt="Obverse">
+      <div class="coin-shadow"></div>
+    </div>
+    <div class="coin-info">
+      <p class="coin-year">2002</p>
+      <p class="coin-name">Three Lions Passant</p>
+      <p class="coin-note">The Golden Jubilee year. England's three lions close out the second heraldic run — twenty years of pound coins, all still the same weight and size.</p>
+      <p class="coin-history">The Queen's Golden Jubilee — 50 years on the throne, celebrated with concerts at Buckingham Palace. The Queen Mother dies aged 101. England hosts the Commonwealth Games in Manchester.</p>
+    </div>
+  </div>
+</div>
+
+<div class="scene scene-coin" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/7385_back.webp')"></div>
+  <div class="scene-content from-right">
+    <div class="coin-float" onclick="this.classList.toggle('flipped')">
+      <img class="coin-img" src="assets/coins/7385_back.webp" alt="Royal Arms">
+      <img class="coin-back-img" src="assets/coins/7385_front.webp" alt="Obverse">
+      <div class="coin-shadow"></div>
+    </div>
+    <div class="coin-info">
+      <p class="coin-year">2003</p>
+      <p class="coin-name">Royal Arms</p>
+      <p class="coin-note">The Royal Arms appear for the third time — a familiar punctuation mark in the series, always signalling the end of one chapter and the start of another.</p>
+      <p class="coin-history">Britain joins the Iraq War. The London Congestion Charge launches. Concorde makes its final flight. The Human Genome Project is declared complete.</p>
+    </div>
+  </div>
+</div>
+
+<div class="era-divider"></div>
+
+<!-- ═══ CHAPTER V — THE BRIDGE SERIES ═══ -->
+<div class="scene scene-chapter" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/881_back.webp')"></div>
+  <p class="chapter-num">Chapter V</p>
+  <h2 class="chapter-title">The Bridge Series</h2>
+  <p class="chapter-years">2004 – 2007</p>
+  <p class="chapter-desc">Edwina Ellis designs four bridges — one per nation, one per year. Engineering replaces heraldry: steel, stone, and suspension cables pressed into nickel-brass.</p>
+</div>
+
+<div class="scene scene-coin" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/881_back.webp')"></div>
+  <div class="scene-content from-left">
+    <div class="coin-float" onclick="this.classList.toggle('flipped')">
+      <img class="coin-img" src="assets/coins/881_back.webp" alt="Forth Bridge">
+      <img class="coin-back-img" src="assets/coins/881_front.webp" alt="Obverse">
+      <div class="coin-shadow"></div>
+    </div>
+    <div class="coin-info">
+      <p class="coin-year">2004</p>
+      <p class="coin-name">Forth Railway Bridge</p>
+      <p class="coin-note">Scotland's cantilever icon — 2,529 metres of Victorian engineering, painted continuously since 1890. The bridge series begins with the biggest structure.</p>
+      <p class="coin-history">The EU expands from 15 to 25 nations. Ken Livingstone wins a second term as London Mayor. Facebook launches — still limited to Harvard students.</p>
+    </div>
+  </div>
+</div>
+
+<div class="scene scene-coin" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/2763_back.webp')"></div>
+  <div class="scene-content from-right">
+    <div class="coin-float" onclick="this.classList.toggle('flipped')">
+      <img class="coin-img" src="assets/coins/2763_back.webp" alt="Menai Bridge">
+      <img class="coin-back-img" src="assets/coins/2763_front.webp" alt="Obverse">
+      <div class="coin-shadow"></div>
+    </div>
+    <div class="coin-info">
+      <p class="coin-year">2005</p>
+      <p class="coin-name">Menai Suspension Bridge</p>
+      <p class="coin-note">Thomas Telford's masterpiece connecting Anglesey to the Welsh mainland — the world's first major iron chain suspension bridge when it opened in 1826.</p>
+      <p class="coin-history">The 7/7 London bombings kill 52 on three Tube trains and a bus. London wins the 2012 Olympics bid. Charles marries Camilla at Windsor Guildhall. The Ashes return to England after 18 years.</p>
+    </div>
+  </div>
+</div>
+
+<div class="scene scene-coin" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/3807_back.webp')"></div>
+  <div class="scene-content from-left">
+    <div class="coin-float" onclick="this.classList.toggle('flipped')">
+      <img class="coin-img" src="assets/coins/3807_back.webp" alt="Egyptian Arch Bridge">
+      <img class="coin-back-img" src="assets/coins/3807_front.webp" alt="Obverse">
+      <div class="coin-shadow"></div>
+    </div>
+    <div class="coin-info">
+      <p class="coin-year">2006</p>
+      <p class="coin-name">Egyptian Arch Bridge</p>
+      <p class="coin-note">A railway bridge near Newry, Northern Ireland — its tapering Egyptian-style pylons are unusual for a Victorian rail structure. Opened 1851.</p>
+      <p class="coin-history">The Queen celebrates her 80th birthday. Twitter launches. The Stern Review warns climate change could shrink the global economy by 20%. England loses on penalties — again — to Portugal in the World Cup.</p>
+    </div>
+  </div>
+</div>
+
+<div class="scene scene-coin" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/6260_back.webp')"></div>
+  <div class="scene-content from-right">
+    <div class="coin-float" onclick="this.classList.toggle('flipped')">
+      <img class="coin-img" src="assets/coins/6260_back.webp" alt="Gateshead Millennium Bridge">
+      <img class="coin-back-img" src="assets/coins/6260_front.webp" alt="Obverse">
+      <div class="coin-shadow"></div>
+    </div>
+    <div class="coin-info">
+      <p class="coin-year">2007</p>
+      <p class="coin-name">Gateshead Millennium Bridge</p>
+      <p class="coin-note">The "blinking eye" — the world's first tilting bridge, opened in 2001, closing out the series with the newest structure of the four.</p>
+      <p class="coin-history">Tony Blair steps down after a decade; Gordon Brown becomes PM. Northern Rock collapses — Britain's first bank run in 150 years. The iPhone launches. The smoking ban takes effect across England.</p>
+    </div>
+  </div>
+</div>
+
+<div class="era-divider"></div>
+
+<!-- ═══ CHAPTER VI — THE SHIELD YEARS ═══ -->
+<div class="scene scene-chapter" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/5630_back.webp')"></div>
+  <p class="chapter-num">Chapter VI</p>
+  <h2 class="chapter-title">The Shield Years</h2>
+  <p class="chapter-years">2008 – 2012</p>
+  <p class="chapter-desc">Matthew Dent's quartered shield becomes the standard reverse — struck every year until the end. Capital city badge coins appear alongside it in 2010 and 2011.</p>
+</div>
+
+<div class="scene scene-coin" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/5630_back.webp')"></div>
+  <div class="scene-content from-left">
+    <div class="coin-float" onclick="this.classList.toggle('flipped')">
+      <img class="coin-img" src="assets/coins/5630_back.webp" alt="Royal Shield">
+      <img class="coin-back-img" src="assets/coins/5630_front.webp" alt="Obverse">
+      <div class="coin-shadow"></div>
+    </div>
+    <div class="coin-info">
+      <p class="coin-year">2008</p>
+      <p class="coin-name">Royal Shield</p>
+      <p class="coin-note">Matthew Dent wins the competition to redesign all British coinage. His pound shows the full quartered shield; fragments of it appear on the smaller denominations — together they form the complete arms.</p>
+      <p class="coin-history">The global financial crash — Lehman Brothers collapses, RBS and Lloyds are bailed out. Boris Johnson becomes London Mayor. Barack Obama wins the US presidency. The Beijing Olympics dazzle the world.</p>
+    </div>
+  </div>
+</div>
+
+<div class="scene scene-multi" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/16547_back.webp')"></div>
+  <p class="multi-year-label">2010</p>
+  <p class="multi-history">The first coalition government since 1945 — Cameron and Clegg. The Deepwater Horizon spill. The Arab Spring stirs. Eyjafjallajökull grounds European aviation for a week.</p>
+  <div class="multi-grid">
+    <div class="multi-card" data-reveal>
+      <div class="mc-coin" onclick="this.classList.toggle('flipped')">
+        <img class="mc-front" src="assets/coins/5630_back.webp" alt="Royal Shield">
+        <img class="mc-back" src="assets/coins/5630_front.webp" alt="Obverse">
+      </div>
+      <p class="mc-name">Royal Shield</p>
+    </div>
+    <div class="multi-card" data-reveal>
+      <div class="mc-coin" onclick="this.classList.toggle('flipped')">
+        <img class="mc-front" src="assets/coins/16547_back.webp" alt="London">
+        <img class="mc-back" src="assets/coins/16547_front.webp" alt="Obverse">
+      </div>
+      <p class="mc-name">London</p>
+    </div>
+    <div class="multi-card" data-reveal>
+      <div class="mc-coin" onclick="this.classList.toggle('flipped')">
+        <img class="mc-front" src="assets/coins/16548_back.webp" alt="Belfast">
+        <img class="mc-back" src="assets/coins/16548_front.webp" alt="Obverse">
+      </div>
+      <p class="mc-name">Belfast</p>
+    </div>
+  </div>
+</div>
+
+<div class="scene scene-multi" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/17097_back.webp')"></div>
+  <p class="multi-year-label">2011</p>
+  <p class="multi-history">Prince William marries Catherine Middleton at Westminster Abbey — 2 billion watch worldwide. The England riots. Osama bin Laden is killed. The phone-hacking scandal shuts down the News of the World.</p>
+  <div class="multi-grid">
+    <div class="multi-card" data-reveal>
+      <div class="mc-coin" onclick="this.classList.toggle('flipped')">
+        <img class="mc-front" src="assets/coins/5630_back.webp" alt="Royal Shield">
+        <img class="mc-back" src="assets/coins/5630_front.webp" alt="Obverse">
+      </div>
+      <p class="mc-name">Royal Shield</p>
+    </div>
+    <div class="multi-card" data-reveal>
+      <div class="mc-coin" onclick="this.classList.toggle('flipped')">
+        <img class="mc-front" src="assets/coins/17097_back.webp" alt="Edinburgh">
+        <img class="mc-back" src="assets/coins/17097_front.webp" alt="Obverse">
+      </div>
+      <p class="mc-name">Edinburgh</p>
+    </div>
+    <div class="multi-card" data-reveal>
+      <div class="mc-coin" onclick="this.classList.toggle('flipped')">
+        <img class="mc-front" src="assets/coins/17096_back.webp" alt="Cardiff">
+        <img class="mc-back" src="assets/coins/17096_front.webp" alt="Obverse">
+      </div>
+      <p class="mc-name">Cardiff</p>
+    </div>
+  </div>
+</div>
+
+<div class="era-divider"></div>
+
+<!-- ═══ CHAPTER VII — THE FINAL BLOOMS ═══ -->
+<div class="scene scene-chapter" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/41305_back.webp')"></div>
+  <p class="chapter-num">Chapter VII</p>
+  <h2 class="chapter-title">The Final Blooms</h2>
+  <p class="chapter-years">2013 – 2015</p>
+  <p class="chapter-desc">Timothy Noad pairs each nation's flowers — two emblems side by side, a last botanical flourish before the round pound is retired. Jody Clark's fifth portrait arrives in 2015.</p>
+</div>
+
+<div class="scene scene-coin" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/41305_back.webp')"></div>
+  <div class="scene-content from-right">
+    <div class="coin-float" onclick="this.classList.toggle('flipped')">
+      <img class="coin-img" src="assets/coins/41305_back.webp" alt="Leek and Daffodil">
+      <img class="coin-back-img" src="assets/coins/41305_front.webp" alt="Obverse">
+      <div class="coin-shadow"></div>
+    </div>
+    <div class="coin-info">
+      <p class="coin-year">2013</p>
+      <p class="coin-name">Leek and Daffodil</p>
+      <p class="coin-note">Wales gets both its emblems on one coin for the first time. Timothy Noad's paired-flower design is more ornate than anything the series had carried before.</p>
+      <p class="coin-history">Prince George is born — third in line to the throne. Andy Murray wins Wimbledon — the first British man in 77 years. Margaret Thatcher dies aged 87. The new £1 coin shape is announced: 12-sided.</p>
+    </div>
+  </div>
+</div>
+
+<div class="scene scene-multi" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/53080_back.webp')"></div>
+  <p class="multi-year-label">2014</p>
+  <p class="multi-history">Scotland votes No in the independence referendum — 55% to 45%. The Ice Bucket Challenge goes viral. ISIS declares a caliphate. Malaysia Airlines Flight 370 vanishes without a trace.</p>
+  <div class="multi-grid">
+    <div class="multi-card" data-reveal>
+      <div class="mc-coin" onclick="this.classList.toggle('flipped')">
+        <img class="mc-front" src="assets/coins/53080_back.webp" alt="Flax and Shamrock">
+        <img class="mc-back" src="assets/coins/53080_front.webp" alt="Obverse">
+      </div>
+      <p class="mc-name">Flax and Shamrock</p>
+    </div>
+    <div class="multi-card" data-reveal>
+      <div class="mc-coin" onclick="this.classList.toggle('flipped')">
+        <img class="mc-front" src="assets/coins/53081_back.webp" alt="Thistle and Bluebell">
+        <img class="mc-back" src="assets/coins/53081_front.webp" alt="Obverse">
+      </div>
+      <p class="mc-name">Thistle and Bluebell</p>
+    </div>
+  </div>
+</div>
+
+<div class="scene scene-coin" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/71494_back.webp')"></div>
+  <div class="scene-content from-left">
+    <div class="coin-float" onclick="this.classList.toggle('flipped')">
+      <img class="coin-img" src="assets/coins/71494_back.webp" alt="Royal Arms">
+      <img class="coin-back-img" src="assets/coins/71494_front.webp" alt="Obverse">
+      <div class="coin-shadow"></div>
+    </div>
+    <div class="coin-info">
+      <p class="coin-year">2015</p>
+      <p class="coin-name">Royal Arms</p>
+      <p class="coin-note">The last round pound design. Jody Clark's fifth portrait appears — a younger-looking Queen than the coin she replaces, closing a circle that began 32 years earlier.</p>
+      <p class="coin-history">The Queen becomes Britain's longest-reigning monarch — surpassing Victoria's 63 years. Princess Charlotte is born. The Paris climate agreement is signed. Britain debates Brexit — the referendum is set for 2016.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FINALE -->
+<section class="scene finale" data-reveal>
+  <div class="scene-bg" style="background-image:url('assets/coins/71494_back.webp')"></div>
+  <h2>The End of the Round</h2>
+  <div class="stat-row">
+    <div class="stat"><b>33</b><span>years</span></div>
+    <div class="stat"><b>38</b><span>coins</span></div>
+    <div class="stat"><b>5</b><span>portraits</span></div>
+    <div class="stat"><b>16</b><span>reverse designs</span></div>
+  </div>
+  <p>In 2017 the twelve-sided pound replaced the round one — lighter, harder to forge, impossible to mistake for anything else. These 38 coins are the complete record of what came before: every reverse design, every portrait, every year from the first Royal Arms to the last.</p>
+</section>
+
+<script>
+(function(){
+  var progressBar = document.getElementById('scrollProgress');
+
+  // PARTICLES
+  var particlesEl = document.getElementById('particles');
+  for(var i=0;i<20;i++){
+    var p = document.createElement('div');
+    p.className='particle';
+    p.style.left = Math.random()*100+'%';
+    p.style.animationDuration = (14+Math.random()*22)+'s';
+    p.style.animationDelay = (Math.random()*18)+'s';
+    p.style.width = p.style.height = (1+Math.random()*2)+'px';
+    particlesEl.appendChild(p);
+  }
+
+  // REVEAL OBSERVER
+  var revealObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting) e.target.classList.add('in-view');
+    });
+  },{threshold:0.08,rootMargin:'0px 0px -5% 0px'});
+  document.querySelectorAll('[data-reveal]').forEach(function(el){ revealObs.observe(el) });
+
+  // SCROLL LOOP
+  var heroContent = document.getElementById('heroContent');
+  var ticking = false;
+
+  function onScroll(){
+    if(!ticking){ requestAnimationFrame(updateScroll); ticking = true; }
+  }
+
+  function updateScroll(){
+    var scrollY = window.pageYOffset || document.documentElement.scrollTop;
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = (docH > 0 ? (scrollY / docH) * 100 : 0) + '%';
+
+    // Hero parallax
+    if(heroContent){
+      var heroFade = Math.max(0, 1 - scrollY / (window.innerHeight * 0.6));
+      heroContent.style.opacity = heroFade;
+      heroContent.style.transform = 'scale('+ Math.min(1 + scrollY * 0.0004, 1.3) +') translateY('+(scrollY*0.25)+'px)';
+    }
+
+    // Coin scroll rotation
+    var coins = document.querySelectorAll('.coin-float:not(.flipped)');
+    coins.forEach(function(coin){
+      var rect = coin.getBoundingClientRect();
+      var dist = (rect.top + rect.height/2 - window.innerHeight/2) / window.innerHeight;
+      coin.querySelector('.coin-img').style.transform = 'rotate('+(dist * 5)+'deg)';
+    });
+
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+
+</body>
+</html>
