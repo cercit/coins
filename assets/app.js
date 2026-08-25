@@ -76,6 +76,10 @@
   function render() {
     if (!DATA) return;
     var r = route();
+    if (r.view === 'exhibition' && r.series === 'round-pound') {
+      location.replace('timeline.html');
+      return;
+    }
     if (r.view === 'exhibition') {
       renderExhibition(r);
       window.scrollTo(0, 0);

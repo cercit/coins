@@ -1,0 +1,141 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+**World of Coins** — a personal numismatic collection site (674 coins, 102 countries, 121 issuing authorities). Browsable by interactive world map and flag grid. Hosted at **cercit.github.io/coins** via GitHub Pages. Owner: Sameer Shreenivas Mittimani (Numista handle: dhuryodhana).
+
+**Repo is private** — never make public or push without explicit user approval.
+
+## Commands
+
+```bash
+npm run serve              # static file server at http://localhost:4321
+npm run build-data         # rebuild collection.json from Numista CSV (also runs check-prose)
+npm run check-prose        # validate speciality.json against collection data
+npm run process-images     # background removal + resize + WebP → assets/coins/
+npm run build-world-map    # regenerate world-map.svg from GeoJSON source
+npm test                   # node --test assets/map-utils.test.js
+```
+
+The dev server is also in the parent workspace's `.claude/launch.json` as `coins-site` (port 4321).
+
+## Folder structure
+
+```
+index.html                   Entry point — world map + flag grid + coin browser
+timeline.html                Immersive Round Pound timeline (1983–2015), standalone scroll experience
+mockup-museum.html           Exhibition mockup page
+404.html                     GitHub Pages 404
+llms.txt                     LLM-friendly site description
+robots.txt / sitemap.xml     SEO
+
+assets/
+  app.js                     Client-side routing, rendering, guilloché rosette, world map interaction
+  style.css                  Design system (dark theme, gold accents, Cormorant Garamond + Inter)
+  map-utils.js               Pure map helpers (country index, colour buckets, ARIA labels)
+  map-utils.test.js          Unit tests for map-utils
+  world-map.svg              Robinson projection, one <path> per country with data-iso attribute
+  og-cover.png               Open Graph social share image
+  coins/                     1234 processed coin images: {nNumber}_front.webp, {nNumber}_back.webp
+  flags/                     Country flag images
+
+data/
+  collection.json            GENERATED — full Country > Issuer > Authority > Coin tree (never hand-edit)
+  speciality.json            HAND-WRITTEN — per-country prose write-ups, keyed by ISO2 slug
+  annotations.json           HAND-WRITTEN — specimen-level corrections keyed by Numista N#
+  exhibition.json            HAND-WRITTEN — curated exhibition/series definitions with match criteria
+
+scripts/
+  build-data.js              Reads Numista CSV export → builds collection.json
+  registry.js                Country/issuer → ISO2, flag URL, badge, era, region metadata
+  check-prose.js             Validates speciality.json claims against collection data
+  process-images.js          Background removal + resize (sharp) → WebP coin images
+  build-world-map.js         GeoJSON → SVG world map generator
+  world-india-complete.geo.json  Natural Earth geometry with India's official borders
+
+world-map-svg-india-complete/   Standalone reusable world map package (public domain)
+  build-world-map.js            Generator script
+  world-map.svg                 The SVG output
+  world-india-complete.geo.json Source geometry
+  index.html                   Demo/preview page
+  README.md / LICENSE          Documentation and public domain license
+
+deliverables/                Presentation decks and concept mockups
+docs/superpowers/plans/      Planning documents
+tmp/                         Scratch/temporary work (not committed)
+```
+
+## Architecture
+
+### No build step for viewing
+
+`index.html` loads `assets/app.js` which renders everything client-side from `data/collection.json`. No bundler, no framework, no transpilation. The build scripts only run when regenerating data from a fresh Numista CSV export or processing new coin photos.
+
+### Data pipeline
+
+```
+Numista CSV export  →  scripts/build-data.js  →  data/collection.json
+                       ├── scripts/registry.js      (country/issuer → ISO2, flags, era)
+                       ├── data/speciality.json      (hand-written country prose, merged at build)
+                       └── data/annotations.json     (specimen corrections by N#)
+
+Raw photos (../Numesta/images/)  →  scripts/process-images.js  →  assets/coins/*.webp
+GeoJSON source                   →  scripts/build-world-map.js →  assets/world-map.svg
+```
+
+`build-data` reads the CSV path from `$COINS_CSV` env var, defaulting to `~/Downloads/dhuryodhana_export (2).csv`. The CSV has duplicate column names (Grade, Weight, Size appear twice — coin vs slab grading), so it is parsed **positionally**, not by header name.
+
+### Collection hierarchy
+
+Coins are organised **Country → Issuer → Ruling authority**. A country with multiple issuers (e.g. India: Chola, British India, five princely states, Republic) shows issuers first. Single-issuer countries go straight to coins. Within a tray, coins sort by **denomination** (smallest to largest), grouped by ruler.
+
+### Client-side rendering (assets/app.js)
+
+- Hash-based routing: `#country/{slug}`, `#country/{slug}/{issuerSlug}`, etc.
+- World map: SVG paths with `data-iso` attributes, coloured copper-to-gold by coin count
+- Continent selector zooms the map frame
+- Guilloché rosette: live-drawn hypotrochoid in the hero section
+- Reeded edge header decoration
+- Coin cards show front image, denomination, year; coins without photos show outline + "Photo to come"
+
+### Exhibition system
+
+`data/exhibition.json` defines curated sub-collections (Round Pound, China Lunar Zodiac, etc.). Each entry has:
+- `match` criteria (countrySlug, issuerSlug, denomination, shape, yearMax)
+- `designs` metadata with designer, nation, edge inscription
+- Narrative intro/closing text
+- Theme identifier for styling
+
+`timeline.html` is a standalone immersive page for the Round Pound series (not rendered by app.js).
+
+### Image processing methodology
+
+`scripts/process-images.js` uses two strategies:
+
+1. **Circular mask** (primary): `sharp.trim()` crops to the coin silhouette. For round coins (bounding box aspect ratio within ±7% of 1:1), a centered circle alpha mask cuts the background cleanly — sidesteps the contrast problem where bright silver/nickel coins blend into white paper.
+
+2. **Flood fill** (fallback): For non-round coins (diamond, scalloped, square-cut), tolerance-chained flood fill from the image border with a central-leak safety check that retries at stricter tolerances rather than risk eating into the coin face.
+
+Output: 420px WebP images with 8px padding, transparent background.
+
+Source images live outside the repo at `../../Numesta/images/`, mapped via `../../Numesta/Coin_Image_Input.xlsx`.
+
+### World map (India's official borders)
+
+The SVG is generated from Natural Earth public-domain geometry with India's polygon corrected to include Aksai Chin, Pakistan-occupied Kashmir, Arunachal Pradesh, Andaman & Nicobar Islands, and Lakshadweep. If regenerated, `data-iso` attributes on country paths must be preserved — the site keys collection to map by them.
+
+Also published as a standalone reusable resource in `world-map-svg-india-complete/`.
+
+## Key conventions
+
+- **Coin image naming**: `{nNumber}_front.webp` / `{nNumber}_back.webp` — nNumber is the Numista catalogue ID
+- **collection.json is generated** — modify build-data.js, registry.js, or source data, never the JSON directly
+- **speciality.json is hand-written** — per-country write-ups keyed by ISO2 slug; the only place a claim can be wrong independently of the export
+- **annotations.json** corrects specimen vs type mismatches (restrikes, replicas, alloy overrides) keyed by N#. Fields: `restrike`, `replica`, `note`, `composition`, `compositionUnknown`
+- **registry.js** is the authority for how countries and issuers map to ISO2 codes, flag URLs, badges, era labels, and regional grouping
+- **check-prose** validates speciality.json against collection data: catches wrong materials, stale coin counts, orphaned country slugs. It knows mint alloy trade names (e.g. "bronzital" = aluminium bronze)
+- **Fonts**: Cormorant Garamond (display) + Inter (UI) on main site; EB Garamond + Cormorant Garamond on timeline
+- **Design theme**: dark background (#161310 / #0a0a0c), gold accents (#c9a15a / #edbc1d), cream text (#f0e6d2)
+- **Dependencies**: csv-parse, sharp (image processing), xlsx (reading image mapping spreadsheet) — all Node.js, no frontend dependencies
