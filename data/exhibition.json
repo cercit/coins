@@ -1,5 +1,30 @@
 {
   "_comment": "Hand-written exhibition reference data, merged with data/collection.json at render time. Design, designer and edge-inscription facts follow the Royal Mint's published design list. Keys under 'designs' match the design name in a coin's variant field; a 'Design|Year' key overrides the plain design key when the same design was re-cut by a different artist.",
+  "_comment_exhibits": "'exhibits' is what the foyer shows: one card per destination. 'series' below stays the coin-matching layer, so one exhibit can gather several series onto a single page. Add a new exhibit here to put it on show. If this array is missing the foyer falls back to listing every series.",
+  "exhibits": [
+    {
+      "slug": "round-pound",
+      "name": "The Round Pound",
+      "country": "United Kingdom",
+      "years": "1983 – 2015",
+      "lede": "Thirty-four years of British coinage on a single denomination, with a new reverse almost every year cycling through the four nations.",
+      "href": "timeline.html",
+      "theme": "uk",
+      "heroCoin": "1389",
+      "series": ["round-pound"]
+    },
+    {
+      "slug": "middle-kingdom",
+      "name": "The Middle Kingdom",
+      "country": "China",
+      "years": "2016 – 2026",
+      "lede": "Two series walked back to back. Eleven zodiac animals on bimetallic ten yuan coins, then four sacred mountains struck on square blanks.",
+      "href": "china.html",
+      "theme": "china",
+      "heroCoin": "396003",
+      "series": ["china-lunar", "china-mountains"]
+    }
+  ],
   "series": [
     {
       "slug": "round-pound",

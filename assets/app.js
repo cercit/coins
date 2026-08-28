@@ -139,8 +139,9 @@
     loadExhibition(function (ex) {
       var box = document.getElementById('home-exhibits');
       if (!box) return;
-      box.innerHTML = (ex && ex.series && ex.series.length)
-        ? ex.series.map(function (s) { return exhibitCard(ex, s); }).join('')
+      var items = exhibitList(ex);
+      box.innerHTML = items.length
+        ? items.map(function (item) { return exhibitCard(ex, item); }).join('')
         : '<div class="empty">No exhibitions yet.</div>';
     });
   }
@@ -619,22 +620,58 @@
         '<p class="gallery-dates">Curated series, walked room by room</p>' +
         '<div class="gallery-intro"><p>A series laid out the way it would sit in a gallery: each coin lit in turn, with a label giving the design, the artist who cut it, and what it was struck to stand for.</p></div>' +
       '</header>' +
-      '<div class="gallery-cards">' + ex.series.map(function (s) { return exhibitCard(ex, s); }).join('') + '</div>';
+      '<div class="gallery-cards">' + exhibitList(ex).map(function (item) { return exhibitCard(ex, item); }).join('') + '</div>';
+  }
+
+  // The foyer lists exhibits — destinations — rather than series. One exhibit
+  // can gather several series onto a single page, which is how China's zodiac
+  // and mountain runs share one card. Older data with no 'exhibits' array falls
+  // back to a card per series.
+  function exhibitList(ex) {
+    if (ex && ex.exhibits && ex.exhibits.length) return ex.exhibits;
+    return (ex && ex.series ? ex.series : []).map(function (s) {
+      return {
+        slug: s.slug, name: s.name, country: seriesCountryLabel(s),
+        years: s.years || s.subtitle, lede: s.lede, theme: s.theme, series: [s.slug]
+      };
+    });
+  }
+
+  // Every coin an exhibit covers. Matched on object identity, not N number:
+  // the collection holds several specimens of the same catalogue type (N# 5630
+  // appears six times), and each is its own object on show. This only drops a
+  // coin two of the exhibit's series both matched.
+  function exhibitCoins(ex, item) {
+    var slugs = item.series && item.series.length ? item.series : [item.slug];
+    var out = [];
+    slugs.forEach(function (slug) {
+      var s = (ex.series || []).filter(function (x) { return x.slug === slug; })[0];
+      if (!s) return;
+      seriesCoins(s).forEach(function (c) {
+        if (out.indexOf(c) < 0) out.push(c);
+      });
+    });
+    return out;
   }
 
   // One featured-exhibition card. Its face shows the reverse design (what the
-  // exhibition is about), not the monarch.
-  function exhibitCard(ex, s) {
-    var coins = seriesCoins(s);
-    var hero = coins.filter(function (c) { return c.hasImage; })[0];
+  // exhibition is about), not the monarch. An exhibit may name its own heroCoin
+  // by N number; otherwise the first coin with a photo stands in.
+  function exhibitCard(ex, item) {
+    var coins = exhibitCoins(ex, item);
+    var hero = item.heroCoin && coins.filter(function (c) {
+      return String(c.nNumber) === String(item.heroCoin) && c.hasImage;
+    })[0];
+    if (!hero) hero = coins.filter(function (c) { return c.hasImage; })[0];
     var img = hero ? (hero.back || hero.front) : null;
-    return '<a class="gallery-card" data-series-theme="' + esc(s.theme || 'default') + '" href="#/x/' + s.slug + '">' +
-      '<div class="gallery-card-coin">' + (img ? '<img loading="lazy" src="' + img + '" alt="A ' + esc(s.name) + ' coin">' : '') + '</div>' +
+    var href = item.href || ('#/x/' + item.slug);
+    return '<a class="gallery-card" data-series-theme="' + esc(item.theme || 'default') + '" href="' + esc(href) + '">' +
+      '<div class="gallery-card-coin">' + (img ? '<img loading="lazy" src="' + img + '" alt="A ' + esc(item.name) + ' coin">' : '') + '</div>' +
       '<div class="gallery-card-body">' +
-        '<p class="gallery-card-country">' + esc(seriesCountryLabel(s)) + '</p>' +
-        '<h2 class="gallery-card-title">' + esc(s.name) + '</h2>' +
-        '<p class="gallery-card-dates">' + esc(s.years || s.subtitle) + '</p>' +
-        (s.lede ? '<p class="gallery-card-lede">' + esc(s.lede) + '</p>' : '') +
+        '<p class="gallery-card-country">' + esc(item.country || '') + '</p>' +
+        '<h2 class="gallery-card-title">' + esc(item.name) + '</h2>' +
+        '<p class="gallery-card-dates">' + esc(item.years || '') + '</p>' +
+        (item.lede ? '<p class="gallery-card-lede">' + esc(item.lede) + '</p>' : '') +
         '<p class="gallery-card-meta"><b>' + coins.length + '</b> objects · <b>' + countDesigns(ex, coins) + '</b> designs</p>' +
         '<span class="gallery-card-cta">Enter the gallery →</span>' +
       '</div></a>';

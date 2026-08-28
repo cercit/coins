@@ -708,56 +708,70 @@ button { font-family: inherit; }
   text-transform: uppercase; color: var(--ink-faint);
 }
 
-/* --- the foyer: a series announced by one of its own coins --- */
-.gallery-cards { display: grid; gap: 22px; margin-bottom: 60px; }
+/* --- the foyer: each exhibit announced by one of its own coins, hung side by
+   side like posters outside a gallery. The grid takes as many as are added. --- */
+.gallery-cards {
+  display: grid; gap: 26px; margin-bottom: 60px; align-items: stretch;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+}
 .gallery-card {
-  display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 30px; align-items: center;
-  padding: 30px; text-decoration: none; color: inherit; position: relative; overflow: hidden;
+  display: flex; flex-direction: column;
+  text-decoration: none; color: inherit; position: relative; overflow: hidden;
   border: 1px solid var(--ex-border); border-radius: var(--radius-lg);
   background: var(--ex-plate); box-shadow: var(--shadow-1);
   transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
 .gallery-card::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; z-index: 2;
   background: var(--ex-ribbon); opacity: .9;
 }
-.gallery-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); border-color: var(--ex-rule); }
+.gallery-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-2); border-color: var(--ex-rule); }
+
+/* The coin stands in a lit case across the head of the card */
 .gallery-card-coin {
-  position: relative; aspect-ratio: 1 / 1; border-radius: 50%;
-  background: radial-gradient(ellipse 66% 56% at 50% 34%, var(--ex-glow), transparent 72%);
+  position: relative; flex: none; aspect-ratio: 20 / 11;
+  background: var(--ex-vitrine); border-bottom: 1px solid var(--ex-border);
   display: flex; align-items: center; justify-content: center;
 }
+.gallery-card-coin::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 58% 70% at 50% 40%, var(--ex-glow), transparent 72%);
+}
 .gallery-card-coin::after {
-  content: ""; position: absolute; left: 22%; right: 22%; bottom: 6%; height: 12px;
-  border-radius: 50%; background: radial-gradient(ellipse at center, rgba(0,0,0,.5), transparent 72%);
+  content: ""; position: absolute; left: 34%; right: 34%; bottom: 11%; height: 12px;
+  border-radius: 50%; background: radial-gradient(ellipse at center, rgba(0,0,0,.55), transparent 72%);
 }
 .gallery-card-coin img {
-  position: relative; z-index: 1; width: 86%; height: 86%; object-fit: contain;
+  position: relative; z-index: 1; height: 78%; width: auto; max-width: 62%; object-fit: contain;
   filter: drop-shadow(0 16px 26px rgba(0,0,0,.6));
+  transition: transform .25s ease;
 }
+.gallery-card:hover .gallery-card-coin img { transform: translateY(-3px) scale(1.03); }
+
+.gallery-card-body { display: flex; flex-direction: column; flex: 1; padding: 26px 28px 28px; }
 .gallery-card-country {
   margin: 0; font-size: .68rem; letter-spacing: .26em; text-transform: uppercase; color: var(--ex-dim);
 }
 .gallery-card-title {
-  font-family: var(--serif); font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 600;
-  line-height: 1.1; margin: 8px 0 0; color: var(--ex-ink);
+  font-family: var(--serif); font-size: clamp(1.7rem, 2.6vw, 2.3rem); font-weight: 600;
+  line-height: 1.12; margin: 8px 0 0; color: var(--ex-ink);
 }
 .gallery-card-dates {
-  margin: 6px 0 0; font-family: var(--serif); font-style: italic; font-size: 1.02rem; color: var(--ex-rule);
+  margin: 6px 0 0; font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--ex-rule);
 }
 .gallery-card-lede {
-  margin: 14px 0 0; max-width: 52ch; font-size: .9rem; line-height: 1.65; color: var(--ex-soft);
+  margin: 14px 0 0; font-size: .9rem; line-height: 1.65; color: var(--ex-soft);
 }
-.gallery-card-meta { margin: 14px 0 0; font-size: .76rem; letter-spacing: .05em; color: var(--ex-dim); }
+.gallery-card-meta { margin: 16px 0 0; font-size: .76rem; letter-spacing: .05em; color: var(--ex-dim); }
 .gallery-card-meta b { font-family: var(--serif); font-size: 1.05rem; color: var(--ex-ink); font-weight: 600; }
 .gallery-card-cta {
-  display: inline-block; margin-top: 18px; font-size: .72rem; letter-spacing: .2em;
-  text-transform: uppercase; color: var(--ex-rule);
+  display: inline-block; margin-top: auto; padding-top: 18px;
+  font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ex-rule);
 }
 @media (max-width: 700px) {
-  .gallery-card { grid-template-columns: 1fr; gap: 18px; padding: 22px; text-align: center; }
-  .gallery-card-coin { max-width: 210px; margin: 0 auto; }
-  .gallery-card-lede { margin-left: auto; margin-right: auto; }
+  .gallery-cards { gap: 20px; }
+  .gallery-card-coin { aspect-ratio: 16 / 9; }
+  .gallery-card-body { padding: 22px 20px 24px; }
 }
 
 /* --- the case --- */
