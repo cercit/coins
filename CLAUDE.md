@@ -26,9 +26,13 @@ The dev server is also in the parent workspace's `.claude/launch.json` as `coins
 ```
 index.html                   Entry point — world map + flag grid + coin browser
 timeline.html                Immersive Round Pound timeline (1983–2015), standalone scroll experience
-mockup-museum.html           Exhibition mockup page
+                             Dark theme, gold (#edbc1d), EB Garamond + Cormorant Garamond fonts
+                             Scroll-driven: parallax, floating coins, blurred bg, particles, flip-to-reveal
+                             7 chapters, 38 coins, historical "Meanwhile" context per year
+                             Replaces the old #/x/round-pound exhibition (app.js redirects here)
+mockup-museum.html           Exhibition mockup page (design prototype)
 404.html                     GitHub Pages 404
-llms.txt                     LLM-friendly site description
+llms.txt                     LLM-friendly site description for AI crawlers
 robots.txt / sitemap.xml     SEO
 
 assets/
@@ -93,7 +97,13 @@ Coins are organised **Country → Issuer → Ruling authority**. A country with 
 
 ### Client-side rendering (assets/app.js)
 
-- Hash-based routing: `#country/{slug}`, `#country/{slug}/{issuerSlug}`, etc.
+- Hash-based routing:
+  - `#/` — home (world map + flag grid)
+  - `#/c/{countrySlug}` — country view (issuers or coins)
+  - `#/c/{countrySlug}/{issuerSlug}` — issuer coins
+  - `#/x` — exhibition hall (all curated series)
+  - `#/x/{seriesSlug}` — single exhibition (except `round-pound` which redirects to timeline.html)
+  - `#/countries` — full country list
 - World map: SVG paths with `data-iso` attributes, coloured copper-to-gold by coin count
 - Continent selector zooms the map frame
 - Guilloché rosette: live-drawn hypotrochoid in the hero section
@@ -108,7 +118,7 @@ Coins are organised **Country → Issuer → Ruling authority**. A country with 
 - Narrative intro/closing text
 - Theme identifier for styling
 
-`timeline.html` is a standalone immersive page for the Round Pound series (not rendered by app.js).
+**Round Pound** (`#/x/round-pound`) redirects to `timeline.html` — an immersive standalone scroll experience with all 38 UK round pound coins (1983–2015), organised in 7 chapters. Features: parallax hero, floating coin animations, blurred coin-image scene backgrounds, scroll progress bar, gold particle effects, click-to-flip on every coin, and "Meanwhile" historical context for each year. This page is self-contained HTML (not rendered by app.js); other exhibitions still use the app.js exhibition renderer.
 
 ### Image processing methodology
 
