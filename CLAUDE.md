@@ -27,9 +27,16 @@ The dev server is also in the parent workspace's `.claude/launch.json` as `coins
 index.html                   Entry point — world map + flag grid + coin browser
 timeline.html                Immersive Round Pound timeline (1983–2015), standalone scroll experience
                              Dark theme, gold (#edbc1d), EB Garamond + Cormorant Garamond fonts
-                             Scroll-driven: parallax, floating coins, blurred bg, particles, flip-to-reveal
+                             Scroll-driven: parallax, floating coins, greyscale photo bg, particles, flip-to-reveal
+                             Frosted-glass text panels, CSS scroll-snap scenes, fixed prev/next arrows
                              7 chapters, 38 coins, historical "Meanwhile" context per year
                              Replaces the old #/x/round-pound exhibition (app.js redirects here)
+china.html                   "The Middle Kingdom" — immersive China scroll experience, standalone
+                             Imperial red (#e0454a) + gold (#e8b64c) on near-black (#0d0708)
+                             Noto Serif SC + Cormorant Garamond fonts, large Chinese character watermarks
+                             Sepia-toned desaturated photo backgrounds, frosted-glass panels, scroll-snap, arrows
+                             2 chapters, 15 coins: Lunar Zodiac (11) then Sacred Mountains (4)
+                             Serves both #/x/china-lunar and #/x/china-mountains
 mockup-museum.html           Exhibition mockup page (design prototype)
 404.html                     GitHub Pages 404
 llms.txt                     LLM-friendly site description for AI crawlers
@@ -42,6 +49,7 @@ assets/
   map-utils.test.js          Unit tests for map-utils
   world-map.svg              Robinson projection, one <path> per country with data-iso attribute
   og-cover.png               Open Graph social share image
+  history-cn/                36 royalty-free Unsplash background photos for china.html
   coins/                     1234 processed coin images: {nNumber}_front.webp, {nNumber}_back.webp
   flags/                     Country flag images
 
@@ -102,7 +110,7 @@ Coins are organised **Country → Issuer → Ruling authority**. A country with 
   - `#/c/{countrySlug}` — country view (issuers or coins)
   - `#/c/{countrySlug}/{issuerSlug}` — issuer coins
   - `#/x` — exhibition hall (all curated series)
-  - `#/x/{seriesSlug}` — single exhibition (except `round-pound` which redirects to timeline.html)
+  - `#/x/{seriesSlug}` — single exhibition (except `round-pound` → timeline.html, `china-lunar` / `china-mountains` → china.html)
   - `#/countries` — full country list
 - World map: SVG paths with `data-iso` attributes, coloured copper-to-gold by coin count
 - Continent selector zooms the map frame
@@ -118,7 +126,16 @@ Coins are organised **Country → Issuer → Ruling authority**. A country with 
 - Narrative intro/closing text
 - Theme identifier for styling
 
-**Round Pound** (`#/x/round-pound`) redirects to `timeline.html` — an immersive standalone scroll experience with all 38 UK round pound coins (1983–2015), organised in 7 chapters. Features: parallax hero, floating coin animations, blurred coin-image scene backgrounds, scroll progress bar, gold particle effects, click-to-flip on every coin, and "Meanwhile" historical context for each year. This page is self-contained HTML (not rendered by app.js); other exhibitions still use the app.js exhibition renderer.
+**Round Pound** (`#/x/round-pound`) redirects to `timeline.html` — an immersive standalone scroll experience with all 38 UK round pound coins (1983–2015), organised in 7 chapters. Features: parallax hero, floating coin animations, greyscale photo scene backgrounds, frosted-glass text panels, CSS scroll-snap scenes with fixed prev/next arrow buttons, scroll progress bar, gold particle effects, click-to-flip on every coin, and "Meanwhile" historical context for each year.
+
+**China** — both `#/x/china-lunar` and `#/x/china-mountains` redirect to `china.html` ("The Middle Kingdom"), which runs the two series back to back in one scroll, 15 coins across 2 chapters:
+
+- **Lunar Zodiac** — 11 coins, 10 Yuan bimetallic, 2016–2026. The 2015 Goat is missing from the collection.
+- **Sacred Mountains** — 4 coins, 5 Yuan brass, 2019–2022, all UNESCO sites. Struck on square blanks with rounded corners, so these coins render with a squared-off frame (`border-radius: 16%`) rather than the usual circle.
+
+Same architecture as timeline.html but a distinct Chinese theme: imperial red (#e0454a) and gold (#e8b64c) on near-black (#0d0708), Noto Serif SC + Cormorant Garamond, and a large Chinese character watermark behind each scene (猴 鸡 狗 猪 鼠 牛 虎 兔 龙 蛇 马 for the zodiac, 泰山 武夷山 峨眉山 黄山 for the mountains). Backgrounds come from `assets/history-cn/` and are rendered desaturated with a warm sepia cast — not the flat greyscale used on timeline.html.
+
+Both pages are self-contained HTML (not rendered by app.js); other exhibitions still use the app.js exhibition renderer.
 
 ### Image processing methodology
 
@@ -146,6 +163,6 @@ Also published as a standalone reusable resource in `world-map-svg-india-complet
 - **annotations.json** corrects specimen vs type mismatches (restrikes, replicas, alloy overrides) keyed by N#. Fields: `restrike`, `replica`, `note`, `composition`, `compositionUnknown`
 - **registry.js** is the authority for how countries and issuers map to ISO2 codes, flag URLs, badges, era labels, and regional grouping
 - **check-prose** validates speciality.json against collection data: catches wrong materials, stale coin counts, orphaned country slugs. It knows mint alloy trade names (e.g. "bronzital" = aluminium bronze)
-- **Fonts**: Cormorant Garamond (display) + Inter (UI) on main site; EB Garamond + Cormorant Garamond on timeline
+- **Fonts**: Cormorant Garamond (display) + Inter (UI) on main site; EB Garamond + Cormorant Garamond on timeline; Noto Serif SC + Cormorant Garamond on china
 - **Design theme**: dark background (#161310 / #0a0a0c), gold accents (#c9a15a / #edbc1d), cream text (#f0e6d2)
 - **Dependencies**: csv-parse, sharp (image processing), xlsx (reading image mapping spreadsheet) — all Node.js, no frontend dependencies

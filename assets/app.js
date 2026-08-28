@@ -73,11 +73,19 @@
     return DATA.countries.filter(function (c) { return c.slug === slug; })[0];
   }
 
+  // Exhibitions that have outgrown the generic renderer and live as their own
+  // standalone page. The hash URL stays the shareable one; it redirects here.
+  var STANDALONE_EXHIBITIONS = {
+    'round-pound': 'timeline.html',
+    'china-lunar': 'china.html',
+    'china-mountains': 'china.html',
+  };
+
   function render() {
     if (!DATA) return;
     var r = route();
-    if (r.view === 'exhibition' && r.series === 'round-pound') {
-      location.replace('timeline.html');
+    if (r.view === 'exhibition' && STANDALONE_EXHIBITIONS.hasOwnProperty(r.series)) {
+      location.replace(STANDALONE_EXHIBITIONS[r.series]);
       return;
     }
     if (r.view === 'exhibition') {

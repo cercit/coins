@@ -139,7 +139,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 
 /* ═══ BACK TO TOP ═══ */
 .back-to-top{
-  position:fixed;bottom:28px;right:22px;z-index:999;
+  position:fixed;bottom:82px;right:22px;z-index:999;
   width:42px;height:42px;border-radius:50%;
   background:var(--dark-panel);border:1px solid var(--gold-dim);
   color:var(--gold);cursor:pointer;
@@ -149,7 +149,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 }
 .back-to-top.visible{opacity:.8;transform:translateY(0);pointer-events:auto}
 .back-to-top:hover{opacity:1;box-shadow:0 0 16px rgba(237,188,29,.2)}
-@media(max-width:800px){.back-to-top{bottom:64px;right:12px;width:38px;height:38px}}
+@media(max-width:800px){.back-to-top{bottom:112px;right:12px;width:38px;height:38px}}
 
 /* ═══ HERO ═══ */
 .hero{
@@ -453,25 +453,26 @@ html{scroll-snap-type:y proximity}
 .era-divider{scroll-snap-align:none}
 
 /* ═══ NAV ARROWS (prev/next) ═══ */
+/* Bottom corners, clear of the coin artwork */
 .scene-arrow{
-  position:fixed;top:50%;z-index:998;
+  position:fixed;bottom:28px;z-index:998;
   width:44px;height:44px;border-radius:50%;
-  background:rgba(10,10,12,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  background:rgba(10,10,12,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border:1px solid rgba(237,188,29,.15);
   color:var(--gold-dim);cursor:pointer;
   display:flex;align-items:center;justify-content:center;
   opacity:0;pointer-events:none;
   transition:opacity .3s,color .2s,border-color .2s,transform .2s;
 }
-.scene-arrow.visible{opacity:.7;pointer-events:auto}
-.scene-arrow:hover{opacity:1;color:var(--gold);border-color:var(--gold);transform:translateY(-50%) scale(1.1)}
+.scene-arrow.visible{opacity:.72;pointer-events:auto}
+.scene-arrow:hover{opacity:1;color:var(--gold);border-color:var(--gold);transform:scale(1.12)}
 .scene-arrow svg{width:18px;height:18px}
-.arrow-prev{left:16px;transform:translateY(-50%)}
-.arrow-next{right:16px;transform:translateY(-50%)}
+.arrow-prev{left:22px}
+.arrow-next{right:22px}
 @media(max-width:800px){
-  .scene-arrow{width:36px;height:36px}
-  .arrow-prev{left:8px}
-  .arrow-next{right:8px}
+  .scene-arrow{width:38px;height:38px;bottom:64px}
+  .arrow-prev{left:12px}
+  .arrow-next{right:12px}
   .scene-arrow svg{width:14px;height:14px}
 }
 

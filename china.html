@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Middle Kingdom — Chinese Zodiac &amp; Sacred Mountain Coins | World of Coins</title>
+<meta name="description" content="An immersive scroll through two Chinese coin series: eleven Lunar Zodiac 10 Yuan coins and four square Sacred Mountain 5 Yuan coins.">
+<meta name="keywords" content="Chinese coins, lunar zodiac coins, China 10 yuan, sacred mountains coins, People's Bank of China, numismatics">
+<link rel="canonical" href="https://cercit.github.io/coins/china.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="World of Coins">
+<meta property="og:title" content="The Middle Kingdom — Chinese Zodiac &amp; Sacred Mountain Coins">
+<meta property="og:description" content="Twelve zodiac animals, four sacred mountains. An immersive scroll through two Chinese commemorative coin series.">
+<meta property="og:url" content="https://cercit.github.io/coins/china.html">
+<meta property="og:image" content="https://cercit.github.io/coins/assets/coins/396003_back.webp">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Middle Kingdom — Chinese Zodiac &amp; Sacred Mountain Coins">
+<meta name="twitter:description" content="Twelve zodiac animals, four sacred mountains, on coins from the People's Bank of China.">
+<meta name="twitter:image" content="https://cercit.github.io/coins/assets/coins/396003_back.webp">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%230d0708%22 stroke=%22%23e0313 1%22 stroke-width=%226%22/></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=Cormorant+Garamond:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --red:#e0454a;--red-deep:#c8102e;--red-glow:#ff6b6b;--red-soft:rgba(224,69,74,.15);
+  --gold:#e8b64c;--gold-dim:#a8842f;--gold-glow:#ffd97a;
+  --jade:#5fbfa8;
+  --ink:#f4e9e2;--ink-dim:#a89a92;--ink-faint:#6e625d;
+  --dark:#0d0708;--dark-warm:#150c0d;--dark-panel:#1e1213;--dark-glass:rgba(21,12,13,.88);
+  --serif:'Noto Serif SC',Georgia,serif;
+  --display:'Cormorant Garamond','Noto Serif SC',Georgia,serif;
+  --han:'Noto Serif SC',serif;
+  --sans:system-ui,-apple-system,sans-serif;
+  --ease:.4s cubic-bezier(.19,1,.22,1);
+}
+html{background:var(--dark);scroll-behavior:smooth;scroll-snap-type:y proximity}
+body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x:hidden;line-height:1.8;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:2px}
+::selection{background:rgba(224,69,74,.3);color:var(--ink)}
+
+/* ═══ TOP NAV ═══ */
+.top-nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;height:52px;
+  background:var(--dark-glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(232,182,76,.12);
+  opacity:0;transform:translateY(-100%);transition:opacity .4s ease,transform .4s ease;
+}
+.top-nav.visible{opacity:1;transform:translateY(0)}
+.top-nav .nav-brand{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--display);font-size:.95rem;letter-spacing:.08em;
+  color:var(--gold);text-decoration:none;transition:color .2s;
+}
+.top-nav .nav-brand:hover{color:var(--gold-glow)}
+.nav-brand svg{width:22px;height:22px;flex-shrink:0}
+.nav-brand .mark-ring{fill:none;stroke:currentColor;stroke-width:2.5}
+.nav-brand .mark-face{fill:currentColor;opacity:.25}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.nav-btn{
+  background:none;border:1px solid rgba(232,182,76,.22);color:var(--ink-dim);
+  width:34px;height:34px;border-radius:50%;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;position:relative;
+}
+.nav-btn:hover,.nav-btn:focus-visible{color:var(--gold);border-color:var(--gold)}
+.nav-btn svg{width:15px;height:15px}
+.share-tooltip{
+  position:absolute;top:calc(100% + 8px);right:0;
+  background:var(--dark-panel);color:var(--ink);
+  font-family:var(--sans);font-size:.7rem;padding:5px 10px;
+  border-radius:6px;border:1px solid var(--gold-dim);
+  white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.share-tooltip.show{opacity:1}
+
+/* ═══ SCROLL PROGRESS ═══ */
+.scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--red-deep),var(--gold));z-index:1001;width:0%;box-shadow:0 0 12px rgba(232,182,76,.5)}
+
+/* ═══ YEAR NAV (DESKTOP) ═══ */
+.year-nav{
+  position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:100;
+  display:flex;flex-direction:column;gap:3px;opacity:.3;transition:opacity .4s;
+}
+.year-nav:hover,.year-nav:focus-within{opacity:.9}
+.year-nav a{
+  display:block;width:3px;height:12px;background:var(--ink-dim);border-radius:2px;
+  transition:all .3s;text-decoration:none;outline:none;
+}
+.year-nav a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:3px}
+.year-nav a.active,.year-nav a:hover{background:var(--gold);height:20px;width:4px}
+.year-nav a.active{box-shadow:0 0 8px rgba(232,182,76,.5)}
+@media(max-width:800px){.year-nav{display:none}}
+
+/* ═══ YEAR NAV (MOBILE) ═══ */
+.mobile-year-strip{
+  display:none;position:fixed;bottom:0;left:0;right:0;z-index:999;
+  background:var(--dark-glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-top:1px solid rgba(232,182,76,.14);
+  padding:8px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+.mobile-year-strip::-webkit-scrollbar{display:none}
+@media(max-width:800px){.mobile-year-strip{display:flex}}
+.mobile-year-strip .strip-inner{display:flex;gap:5px;padding:0 14px;flex-shrink:0}
+.strip-year{
+  font-family:var(--sans);font-size:.6rem;font-weight:500;
+  letter-spacing:.06em;color:var(--ink-dim);
+  padding:5px 9px;border-radius:16px;border:1px solid transparent;
+  text-decoration:none;white-space:nowrap;transition:all .2s;
+}
+.strip-year:hover,.strip-year:focus-visible{color:var(--gold);border-color:var(--gold-dim)}
+.strip-year.active{color:var(--gold);border-color:var(--gold);background:rgba(232,182,76,.1)}
+
+/* ═══ PARTICLES ═══ */
+.particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.particle{
+  position:absolute;width:2px;height:2px;border-radius:50%;
+  background:var(--gold);opacity:0;animation:float-particle linear infinite;
+}
+@keyframes float-particle{
+  0%{opacity:0;transform:translateY(100vh) scale(0)}
+  10%{opacity:.3}90%{opacity:.3}
+  100%{opacity:0;transform:translateY(-20vh) scale(1)}
+}
+
+/* ═══ BACK TO TOP ═══ */
+.back-to-top{
+  position:fixed;bottom:82px;right:22px;z-index:999;
+  width:42px;height:42px;border-radius:50%;
+  background:var(--dark-panel);border:1px solid var(--gold-dim);
+  color:var(--gold);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transform:translateY(16px);pointer-events:none;
+  transition:opacity .3s,transform .3s;font-size:1rem;
+}
+.back-to-top.visible{opacity:.8;transform:translateY(0);pointer-events:auto}
+.back-to-top:hover{opacity:1;box-shadow:0 0 16px rgba(232,182,76,.25)}
+@media(max-width:800px){.back-to-top{bottom:112px;right:12px;width:38px;height:38px}}
+
+/* ═══ NAV ARROWS ═══ */
+/* Bottom corners, clear of the coin artwork */
+.scene-arrow{
+  position:fixed;bottom:28px;z-index:998;
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(21,12,13,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(232,182,76,.18);
+  color:var(--gold-dim);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;
+  transition:opacity .3s,color .2s,border-color .2s,transform .2s;
+}
+.scene-arrow.visible{opacity:.72;pointer-events:auto}
+.scene-arrow:hover{opacity:1;color:var(--gold);border-color:var(--gold);transform:scale(1.12)}
+.scene-arrow svg{width:18px;height:18px}
+.arrow-prev{left:22px}
+.arrow-next{right:22px}
+@media(max-width:800px){
+  .scene-arrow{width:38px;height:38px;bottom:64px}
+  .arrow-prev{left:12px}.arrow-next{right:12px}
+  .scene-arrow svg{width:14px;height:14px}
+}
+
+/* ═══ HERO ═══ */
+.hero{
+  height:150vh;position:relative;overflow:hidden;scroll-snap-align:start;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,#1f0d0e 0%,var(--dark) 70%)}
+.hero-histo{
+  position:absolute;inset:0;z-index:0;
+  background-image:url('assets/history-cn/cn_forbidden_city.jpg');
+  background-size:cover;background-position:center;
+  filter:grayscale(.82) sepia(.3) brightness(.45) contrast(1.12);
+  opacity:.4;
+}
+.hero-coin-bg{
+  position:absolute;inset:-20%;
+  background-image:url('assets/coins/396003_back.webp');
+  background-size:60%;background-position:center 40%;background-repeat:no-repeat;
+  filter:blur(60px) brightness(.3) saturate(.6);opacity:.4;will-change:transform;
+}
+.hero-han{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:var(--han);font-weight:700;font-size:min(46vw,540px);
+  color:rgba(224,69,74,.07);line-height:1;z-index:1;
+  pointer-events:none;user-select:none;letter-spacing:.05em;
+}
+.hero-content{
+  position:sticky;top:0;height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  will-change:transform,opacity;z-index:2;
+}
+.hero-coin-wrap{position:relative;width:260px;height:260px;margin-bottom:48px}
+.hero-coin{
+  width:100%;height:100%;border-radius:50%;object-fit:cover;
+  border:2px solid var(--gold);
+  box-shadow:0 0 80px rgba(232,182,76,.22),0 0 160px rgba(224,69,74,.12);
+  animation:hero-float 6s ease-in-out infinite;
+}
+@keyframes hero-float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-15px) rotate(2deg)}}
+.hero-coin-glow{
+  position:absolute;inset:-50px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,182,76,.14) 0%,transparent 70%);
+  animation:glow-pulse 4s ease-in-out infinite alternate;
+}
+@keyframes glow-pulse{from{transform:scale(.9);opacity:.5}to{transform:scale(1.3);opacity:1}}
+.hero h1{
+  font-family:var(--display);font-weight:300;font-size:clamp(2.6rem,6.5vw,5.2rem);
+  color:var(--gold);letter-spacing:.14em;text-transform:uppercase;
+  text-align:center;text-shadow:0 0 60px rgba(232,182,76,.25);
+}
+.hero .subtitle{
+  font-family:var(--serif);font-size:clamp(.8rem,1.7vw,1.05rem);
+  color:var(--ink-dim);letter-spacing:.28em;text-transform:uppercase;margin-top:16px;
+  text-align:center;padding:0 20px;
+}
+.hero .read-time{
+  font-family:var(--sans);font-size:.6rem;color:var(--ink-faint);
+  letter-spacing:.2em;text-transform:uppercase;margin-top:18px;
+}
+.hero .scroll-cue{
+  position:absolute;bottom:15vh;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+}
+.scroll-cue span{font-size:.65rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold-dim)}
+.scroll-arrow{
+  width:20px;height:20px;border-right:1px solid var(--gold-dim);border-bottom:1px solid var(--gold-dim);
+  transform:rotate(45deg);animation:arrow-bob 2s ease-in-out infinite;
+}
+@keyframes arrow-bob{0%,100%{transform:rotate(45deg) translate(0,0);opacity:.4}50%{transform:rotate(45deg) translate(4px,4px);opacity:1}}
+
+/* ═══ SCENE ═══ */
+.scene{
+  position:relative;min-height:100vh;scroll-snap-align:center;
+  display:flex;align-items:center;justify-content:center;
+  padding:10vh 24px;overflow:hidden;
+}
+/* Historical layer — desaturated warm, keeps a red cast rather than flat grey */
+.scene-histo{
+  position:absolute;inset:0;z-index:0;
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  filter:grayscale(.82) sepia(.3) brightness(.5) contrast(1.12);
+  opacity:0;transition:opacity 2s ease;
+}
+.scene-histo::after{content:'';position:absolute;inset:0;background:rgba(13,7,8,.52)}
+.scene.in-view .scene-histo{opacity:1}
+.scene-bg{
+  position:absolute;inset:-10%;z-index:1;
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  filter:blur(50px) brightness(.2) saturate(.5);
+  opacity:0;transition:opacity 1.5s ease;will-change:opacity;
+}
+.scene.in-view .scene-bg{opacity:.15}
+.scene-chapter .scene-histo::after{background:rgba(13,7,8,.38)}
+.finale .scene-histo::after{background:rgba(13,7,8,.48)}
+
+/* Big Han character watermark per scene */
+.scene-han{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:var(--han);font-weight:700;font-size:min(38vw,420px);
+  color:rgba(224,69,74,.06);line-height:1;z-index:1;
+  pointer-events:none;user-select:none;
+  opacity:0;transition:opacity 1.8s ease;
+}
+.scene.in-view .scene-han{opacity:1}
+
+/* ═══ CHAPTER SCENES ═══ */
+.scene-chapter{min-height:100vh;flex-direction:column;text-align:center;padding:0 24px}
+.scene-chapter .chapter-num{
+  font-family:var(--display);font-size:.7rem;letter-spacing:.5em;
+  text-transform:uppercase;color:var(--gold-dim);margin-bottom:12px;
+  opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s ease;z-index:2;
+}
+.scene-chapter .chapter-han{
+  font-family:var(--han);font-size:clamp(1.6rem,4vw,2.6rem);font-weight:400;
+  color:var(--red);letter-spacing:.35em;margin-bottom:14px;z-index:2;
+  opacity:0;transform:translateY(24px);transition:opacity 1s ease .05s,transform 1s ease .05s;
+  text-shadow:0 0 30px rgba(224,69,74,.3);
+}
+.scene-chapter .chapter-title{
+  font-family:var(--display);font-weight:300;font-size:clamp(2.2rem,5.5vw,4.5rem);
+  color:var(--gold);letter-spacing:.1em;
+  opacity:0;transform:translateY(40px);transition:opacity 1.2s ease .1s,transform 1.2s ease .1s;
+  text-shadow:0 0 40px rgba(232,182,76,.2);z-index:2;
+}
+.scene-chapter .chapter-years{
+  font-size:.8rem;color:var(--ink-dim);letter-spacing:.3em;margin-top:10px;
+  opacity:0;transform:translateY(20px);transition:opacity 1s ease .3s,transform 1s ease .3s;z-index:2;
+}
+.scene-chapter .chapter-desc{
+  max-width:560px;margin:28px auto 0;font-size:1rem;color:var(--ink-dim);
+  line-height:1.95;
+  background:rgba(13,7,8,.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(232,182,76,.08);border-radius:12px;padding:20px 24px;
+  box-shadow:0 4px 20px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.03);
+  opacity:0;transform:translateY(20px);transition:opacity 1s ease .5s,transform 1s ease .5s;z-index:2;
+}
+.scene-chapter.in-view .chapter-num,
+.scene-chapter.in-view .chapter-han,
+.scene-chapter.in-view .chapter-title,
+.scene-chapter.in-view .chapter-years,
+.scene-chapter.in-view .chapter-desc{opacity:1;transform:translateY(0)}
+.scene-chapter::before{
+  content:'';position:absolute;inset:0;z-index:1;
+  background:radial-gradient(ellipse at 50% 50%,rgba(224,69,74,.05) 0%,transparent 60%);
+  pointer-events:none;
+}
+
+/* ═══ COIN SCENES ═══ */
+.scene-coin{min-height:90vh;gap:clamp(30px,6vw,80px);max-width:1100px;margin:0 auto;z-index:1}
+.scene-coin .scene-content{display:flex;align-items:center;gap:clamp(30px,6vw,80px);z-index:2;position:relative;width:100%}
+.scene-coin .scene-content.from-left{flex-direction:row}
+.scene-coin .scene-content.from-right{flex-direction:row-reverse}
+@media(max-width:800px){
+  .scene-coin .scene-content,.scene-coin .scene-content.from-left,.scene-coin .scene-content.from-right{
+    flex-direction:column;text-align:center;
+  }
+}
+
+/* ═══ COIN VISUAL ═══ */
+.coin-float{
+  flex:0 0 auto;position:relative;
+  width:clamp(200px,30vw,340px);height:clamp(200px,30vw,340px);
+  will-change:transform;cursor:pointer;
+  opacity:0;transform:translateX(-80px) scale(.8) rotate(-8deg);
+  transition:opacity 1s var(--ease),transform 1.2s var(--ease);
+}
+.coin-float[tabindex]{outline:none}
+.coin-float:focus-visible{box-shadow:0 0 0 3px rgba(232,182,76,.5);border-radius:50%}
+.from-right .coin-float{transform:translateX(80px) scale(.8) rotate(8deg)}
+.scene-coin.in-view .coin-float{opacity:1;transform:translateX(0) scale(1) rotate(0deg);animation:coin-drift 8s ease-in-out infinite 1.2s}
+@keyframes coin-drift{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-12px) rotate(1.5deg)}75%{transform:translateY(8px) rotate(-1deg)}}
+
+.coin-float .coin-img{
+  width:100%;height:100%;border-radius:50%;object-fit:cover;
+  border:2px solid var(--gold);
+  box-shadow:0 10px 60px rgba(0,0,0,.75),0 0 40px rgba(232,182,76,.14);
+  position:relative;z-index:2;background:var(--dark-panel);
+  transition:box-shadow .5s,transform .6s,opacity .6s;
+}
+.coin-float:hover .coin-img{box-shadow:0 15px 80px rgba(0,0,0,.85),0 0 60px rgba(232,182,76,.28)}
+.coin-float .coin-shadow{
+  position:absolute;bottom:-20px;left:10%;right:10%;height:40px;
+  background:radial-gradient(ellipse,rgba(232,182,76,.12) 0%,transparent 70%);
+  filter:blur(15px);z-index:1;
+}
+.coin-float .coin-back-img{
+  position:absolute;top:0;left:0;width:100%;height:100%;border-radius:50%;
+  object-fit:cover;border:2px solid var(--gold);background:var(--dark-panel);
+  opacity:0;z-index:3;transform:rotateY(180deg);
+  transition:opacity .6s,transform .6s;
+}
+.coin-float.flipped .coin-img{opacity:0;transform:rotateY(180deg)}
+.coin-float.flipped .coin-back-img{opacity:1;transform:rotateY(0)}
+
+/* Square coins — the mountain series is struck on square blanks.
+   Let the coin's own silhouette show instead of forcing it into a frame. */
+.coin-float.square .coin-img,
+.coin-float.square .coin-back-img{
+  border-radius:0;border:none;background:none;
+  object-fit:contain;box-shadow:none;
+  filter:drop-shadow(0 12px 28px rgba(0,0,0,.75)) drop-shadow(0 0 22px rgba(232,182,76,.2));
+}
+.coin-float.square:hover .coin-img{
+  box-shadow:none;
+  filter:drop-shadow(0 16px 40px rgba(0,0,0,.85)) drop-shadow(0 0 34px rgba(232,182,76,.32));
+}
+.coin-float.square:focus-visible{border-radius:8%}
+.coin-float.square .coin-shadow{bottom:-14px;left:16%;right:16%}
+
+.flip-hint{
+  position:absolute;bottom:6px;left:50%;transform:translateX(-50%);z-index:4;
+  font-family:var(--sans);font-size:.55rem;letter-spacing:.12em;
+  color:var(--gold-dim);background:rgba(13,7,8,.72);
+  padding:2px 10px;border-radius:10px;
+  opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;
+}
+.coin-float:hover .flip-hint,.coin-float:focus-within .flip-hint{opacity:.85}
+
+/* ═══ COIN INFO ═══ */
+.coin-info{
+  flex:1;min-width:0;z-index:2;
+  background:rgba(13,7,8,.55);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid rgba(232,182,76,.09);
+  border-radius:16px;padding:28px 32px;
+  box-shadow:0 8px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.04);
+}
+.coin-info .coin-han{
+  font-family:var(--han);font-size:clamp(1.8rem,3.6vw,2.8rem);font-weight:600;
+  color:var(--red);line-height:1;margin-bottom:6px;letter-spacing:.1em;
+  opacity:0;transform:translateY(24px);transition:opacity .8s ease .15s,transform .8s ease .15s;
+  text-shadow:0 0 28px rgba(224,69,74,.35);
+}
+.coin-info .coin-year{
+  font-family:var(--display);font-size:clamp(2.6rem,5.4vw,4.4rem);font-weight:300;
+  color:var(--gold);line-height:1;margin-bottom:4px;
+  opacity:0;transform:translateY(30px);transition:opacity .8s ease .2s,transform .8s ease .2s;
+  text-shadow:0 0 30px rgba(232,182,76,.15);
+}
+.coin-info .coin-name{
+  font-family:var(--serif);font-size:clamp(1.15rem,2.4vw,1.7rem);font-weight:600;
+  color:var(--ink);margin-bottom:12px;
+  opacity:0;transform:translateY(20px);transition:opacity .8s ease .35s,transform .8s ease .35s;
+}
+.coin-info .coin-note{
+  font-size:.98rem;color:var(--ink);opacity:0;line-height:1.85;max-width:440px;
+  transform:translateY(20px);transition:opacity .8s ease .5s,transform .8s ease .5s;
+}
+.coin-info .coin-history{
+  margin-top:16px;padding-top:14px;border-top:1px solid rgba(232,182,76,.16);
+  font-size:.84rem;color:var(--gold-dim);line-height:1.65;max-width:440px;
+  letter-spacing:.01em;
+  opacity:0;transform:translateY(15px);transition:opacity .8s ease .7s,transform .8s ease .7s;
+}
+.coin-info .coin-history::before{
+  content:'That year \2014 ';font-weight:600;color:var(--gold);
+}
+.coin-info .coin-spec{
+  margin-top:12px;font-family:var(--sans);font-size:.62rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-faint);
+  opacity:0;transition:opacity .8s ease .8s;
+}
+.scene-coin.in-view .coin-info .coin-han,
+.scene-coin.in-view .coin-info .coin-year,
+.scene-coin.in-view .coin-info .coin-name{opacity:1;transform:translateY(0)}
+.scene-coin.in-view .coin-info .coin-note{opacity:.8;transform:translateY(0)}
+.scene-coin.in-view .coin-info .coin-history{opacity:1;transform:translateY(0)}
+.scene-coin.in-view .coin-info .coin-spec{opacity:.75}
+
+.from-right .coin-info{text-align:right}
+.from-right .coin-info .coin-note,.from-right .coin-info .coin-history{margin-left:auto}
+@media(max-width:800px){
+  .from-right .coin-info{text-align:center}
+  .from-right .coin-info .coin-note,.from-right .coin-info .coin-history{margin:0 auto}
+  .coin-info{padding:22px 20px}
+  .coin-info .coin-note,.coin-info .coin-history{margin:0 auto}
+  .coin-info .coin-history{margin-top:12px;padding-top:12px}
+}
+
+/* ═══ MISSING COIN (2015 Goat) ═══ */
+.coin-float.missing .coin-outline{
+  width:100%;height:100%;border-radius:50%;
+  border:2px dashed rgba(232,182,76,.3);
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(30,18,19,.5);position:relative;z-index:2;
+}
+.coin-float.missing .coin-outline span{
+  font-family:var(--han);font-size:4rem;color:rgba(232,182,76,.25);
+}
+.coin-info.is-missing .coin-year{color:var(--ink-faint)}
+.coin-info.is-missing .coin-han{color:rgba(224,69,74,.45)}
+
+/* ═══ ERA DIVIDER ═══ */
+.era-divider{
+  height:15vh;position:relative;scroll-snap-align:none;
+  background:linear-gradient(to bottom,transparent,rgba(232,182,76,.03),transparent);
+}
+
+/* ═══ FINALE ═══ */
+.finale{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:80px 24px;text-align:center;position:relative;overflow:hidden;
+}
+.finale .scene-bg{
+  background-image:url('assets/coins/396003_back.webp');
+  filter:blur(80px) brightness(.15) saturate(.4);
+}
+.finale h2{
+  font-family:var(--display);font-weight:300;font-size:clamp(2rem,5vw,3.6rem);
+  color:var(--gold);letter-spacing:.1em;margin-bottom:12px;z-index:2;
+  text-shadow:0 0 40px rgba(232,182,76,.2);
+}
+.finale .finale-han{
+  font-family:var(--han);font-size:clamp(1.2rem,3vw,2rem);color:var(--red);
+  letter-spacing:.4em;margin-bottom:28px;z-index:2;
+  text-shadow:0 0 30px rgba(224,69,74,.3);
+}
+.finale .stat-row{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(24px,5vw,60px);
+  margin:34px 0 40px;z-index:2;
+}
+.finale .stat{display:flex;flex-direction:column;align-items:center;gap:4px}
+.finale .stat b{
+  font-family:var(--display);font-size:clamp(2rem,4.5vw,3.2rem);font-weight:300;
+  color:var(--gold);line-height:1;
+}
+.finale .stat span{
+  font-family:var(--sans);font-size:.62rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--ink-faint);
+}
+.finale p{
+  max-width:620px;font-size:1rem;color:var(--ink-dim);line-height:1.95;z-index:2;
+  background:rgba(13,7,8,.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(232,182,76,.08);border-radius:12px;padding:22px 26px;
+  box-shadow:0 4px 20px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.03);
+}
+.finale .finale-links{margin-top:34px;z-index:2;display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.finale .finale-links a{
+  font-family:var(--sans);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold-dim);text-decoration:none;border:1px solid rgba(232,182,76,.25);
+  padding:11px 22px;border-radius:24px;transition:all .25s;
+}
+.finale .finale-links a:hover,.finale .finale-links a:focus-visible{
+  color:var(--gold);border-color:var(--gold);background:rgba(232,182,76,.07);
+}
+
+/* ═══ FOOTER ═══ */
+.site-footer{
+  padding:56px 24px 90px;text-align:center;
+  border-top:1px solid rgba(232,182,76,.08);
+  font-size:.82rem;color:var(--ink-faint);position:relative;z-index:2;
+  background:var(--dark);
+}
+.site-footer a{color:var(--gold-dim);text-decoration:none;transition:color .2s}
+.site-footer a:hover{color:var(--gold)}
+.site-footer p+p{margin-top:8px}
+@media(max-width:800px){.site-footer{padding-bottom:110px}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto;scroll-snap-type:none}
+}
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+<nav class="top-nav" id="topNav">
+  <a class="nav-brand" href="index.html">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="mark-ring" cx="50" cy="50" r="42"/><circle class="mark-face" cx="50" cy="50" r="30"/></svg>
+    World of Coins
+  </a>
+  <div class="nav-actions">
+    <button class="nav-btn" id="shareBtn" aria-label="Copy link to this page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+      <span class="share-tooltip" id="shareTooltip">Link copied</span>
+    </button>
+    <a class="nav-btn" href="index.html" aria-label="Back to the collection">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    </a>
+  </div>
+</nav>
+
+<div class="particles" id="particles" aria-hidden="true"></div>
+<nav class="year-nav" id="yearNav" aria-label="Jump to year"></nav>
+<div class="mobile-year-strip" aria-label="Jump to year"><div class="strip-inner" id="stripInner"></div></div>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">&uarr;</button>
+
+<button class="scene-arrow arrow-prev" id="arrowPrev" aria-label="Previous scene">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+</button>
+<button class="scene-arrow arrow-next" id="arrowNext" aria-label="Next scene">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
+</button>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-histo"></div>
+  <div class="hero-coin-bg" id="heroCoinBg"></div>
+  <div class="hero-han" aria-hidden="true">中国</div>
+  <div class="hero-content" id="heroContent">
+    <div class="hero-coin-wrap">
+      <div class="hero-coin-glow"></div>
+      <img class="hero-coin" src="assets/coins/396003_back.webp" alt="2024 Chinese 10 Yuan Year of the Dragon coin">
+    </div>
+    <h1>The Middle Kingdom</h1>
+    <p class="subtitle">Twelve zodiac animals, four sacred mountains</p>
+    <p class="read-time">15 coins · 2016–2026 · 8 minute read</p>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><div class="scroll-arrow"></div></div>
+</header>
+
+<!-- CHAPTER I -->
+<section class="scene scene-chapter" data-reveal>
+  <div class="scene-histo" style="background-image:url('assets/history-cn/cn_lanterns.jpg')"></div>
+  <p class="chapter-num">Chapter I</p>
+  <p class="chapter-han">十二生肖</p>
+  <h2 class="chapter-title">The Zodiac Cycle</h2>
+  <p class="chapter-years">2015 &ndash; 2026</p>
+  <p class="chapter-desc">The People&rsquo;s Bank of China has issued one bimetallic 10 Yuan coin a year since 2015, each struck for the animal of that lunar year. The obverse keeps the national emblem throughout while the reverse changes annually, and the 2015 Goat is the one gap in this collection.</p>
+</section>
+
+<!-- 2016 MONKEY -->
+<div class="scene scene-coin" data-reveal data-year="2016">
+  <div class="scene-histo" style="background-image:url('assets/history-cn/cn_monkey.jpg')"></div>
+  <div class="scene-bg" style="background-image:url('assets/coins/83102_back.webp')"></div>
+  <div class="scene-han" aria-hidden="true">猴</div>
+  <div class="scene-content from-left">
+    <div class="coin-float" tabindex="0" role="button" aria-label="2016 Year of the Monkey — click or press Enter to flip">
+      <img class="coin-img" src="assets/coins/83102_back.webp" alt="Year of the Monkey reverse">
+      <img class="coin-back-img" src="assets/coins/83102_front.webp" alt="Year of the Monkey obverse" loading="lazy">
+      <div class="coin-shadow"></div>
+      <span class="flip-hint">Click to flip</span>
+    </div>
+    <div class="coin-info">
+      <p class="coin-han">猴</p>
+      <p class="coin-year">2016</p>
+      <p class="coin-name">Year of the Monkey</p>
+      <p class="coin-note" data-slot="note">The monkey stands for quick wits and mischief, fixed in the popular mind by Sun Wukong of the novel Journey to the West. It sits ninth in the cycle, and this was the second coin of the bimetallic series.</p>
+      <p class="coin-history" data-slot="hist">China&rsquo;s two-child policy took effect on 1 January, ending three and a half decades of the one-child rule. Britain voted to leave the European Union on 23 June, 52 percent to 48. Rio de Janeiro hosted the Summer Olympics in August.</p>
+      <p class="coin-spec">10 Yuan · Bimetallic · Round</p>
+    </div>
+  </div>
+</div>
+
+<!-- 2017 ROOSTER -->
+<div class="scene scene-coin" data-reveal data-year="2017">
+  <div class="scene-histo" style="background-image:url('assets/history-cn/cn_rooster.jpg')"></div>
+  <div class="scene-bg" style="background-image:url('assets/coins/103409_back.webp')"></div>
+  <div class="scene-han" aria-hidden="true">鸡</div>
+  <div class="scene-content from-right">
+    <div class="coin-float" tabindex="0" role="button" aria-label="2017 Year of the Rooster — click or press Enter to flip">
+      <img class="coin-img" src="assets/coins/103409_back.webp" alt="Year of the Rooster reverse">
+      <img class="coin-back-img" src="assets/coins/103409_front.webp" alt="Year of the Rooster obverse" loading="lazy">
+      <div class="coin-shadow"></div>
+      <span class="flip-hint">Click to flip</span>
+    </div>
+    <div class="coin-info">
+      <p class="coin-han">鸡</p>
+      <p class="coin-year">2017</p>
+      <p class="coin-name">Year of the Rooster</p>
+      <p class="coin-note" data-slot="note">A crowing rooster marks the start of the day and, in folk belief, drives off night spirits. The character for chicken, ji, sounds like the word for auspicious, which keeps the bird on New Year prints.</p>
+      <p class="coin-history" data-slot="hist">The Communist Party held its 19th National Congress in October and wrote Xi Jinping&rsquo;s name into the party constitution. Beijing announced the Xiongan New Area in April as a relief valve for the capital. A total solar eclipse crossed the United States from Oregon to South Carolina on 21 August.</p>
+      <p class="coin-spec">10 Yuan · Bimetallic · Round</p>
+    </div>
+  </div>
+</div>
+
+<!-- 2018 DOG -->
+<div class="scene scene-coin" data-reveal data-year="2018">
+  <div class="scene-histo" style="background-image:url('assets/history-cn/cn_dog.jpg')"></div>
+  <div class="scene-bg" style="background-image:url('assets/coins/137826_back.webp')"></div>
+  <div class="scene-han" aria-hidden="true">狗</div>
+  <div class="scene-content from-left">
+    <div class="coin-float" tabindex="0" role="button" aria-label="2018 Year of the Dog — click or press Enter to flip">
+      <img class="coin-img" src="assets/coins/137826_back.webp" alt="Year of the Dog reverse">
+      <img class="coin-back-img" src="assets/coins/137826_front.webp" alt="Year of the Dog obverse" loading="lazy">
+      <div class="coin-shadow"></div>
+      <span class="flip-hint">Click to flip</span>
+    </div>
+    <div class="coin-info">
+      <p class="coin-han">狗</p>
+      <p class="coin-year">2018</p>
+      <p class="coin-name">Year of the Dog</p>
+      <p class="coin-note" data-slot="note">Loyalty is the dog&rsquo;s entire reputation in the zodiac, the animal at the gate rather than the one in the parlour. It runs eleventh, on the same brass ring and copper-nickel centre as every other year in the run.</p>
+      <p class="coin-history" data-slot="hist">The National People&rsquo;s Congress removed presidential term limits from the constitution in March. Washington put 25 percent tariffs on 34 billion dollars of Chinese goods in July and Beijing matched them the same day. The Hong Kong-Zhuhai-Macau Bridge opened on 24 October.</p>
+      <p class="coin-spec">10 Yuan · Bimetallic · Round</p>
+    </div>
+  </div>
+</div>
+
+<!-- 2019 PIG -->
+<div class="scene scene-coin" data-reveal data-year="2019">
+  <div class="scene-histo" style="background-image:url('assets/history-cn/cn_pig.jpg')"></div>
+  <div class="scene-bg" style="background-image:url('assets/coins/161062_back.webp')"></div>
+  <div class="scene-han" aria-hidden="true">猪</div>
+  <div class="scene-content from-right">
+    <div class="coin-float" tabindex="0" role="button" aria-label="2019 Year of the Pig — click or press Enter to flip">
+      <img class="coin-img" src="assets/coins/161062_back.webp" alt="Year of the Pig reverse">
+      <img class="coin-back-img" src="assets/coins/161062_front.webp" alt="Year of the Pig obverse" loading="lazy">
+      <div class="coin-shadow"></div>
+      <span class="flip-hint">Click to flip</span>
+    </div>
+    <div class="coin-info">
+      <p class="coin-han">猪</p>
+      <p class="coin-year">2019</p>
+      <p class="coin-name">Year of the Pig</p>
+      <p class="coin-note" data-slot="note">Twelfth and last in the cycle, the pig carries the idea of plenty and an easy life. The character for home, jia, is written as a pig under a roof.</p>
+      <p class="coin-history" data-slot="hist">African swine fever tore through China&rsquo;s pig herd, cutting it by roughly 40 percent and sending pork prices to double their year-earlier level. Protests against the extradition bill began in Hong Kong in June and ran through the rest of the year. A parade on 1 October marked 70 years of the People&rsquo;s Republic.</p>
+      <p class="coin-spec">10 Yuan · Bimetallic · Round</p>
+    </div>
+  </div>
+</div>
+
+<!-- 2020 RAT -->
+<div class="scene scene-coin" data-reveal data-year="2020">
+  <div class="scene-histo" style="background-image:url('assets/history-cn/cn_rat.jpg')"></div>
+  <div class="scene-bg" style="background-image:url('assets/coins/193050_back.webp')"></div>
+  <div class="scene-han" aria-hidden="true">鼠</div>
+  <div class="scene-content from-left">
+    <div class="coin-float" tabindex="0" role="button" aria-label="2020 Year of the Rat — click or press Enter to flip">
+      <img class="coin-img" src="assets/coins/193050_back.webp" alt="Year of the Rat reverse">
+      <img class="coin-back-img" src="assets/coins/193050_front.webp" alt="Year of the Rat obverse" loading="lazy">
+      <div class="coin-shadow"></div>
+      <span class="flip-hint">Click to flip</span>
+    </div>
+    <div class="coin-info">
+      <p class="coin-han">鼠</p>
+      <p class="coin-year">2020</p>
+      <p class="coin-name">Year of the Rat</p>
+      <p class="coin-note" data-slot="note">First of the twelve, the rat took its place by crossing the river on the ox&rsquo;s back and jumping off at the line. Fertility and sharp survival instincts come attached to the sign.</p>
+      <p class="coin-history" data-slot="hist">Wuhan went into lockdown on 23 January and stayed shut until 8 April. The Tokyo Olympics were postponed by a year in March. Chang&rsquo;e 5 returned lunar samples to Inner Mongolia in December, the first collected by any country since 1976.</p>
+      <p class="coin-spec">10 Yuan · Bimetallic · Round</p>
+    </div>
+  </div>
+</div>
+
+<!-- 2021 OX -->
+<div class="scene scene-coin" data-reveal data-year="2021">
+  <div class="scene-histo" style="background-image:url('assets/history-cn/cn_buffalo.jpg')"></div>
+  <div class="scene-bg" style="background-image:url('assets/coins/268121_back.webp')"></div>
+  <div class="scene-han" aria-hidden="true">牛</div>
+  <div class="scene-content from-right">
+    <div class="coin-float" tabindex="0" role="button" aria-label="2021 Year of the Ox — click or press Enter to flip">
+      <img class="coin-img" src="assets/coins/268121_back.webp" alt="Year of the Ox reverse">
+      <img class="coin-back-img" src="assets/coins/268121_front.webp" alt="Year of the Ox obverse" loading="lazy">
+      <div class="coin-shadow"></div>
+      <span class="flip-hint">Click to flip</span>
+    </div>
+    <div class="coin-info">
+      <p class="coin-han">牛</p>
+      <p class="coin-year">2021</p>
+      <p class="coin-name">Year of the Ox</p>
+      <p class="coin-note" data-slot="note">The ox is the animal of steady labour and the farming year. At the start of spring a clay ox was paraded and then broken open, with people carrying fragments home for a good harvest.</p>
+      <p class="coin-history" data-slot="hist">The Communist Party marked its centenary on 1 July with a ceremony in Tiananmen Square. China&rsquo;s Zhurong rover landed on Mars in May, making it the second country to operate a rover there. The Ever Given sat wedged across the Suez Canal for six days in March.</p>
+      <p class="coin-spec">10 Yuan · Bimetallic · Round</p>
+    </div>
+  </div>
+</div>
+
+<!-- 2022 TIGER -->
+<div class="scene scene-coin" data-reveal data-year="2022">
+  <div class="scene-histo" style="background-image:url('assets/history-cn/cn_tiger.jpg')"></div>
+  <div class="scene-bg" style="background-image:url('assets/coins/315879_back.webp')"></div>
+  <div class="scene-han" aria-hidden="true">虎</div>
+  <div class="scene-content from-left">
+    <div class="coin-float" tabindex="0" role="button" aria-label="2022 Year of the Tiger — click or press Enter to flip">
+      <img class="coin-img" src="assets/coins/315879_back.webp" alt="Year of the Tiger reverse">
+      <img class="coin-back-img" src="assets/coins/315879_front.webp" alt="Year of the Tiger obverse" loading="lazy">
+      <div class="coin-shadow"></div>
+      <span class="flip-hint">Click to flip</span>
+    </div>
+    <div class="coin-info">
+      <p class="coin-han">虎</p>
+      <p class="coin-year">2022</p>
+      <p class="coin-name">Year of the Tiger</p>
+      <p class="coin-note" data-slot="note">Chinese painting reads the stripes on a tiger&rsquo;s forehead as the character wang, king. Small children are still put in tiger-head shoes and caps to keep harm away from them.</p>
+      <p class="coin-history" data-slot="hist">Beijing hosted the Winter Olympics in February, the first city to hold both a summer and a winter Games. Russia invaded Ukraine on 24 February. Shanghai locked down for two months from late March, confining around 25 million people.</p>
+      <p class="coin-spec">10 Yuan · Bimetallic · Round</p>
+    </div>
+  </div>
+</div>
+
+<!-- 2023 RABBIT -->
+<div class="scene scene-coin" data-reveal data-year="2023">
+  <div class="scene-histo" style="background-image:url('assets/history-cn/cn_rabbit.jpg')"></div>
+  <div class="scene-bg" style="background-image:url('assets/coins/355282_back.webp')"></div>
+  <div class="scene-han" aria-hidden="true">兔</div>
+  <div class="scene-content from-right">
+    <div class="coin-float" tabindex="0" role="button" aria-label="2023 Year of the Rabbit — click or press Enter to flip">
+      <img class="coin-img" src="assets/coins/355282_back.webp" alt="Year of the Rabbit reverse">
+      <img class="coin-back-img" src="assets/coins/355282_front.webp" alt="Year of the Rabbit obverse" loading="lazy">
+      <div class="coin-shadow"></div>
+      <span class="flip-hint">Click to flip</span>
+    </div>
+    <div class="coin-info">
+      <p class="coin-han">兔</p>
+      <p class="coin-year">2023</p>
+      <p class="coin-name">Year of the Rabbit</p>
+      <p class="coin-note" data-slot="note">The rabbit belongs to the moon, where it pounds the elixir of immortality in a mortar. Beijing keeps a local version, Tu&rsquo;er Ye, a clay rabbit god sold around Mid-Autumn.</p>
+      <p class="coin-history" data-slot="hist">China dropped quarantine for inbound travellers on 8 January and reopened its borders. India passed China as the world&rsquo;s most populous country in April. Hangzhou held the delayed Asian Games across September and October.</p>
+      <p class="coin-spec">10 Yuan · Bimetallic · Round</p>
+    </div>
+  </div>
+</div>
+
+<!-- 2024 DRAGON -->
+<div class="scene scene-coin" data-reveal data-year="2024">
+  <div class="scene-histo" style="background-image:url('assets/history-cn/cn_dragon.jpg')"></div>
+  <div class="scene-bg" style="background-image:url('assets/coins/396003_back.webp')"></div>
+  <div class="scene-han" aria-hidden="true">龙</div>
+  <div class="scene-content from-left">
+    <div class="coin-float" tabindex="0" role="button" aria-label="2024 Year of the Dragon — click or press Enter to flip">
+      <img class="coin-img" src="assets/coins/396003_back.webp" alt="Year of the Dragon reverse">
+      <img class="coin-back-img" src="assets/coins/396003_front.webp" alt="Year of the Dragon obverse" loading="lazy">
+      <div class="coin-shadow"></div>
+      <span class="flip-hint">Click to flip</span>
+    </div>
+    <div class="coin-info">
+      <p class="coin-han">龙</p>
+      <p class="coin-year">2024</p>
+      <p class="coin-name">Year of the Dragon</p>
+      <p class="coin-note" data-slot="note">The dragon is the only one of the twelve with no living counterpart. It controlled rain and rivers and served as the emperor&rsquo;s emblem, which is why its coin is the one collectors want most.</p>
+      <p class="coin-history" data-slot="hist">Chang&rsquo;e 6 brought back the first samples ever collected from the far side of the Moon in June. China and the United States finished level on 40 gold medals at the Paris Olympics. Donald Trump won a second term in November.</p>
+      <p class="coin-spec">10 Yuan · Bimetallic · Round</p>
+    </div>
+  </div>
+</div>
+
+<!-- 2025 SNAKE -->
+<div class="scene scene-coin" data-reveal data-year="2025">
+  <div class="scene-histo" style="background-image:url('assets/history-cn/cn_snake.jpg')"></div>
+  <div class="scene-bg" style="background-image:url('assets/coins/448965_back.webp')"></div>
+  <div class="scene-han" aria-hidden="true">蛇</div>
+  <div class="scene-content from-right">
+    <div class="coin-float" tabindex="0" role="button" aria-label="2025 Year of the Snake — click or press Enter to flip">
+      <img class="coin-img" src="assets/coins/448965_back.webp" alt="Year of the Snake reverse">
+      <img class="coin-back-img" src="assets/coins/448965_front.webp" alt="Year of the Snake obverse" loading="lazy">
+      <div class="coin-shadow"></div>
+      <span class="flip-hint">Click to flip</span>
+    </div>
+    <div class="coin-info">
+      <p class="coin-han">蛇</p>
+      <p class="coin-year">2025</p>
+      <p class="coin-name">Year of the Snake</p>
+      <p class="coin-note" data-slot="note">Everyday speech calls the snake the little dragon, one step down from the year before it. N&uuml;wa, the goddess who repaired the sky, is drawn with a woman&rsquo;s head above a serpent&rsquo;s body.</p>
+      <p class="coin-history" data-slot="hist">DeepSeek released its R1 model in January and wiped hundreds of billions off US chip stocks in a single session. Washington and Beijing traded tariff increases through April before stepping back in May. A parade through Tiananmen Square on 3 September marked 80 years since the end of the war.</p>
+      <p class="coin-spec">10 Yuan · Bimetallic · Round</p>
+    </div>
+  </div>
+</div>
+
+<!-- 2026 HORSE -->
+<div class="scene scene-coin" data-reveal data-year="2026">
+  <div class="scene-histo" style="background-image:url('assets/history-cn/cn_horses.jpg')"></div>
+  <div class="scene-bg" style="background-image:url('assets/coins/565175_back.webp')"></div>
+  <div class="scene-han" aria-hidden="true">马</div>
+  <div class="scene-content from-left">
+    <div class="coin-float" tabindex="0" role="button" aria-label="2026 Year of the Horse — click or press Enter to flip">
+      <img class="coin-img" src="assets/coins/565175_back.webp" alt="Year of the Horse reverse">
+      <img class="coin-back-img" src="assets/coins/565175_front.webp" alt="Year of the Horse obverse" loading="lazy">
+      <div class="coin-shadow"></div>
+      <span class="flip-hint">Click to flip</span>
+    </div>
+    <div class="coin-info">
+      <p class="coin-han">马</p>
+      <p class="coin-year">2026</p>
+      <p class="coin-name">Year of the Horse</p>
+      <p class="coin-note" data-slot="note">The horse runs seventh, halfway through the cycle, and the sign is read for speed and drive. Ma dao cheng gong, success the moment the horse arrives, still turns up on New Year greetings and shop banners.</p>
+      <p class="coin-history" data-slot="hist">Milan and Cortina d&rsquo;Ampezzo hosted the Winter Olympics in February. China&rsquo;s 15th Five-Year Plan began, approved by the National People&rsquo;s Congress in March. The men&rsquo;s World Cup ran with 48 teams for the first time, played across North America in June and July.</p>
+      <p class="coin-spec">10 Yuan · Bimetallic · Round</p>
+    </div>
+  </div>
+</div>
+
+<div class="era-divider"></div>
+
+<!-- CHAPTER II -->
+<section class="scene scene-chapter" data-reveal>
+  <div class="scene-histo" style="background-image:url('assets/history-cn/cn_mountain_mist.jpg')"></div>
+  <p class="chapter-num">Chapter II</p>
+  <p class="chapter-han">名山</p>
+  <h2 class="chapter-title">The Sacred Mountains</h2>
+  <p class="chapter-years">2019 &ndash; 2022</p>
+  <p class="chapter-desc">Four brass 5 Yuan coins issued between 2019 and 2022 use a square blank with rounded corners, which separates them from everything else held here. All four sites carry UNESCO listing, and all four are mountains where emperors made offerings and where painters and monks went to work.</p>
+</section>
+
+<!-- 2019 TAISHAN -->
+<div class="scene scene-coin" data-reveal data-year="Taishan">
+  <div class="scene-histo" style="background-image:url('assets/history-cn/cn_mountain_peaks.jpg')"></div>
+  <div class="scene-bg" style="background-image:url('assets/coins/189911_back.webp')"></div>
+  <div class="scene-han" aria-hidden="true">泰山</div>
+  <div class="scene-content from-right">
+    <div class="coin-float square" tabindex="0" role="button" aria-label="2019 Mount Taishan — click or press Enter to flip">
+      <img class="coin-img" src="assets/coins/189911_back.webp" alt="Mount Taishan reverse">
+      <img class="coin-back-img" src="assets/coins/189911_front.webp" alt="Mount Taishan obverse" loading="lazy">
+      <div class="coin-shadow"></div>
+      <span class="flip-hint">Click to flip</span>
+    </div>
+    <div class="coin-info">
+      <p class="coin-han">泰山</p>
+      <p class="coin-year">2019</p>
+      <p class="coin-name">Mount Taishan</p>
+      <p class="coin-note" data-slot="note">Emperors climbed Taishan to perform the feng and shan sacrifices, rites that confirmed a dynasty&rsquo;s mandate to rule. Qin Shi Huang went up in 219 BC, and the rock faces along the route carry roughly 1,800 carved inscriptions left by later visitors.</p>
+      <p class="coin-history" data-slot="hist">China landed Chang&rsquo;e 4 on the far side of the Moon in January, the first craft to do so. Astronomers released the first image of a black hole in April. Fire destroyed the roof and spire of Notre-Dame de Paris that same month.</p>
+      <p class="coin-spec">5 Yuan · Brass · Square with rounded corners</p>
+    </div>
+  </div>
+</div>
+
+<!-- 2020 WUYI -->
+<div class="scene scene-coin" data-reveal data-year="Wuyi">
+  <div class="scene-histo" style="background-image:url('assets/history-cn/cn_temple_cliff.jpg')"></div>
+  <div class="scene-bg" style="background-image:url('assets/coins/262163_back.webp')"></div>
+  <div class="scene-han" aria-hidden="true">武夷山</div>
+  <div class="scene-content from-left">
+    <div class="coin-float square" tabindex="0" role="button" aria-label="2020 Mount Wuyi — click or press Enter to flip">
+      <img class="coin-img" src="assets/coins/262163_back.webp" alt="Mount Wuyi reverse">
+      <img class="coin-back-img" src="assets/coins/262163_front.webp" alt="Mount Wuyi obverse" loading="lazy">
+      <div class="coin-shadow"></div>
+      <span class="flip-hint">Click to flip</span>
+    </div>
+    <div class="coin-info">
+      <p class="coin-han">武夷山</p>
+      <p class="coin-year">2020</p>
+      <p class="coin-name">Mount Wuyi</p>
+      <p class="coin-note" data-slot="note">Zhu Xi taught at an academy beside the Nine Bend River in the 1170s, and his reading of Confucianism shaped Chinese examinations for centuries afterward. The cliffs around it are red sandstone, cut into pillars and narrow gorges by water.</p>
+      <p class="coin-history" data-slot="hist">Wuhan entered lockdown in January and came out of it in April. Chang&rsquo;e 5 brought back lunar rock in December, the first samples any country had returned since 1976. The Tokyo Olympics were pushed to 2021.</p>
+      <p class="coin-spec">5 Yuan · Brass · Square with rounded corners</p>
+    </div>
+  </div>
+</div>
+
+<!-- 2022 EMEI -->
+<div class="scene scene-coin" data-reveal data-year="Emei">
+  <div class="scene-histo" style="background-image:url('assets/history-cn/cn_leshan_buddha.jpg')"></div>
+  <div class="scene-bg" style="background-image:url('assets/coins/365699_back.webp')"></div>
+  <div class="scene-han" aria-hidden="true">峨眉山</div>
+  <div class="scene-content from-right">
+    <div class="coin-float square" tabindex="0" role="button" aria-label="2022 Mount Emei and Leshan Giant Buddha — click or press Enter to flip">
+      <img class="coin-img" src="assets/coins/365699_back.webp" alt="Mount Emei and Leshan Giant Buddha reverse">
+      <img class="coin-back-img" src="assets/coins/365699_front.webp" alt="Mount Emei and Leshan Giant Buddha obverse" loading="lazy">
+      <div class="coin-shadow"></div>
+      <span class="flip-hint">Click to flip</span>
+    </div>
+    <div class="coin-info">
+      <p class="coin-han">峨眉山</p>
+      <p class="coin-year">2022</p>
+      <p class="coin-name">Mount Emei and the Leshan Giant Buddha</p>
+      <p class="coin-note" data-slot="note">The Leshan Buddha was cut from a river cliff over about ninety years starting in 713 AD, and at 71 metres it is still the tallest stone Buddha in the world. Emei above it is the mountain assigned to the bodhisattva Samantabhadra.</p>
+      <p class="coin-history" data-slot="hist">Beijing hosted the Winter Olympics in February, becoming the first city to hold both a summer and a winter games. Russia invaded Ukraine four days after the closing ceremony. Shanghai spent most of the spring under lockdown.</p>
+      <p class="coin-spec">5 Yuan · Brass · Square with rounded corners</p>
+    </div>
+  </div>
+</div>
+
+<!-- 2022 HUANGSHAN -->
+<div class="scene scene-coin" data-reveal data-year="Huangshan">
+  <div class="scene-histo" style="background-image:url('assets/history-cn/cn_huangshan.jpg')"></div>
+  <div class="scene-bg" style="background-image:url('assets/coins/365701_back.webp')"></div>
+  <div class="scene-han" aria-hidden="true">黄山</div>
+  <div class="scene-content from-left">
+    <div class="coin-float square" tabindex="0" role="button" aria-label="2022 Mount Huangshan — click or press Enter to flip">
+      <img class="coin-img" src="assets/coins/365701_back.webp" alt="Mount Huangshan reverse">
+      <img class="coin-back-img" src="assets/coins/365701_front.webp" alt="Mount Huangshan obverse" loading="lazy">
+      <div class="coin-shadow"></div>
+      <span class="flip-hint">Click to flip</span>
+    </div>
+    <div class="coin-info">
+      <p class="coin-han">黄山</p>
+      <p class="coin-year">2022</p>
+      <p class="coin-name">Mount Huangshan</p>
+      <p class="coin-note" data-slot="note">Huangshan took its present name in 747, when a Tang emperor tied it to the legend of the Yellow Emperor. Its granite peaks and the pines rooted in their cracks became the standard subject for a school of ink painters working in the 1600s.</p>
+      <p class="coin-history" data-slot="hist">China finished assembling the Tiangong space station in November. The Yangtze fell to record lows during a hot, dry summer, and hydropower output in Sichuan collapsed. Queen Elizabeth II died in September after seventy years on the throne.</p>
+      <p class="coin-spec">5 Yuan · Brass · Square with rounded corners</p>
+    </div>
+  </div>
+</div>
+
+<!-- FINALE -->
+<section class="scene finale" data-reveal>
+  <div class="scene-histo" style="background-image:url('assets/history-cn/cn_greatwall.jpg')"></div>
+  <div class="scene-bg"></div>
+  <h2>Two Series, One Mint</h2>
+  <p class="finale-han">生肖 · 名山</p>
+  <div class="stat-row">
+    <div class="stat"><b>15</b><span>coins</span></div>
+    <div class="stat"><b>11</b><span>zodiac animals</span></div>
+    <div class="stat"><b>4</b><span>sacred mountains</span></div>
+    <div class="stat"><b>4</b><span>UNESCO sites</span></div>
+  </div>
+  <p>The Horse arrives in 2026 and closes the cycle that opened with the Goat in 2015. Whether the series restarts or stops after that has not been announced. The mountain coins have no fixed end point. China has more than a dozen other mountain sites on the UNESCO list, so the set can run as long as the mint chooses to keep it going. The 2015 Goat is the one coin missing from the zodiac set here.</p>
+  <div class="finale-links">
+    <a href="index.html">Back to the collection</a>
+    <a href="timeline.html">The Round Pound timeline</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <p>A personal numismatic collection, catalogued with <a href="https://en.numista.com" target="_blank" rel="noopener">Numista</a>.</p>
+  <p><a href="index.html">Back to the collection</a> · <a href="https://cercit.github.io/me/" target="_blank" rel="noopener">About</a></p>
+</footer>
+
+<script>
+(function(){
+  var progressBar = document.getElementById('scrollProgress');
+  var heroContent = document.getElementById('heroContent');
+  var topNav = document.getElementById('topNav');
+  var backToTop = document.getElementById('backToTop');
+  var yearNav = document.getElementById('yearNav');
+  var stripInner = document.getElementById('stripInner');
+
+  // PARTICLES
+  var particlesEl = document.getElementById('particles');
+  for(var i=0;i<20;i++){
+    var p = document.createElement('div');
+    p.className='particle';
+    p.style.left = Math.random()*100+'%';
+    p.style.animationDuration = (14+Math.random()*22)+'s';
+    p.style.animationDelay = (Math.random()*18)+'s';
+    p.style.width = p.style.height = (1+Math.random()*2)+'px';
+    particlesEl.appendChild(p);
+  }
+
+  // BUILD YEAR NAV
+  var yearEls = document.querySelectorAll('[data-year]');
+  var seenYears = {};
+  yearEls.forEach(function(el){
+    var y = el.getAttribute('data-year');
+    if(seenYears[y]) return;
+    seenYears[y] = true;
+    var a = document.createElement('a');
+    a.href = '#year-' + y;
+    a.setAttribute('aria-label','Jump to ' + y);
+    a.setAttribute('data-nav-year', y);
+    yearNav.appendChild(a);
+    if(!el.id) el.id = 'year-' + y;
+    var s = document.createElement('a');
+    s.className = 'strip-year';
+    s.href = '#year-' + y;
+    s.textContent = y;
+    s.setAttribute('data-nav-year', y);
+    stripInner.appendChild(s);
+  });
+
+  var navLinks = yearNav.querySelectorAll('a');
+  var stripLinks = stripInner.querySelectorAll('a');
+
+  // REVEAL OBSERVER
+  var revealObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('in-view'); });
+  },{threshold:0.08,rootMargin:'0px 0px -5% 0px'});
+  document.querySelectorAll('[data-reveal]').forEach(function(el){ revealObs.observe(el) });
+
+  // SCROLL LOOP
+  var ticking = false;
+  function updateScroll(){
+    var scrollY = window.pageYOffset || document.documentElement.scrollTop;
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+
+    var pct = docH > 0 ? (scrollY / docH) * 100 : 0;
+    progressBar.style.width = pct + '%';
+    progressBar.setAttribute('aria-valuenow', Math.round(pct));
+
+    if(heroContent){
+      var heroFade = Math.max(0, 1 - scrollY / (window.innerHeight * 0.6));
+      heroContent.style.opacity = heroFade;
+      heroContent.style.transform = 'scale('+ Math.min(1 + scrollY * 0.0004, 1.3) +') translateY('+(scrollY*0.25)+'px)';
+    }
+
+    if(scrollY > window.innerHeight * 0.3){ topNav.classList.add('visible'); }
+    else { topNav.classList.remove('visible'); }
+
+    if(scrollY > window.innerHeight){ backToTop.classList.add('visible'); }
+    else { backToTop.classList.remove('visible'); }
+
+    var coins = document.querySelectorAll('.coin-float:not(.flipped)');
+    for(var i=0;i<coins.length;i++){
+      var rect = coins[i].getBoundingClientRect();
+      var dist = (rect.top + rect.height/2 - window.innerHeight/2) / window.innerHeight;
+      var img = coins[i].querySelector('.coin-img');
+      if(img) img.style.transform = 'rotate('+(dist * 4)+'deg)';
+    }
+
+    var viewCenter = scrollY + window.innerHeight/2;
+    var closestYear = null, closestDist = Infinity;
+    yearEls.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      var elCenter = r.top + scrollY + r.height/2;
+      var d = Math.abs(viewCenter - elCenter);
+      if(d < closestDist){ closestDist = d; closestYear = el.getAttribute('data-year'); }
+    });
+
+    for(var j=0;j<navLinks.length;j++){
+      var ny = navLinks[j].getAttribute('data-nav-year');
+      if(ny === closestYear) navLinks[j].classList.add('active');
+      else navLinks[j].classList.remove('active');
+    }
+    for(var k=0;k<stripLinks.length;k++){
+      var sy = stripLinks[k].getAttribute('data-nav-year');
+      if(sy === closestYear){
+        stripLinks[k].classList.add('active');
+        stripLinks[k].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+      } else { stripLinks[k].classList.remove('active'); }
+    }
+    ticking = false;
+  }
+  function onScroll(){ if(!ticking){ requestAnimationFrame(updateScroll); ticking = true; } }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // FLIP
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){
+      var coin = e.target.closest('.coin-float');
+      if(coin && !coin.classList.contains('missing')){ e.preventDefault(); coin.classList.toggle('flipped'); }
+    }
+  });
+  document.addEventListener('click', function(e){
+    var coin = e.target.closest('.coin-float');
+    if(coin && !coin.classList.contains('missing')) coin.classList.toggle('flipped');
+  });
+
+  backToTop.addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+
+  // SHARE
+  var shareBtn = document.getElementById('shareBtn');
+  var shareTooltip = document.getElementById('shareTooltip');
+  shareBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(showTooltip).catch(function(){ fallbackCopy(url); });
+    } else { fallbackCopy(url); }
+  });
+  function showTooltip(){
+    shareTooltip.classList.add('show');
+    setTimeout(function(){ shareTooltip.classList.remove('show'); }, 2000);
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta);
+    showTooltip();
+  }
+
+  // SMOOTH SCROLL for year anchors
+  document.addEventListener('click', function(e){
+    var link = e.target.closest('a[href^="#year-"]');
+    if(link){
+      e.preventDefault();
+      var target = document.querySelector(link.getAttribute('href'));
+      if(target) target.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+  });
+
+  // SCENE ARROWS
+  var arrowPrev = document.getElementById('arrowPrev');
+  var arrowNext = document.getElementById('arrowNext');
+  var allScenes = Array.from(document.querySelectorAll('.scene, .hero'));
+
+  function getCurrentSceneIndex(){
+    var scrollY = window.pageYOffset || document.documentElement.scrollTop;
+    var viewCenter = scrollY + window.innerHeight * 0.4;
+    var best = 0, bestDist = Infinity;
+    for(var i = 0; i < allScenes.length; i++){
+      var rect = allScenes[i].getBoundingClientRect();
+      var elTop = rect.top + scrollY;
+      var d = Math.abs(viewCenter - elTop);
+      if(d < bestDist){ bestDist = d; best = i; }
+    }
+    return best;
+  }
+  function updateArrows(){
+    var idx = getCurrentSceneIndex();
+    if(idx > 0) arrowPrev.classList.add('visible'); else arrowPrev.classList.remove('visible');
+    if(idx < allScenes.length - 1) arrowNext.classList.add('visible'); else arrowNext.classList.remove('visible');
+  }
+  arrowPrev.addEventListener('click', function(){
+    var idx = getCurrentSceneIndex();
+    if(idx > 0) allScenes[idx - 1].scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  arrowNext.addEventListener('click', function(){
+    var idx = getCurrentSceneIndex();
+    if(idx < allScenes.length - 1) allScenes[idx + 1].scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  window.addEventListener('scroll', updateArrows, {passive:true});
+  updateArrows();
+
+})();
+</script>
+
+</body>
+</html>
