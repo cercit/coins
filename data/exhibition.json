@@ -23,9 +23,51 @@
       "theme": "china",
       "heroCoin": "396003",
       "series": ["china-lunar", "china-mountains"]
+    },
+    {
+      "slug": "three-metals",
+      "name": "Three Metals",
+      "country": "India",
+      "years": "1985 – 2026",
+      "lede": "Forty-one years of the five rupee coin, sorted by the alloy it was struck in: copper-nickel, then stainless steel, then nickel brass.",
+      "href": "india.html",
+      "theme": "india",
+      "heroCoin": "16925",
+      "series": ["india-five-rupees"]
     }
   ],
   "series": [
+    {
+      "slug": "india-five-rupees",
+      "name": "India Five Rupees",
+      "supporting": "Three alloys · 1985–2026",
+      "tagline": "One denomination, three metals, thirty-one types.",
+      "subtitle": "Republic of India, 1985–2026",
+      "countrySlug": "in",
+      "iso2": "in",
+      "theme": "india",
+      "years": "1985 – 2026",
+      "lede": "Forty-one years of the five rupee coin, sorted by the alloy it was struck in.",
+      "metaDescription": "India's 5 Rupee coin across copper-nickel, stainless steel and nickel brass, 1985 to 2026.",
+      "facts": [
+        { "value": "41", "label": "Years" },
+        { "value": "31", "label": "Types" },
+        { "value": "3", "label": "Alloys" },
+        { "value": "5 Rupees", "label": "Denomination" }
+      ],
+      "match": {
+        "countrySlug": "in",
+        "issuerSlug": "india",
+        "denomination": "5 Rupees"
+      },
+      "skipPortraits": true,
+      "compactPlaque": true,
+      "intro": [
+        "The five rupee coin arrived in 1985 as a thick copper-nickel piece and has been struck in three different alloys since. The metal changed because the metal itself became the problem: copper-nickel coins were worth more melted than spent.",
+        "Sorted by alloy rather than strictly by date, the run falls into three eras that also read as three colours, silver-grey, then white, then gold."
+      ],
+      "closing": "The coin shrank and changed colour as copper and nickel prices moved, so the alloy history tracks the cost of metal rather than anything about the artwork."
+    },
     {
       "slug": "round-pound",
       "name": "The Round Pound",

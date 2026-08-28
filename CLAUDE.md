@@ -37,6 +37,12 @@ china.html                   "The Middle Kingdom" — immersive China scroll exp
                              Sepia-toned desaturated photo backgrounds, frosted-glass panels, scroll-snap, arrows
                              2 chapters, 15 coins: Lunar Zodiac (11) then Sacred Mountains (4)
                              Serves both #/x/china-lunar and #/x/china-mountains
+india.html                   "Three Metals" — India 5 Rupee scroll experience, standalone
+                             Indigo (#0b0916) with saffron (#f4a63c) + India green (#4aa876)
+                             Noto Serif Devanagari + Cormorant Garamond, Devanagari year watermarks
+                             3 chapters by ALLOY, not by date: copper-nickel, stainless steel, nickel brass
+                             31 coin types, 1985–2026. Coin rim tinted to its real metal via .era-* classes
+                             Serves #/x/india-five-rupees
 mockup-museum.html           Exhibition mockup page (design prototype)
 404.html                     GitHub Pages 404
 llms.txt                     LLM-friendly site description for AI crawlers
@@ -50,6 +56,7 @@ assets/
   world-map.svg              Robinson projection, one <path> per country with data-iso attribute
   og-cover.png               Open Graph social share image
   history-cn/                36 royalty-free Unsplash background photos for china.html
+  history-in/                36 royalty-free Unsplash background photos for india.html
   coins/                     1234 processed coin images: {nNumber}_front.webp, {nNumber}_back.webp
   flags/                     Country flag images
 
@@ -110,7 +117,7 @@ Coins are organised **Country → Issuer → Ruling authority**. A country with 
   - `#/c/{countrySlug}` — country view (issuers or coins)
   - `#/c/{countrySlug}/{issuerSlug}` — issuer coins
   - `#/x` — exhibition hall (all curated series)
-  - `#/x/{seriesSlug}` — single exhibition (except `round-pound` → timeline.html, `china-lunar` / `china-mountains` → china.html)
+  - `#/x/{seriesSlug}` — single exhibition. Standalone pages are listed in `STANDALONE_EXHIBITIONS` in app.js: `round-pound` → timeline.html, `china-lunar` / `china-mountains` → china.html, `india-five-rupees` → india.html
   - `#/countries` — full country list
 - World map: SVG paths with `data-iso` attributes, coloured copper-to-gold by coin count
 - Continent selector zooms the map frame
@@ -135,7 +142,17 @@ Coins are organised **Country → Issuer → Ruling authority**. A country with 
 
 Same architecture as timeline.html but a distinct Chinese theme: imperial red (#e0454a) and gold (#e8b64c) on near-black (#0d0708), Noto Serif SC + Cormorant Garamond, and a large Chinese character watermark behind each scene (猴 鸡 狗 猪 鼠 牛 虎 兔 龙 蛇 马 for the zodiac, 泰山 武夷山 峨眉山 黄山 for the mountains). Backgrounds come from `assets/history-cn/` and are rendered desaturated with a warm sepia cast — not the flat greyscale used on timeline.html.
 
-Both pages are self-contained HTML (not rendered by app.js); other exhibitions still use the app.js exhibition renderer.
+**India** — `#/x/india-five-rupees` redirects to `india.html` ("Three Metals"), 31 coin types across 1985–2026. Organised by **alloy rather than by date**, which is the point of the page: copper-nickel (1985–2006, 10 coins), stainless steel (2004–2007, 8), nickel brass (2009–2026, 13). India kept changing the alloy because the metal in the coin came to be worth more than its face value, and coins were being melted down. Each coin's rim is tinted to the metal it was actually struck in via `.era-cuni` / `.era-steel` / `.era-brass`, which set a `--metal` custom property. Indigo (#0b0916) with saffron (#f4a63c) and India green (#4aa876), Noto Serif Devanagari, and the year in Devanagari numerals as the scene watermark.
+
+Note the count vocabulary: the collection holds **39 physical 5-rupee coins**, **31 distinct N numbers** (what the page shows as scenes, called "types"), and **27 distinct variant strings** (what the foyer card computes as "designs", since the four base types share the variant name "(base type)"). Say "types" for the 31.
+
+All three pages are self-contained HTML (not rendered by app.js); other exhibitions still use the app.js exhibition renderer.
+
+### The foyer (exhibits vs series)
+
+`exhibition.json` has two layers. **`exhibits`** is what the foyer puts on show, one card per destination, and an exhibit may gather several series (`series: ["china-lunar","china-mountains"]`) and name its own `heroCoin` by N number. **`series`** stays the coin-matching layer with the `match` criteria. Adding a new gallery means one entry in each, plus a `STANDALONE_EXHIBITIONS` line in app.js and a `[data-series-theme="..."]` block in style.css. If `exhibits` is absent the foyer falls back to one card per series.
+
+Cards are gathered by **object identity, not N number** — the collection holds several specimens of the same catalogue type (N# 5630 appears six times), and each is its own object on show.
 
 ### Image processing methodology
 

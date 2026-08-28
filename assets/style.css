@@ -644,6 +644,57 @@ button { font-family: inherit; }
   }
 }
 
+/* India — an indigo room lit saffron, with the tricolour on the ribbon. */
+[data-series-theme="india"] {
+  --ex-plate:
+    radial-gradient(1100px 380px at 50% -12%, rgba(244,166,60,.13), transparent 72%),
+    linear-gradient(168deg, #1d1533 0%, #140e24 58%, #0a0714 100%);
+  --ex-vitrine:
+    radial-gradient(ellipse 70% 60% at 50% 22%, rgba(244,166,60,.14), transparent 72%),
+    linear-gradient(180deg, #180f2c 0%, #0b0716 100%);
+  --ex-sheen: rgba(255,215,150,.11);
+  --ex-border: #3b2c5e;
+  --ex-dim: #a99ac6;
+  --ex-ink: #f6efe6;
+  --ex-soft: #cbbfd8;
+  --ex-glow: rgba(255,200,110,.2);
+  --ex-rule: #f4a63c;
+  --ex-ribbon: linear-gradient(90deg, #ff9933 0 33%, #ffffff 33% 66%, #138808 66% 100%);
+  --ex-label-accent: #8a5a12;
+}
+:root[data-theme="light"] [data-series-theme="india"] {
+  --ex-plate:
+    radial-gradient(1100px 380px at 50% -12%, rgba(244,166,60,.12), transparent 72%),
+    linear-gradient(168deg, #f4eee6, #e7ddd0);
+  --ex-vitrine:
+    radial-gradient(ellipse 70% 60% at 50% 22%, rgba(255,255,255,.85), transparent 72%),
+    linear-gradient(180deg, #efe5d8, #e2d5c4);
+  --ex-sheen: rgba(255,255,255,.7);
+  --ex-border: #cbb89c;
+  --ex-dim: #6d5a36;
+  --ex-ink: #241a2e;
+  --ex-soft: #4b3d55;
+  --ex-glow: rgba(255,255,255,.9);
+  --ex-rule: #9a6512;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) [data-series-theme="india"] {
+    --ex-plate:
+      radial-gradient(1100px 380px at 50% -12%, rgba(244,166,60,.12), transparent 72%),
+      linear-gradient(168deg, #f4eee6, #e7ddd0);
+    --ex-vitrine:
+      radial-gradient(ellipse 70% 60% at 50% 22%, rgba(255,255,255,.85), transparent 72%),
+      linear-gradient(180deg, #efe5d8, #e2d5c4);
+    --ex-sheen: rgba(255,255,255,.7);
+    --ex-border: #cbb89c;
+    --ex-dim: #6d5a36;
+    --ex-ink: #241a2e;
+    --ex-soft: #4b3d55;
+    --ex-glow: rgba(255,255,255,.9);
+    --ex-rule: #9a6512;
+  }
+}
+
 .coming-soon .plaque .coming-soon-tag {
   color: var(--ex-rule);
   font-style: italic;

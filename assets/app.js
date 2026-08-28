@@ -79,6 +79,7 @@
     'round-pound': 'timeline.html',
     'china-lunar': 'china.html',
     'china-mountains': 'china.html',
+    'india-five-rupees': 'india.html',
   };
 
   function render() {
