@@ -171,6 +171,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
   position:absolute;inset:0;z-index:0;
   background-image:url('assets/history/bg_parliament_dusk.jpg');
   background-size:cover;background-position:center;
+  filter:grayscale(1) brightness(.5) contrast(1.1);
   opacity:.35;
 }
 .hero-content{
@@ -227,11 +228,12 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 .scene-histo{
   position:absolute;inset:0;z-index:0;
   background-size:cover;background-position:center;background-repeat:no-repeat;
+  filter:grayscale(1) brightness(.55) contrast(1.1);
   opacity:0;transition:opacity 2s ease;
 }
 .scene-histo::after{
   content:'';position:absolute;inset:0;
-  background:rgba(10,10,12,.45);
+  background:rgba(10,10,12,.5);
 }
 .scene.in-view .scene-histo{opacity:1}
 
@@ -246,9 +248,9 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 .scene.in-view .scene-bg{opacity:.15}
 
 /* Chapter histo — slightly more presence */
-.scene-chapter .scene-histo::after{background:rgba(10,10,12,.40)}
+.scene-chapter .scene-histo::after{background:rgba(10,10,12,.35)}
 /* Finale histo — softer */
-.finale .scene-histo::after{background:rgba(10,10,12,.50)}
+.finale .scene-histo::after{background:rgba(10,10,12,.45)}
 
 /* ═══ CHAPTER SCENES ═══ */
 .scene-chapter{min-height:100vh;flex-direction:column;text-align:center;padding:0 24px}
@@ -270,6 +272,9 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 .scene-chapter .chapter-desc{
   max-width:550px;margin:28px auto 0;font-size:1rem;color:var(--ink-dim);
   line-height:1.9;font-style:italic;
+  background:rgba(10,10,12,.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(237,188,29,.06);border-radius:12px;padding:20px 24px;
+  box-shadow:0 4px 20px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.03);
   opacity:0;transform:translateY(20px);transition:opacity 1s ease .5s,transform 1s ease .5s;z-index:2;
 }
 .scene-chapter.in-view .chapter-num,
@@ -340,7 +345,14 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 .coin-float:hover .flip-hint,.coin-float:focus-within .flip-hint{opacity:.8}
 
 /* ═══ COIN INFO ═══ */
-.coin-info{flex:1;min-width:0;z-index:2}
+.coin-info{
+  flex:1;min-width:0;z-index:2;
+  background:rgba(10,10,12,.55);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid rgba(237,188,29,.08);
+  border-radius:16px;padding:28px 32px;
+  box-shadow:0 8px 32px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.04);
+}
 .coin-info .coin-year{
   font-family:var(--display);font-size:clamp(3rem,6vw,5rem);font-weight:300;
   color:var(--gold);line-height:1;margin-bottom:4px;
@@ -390,6 +402,9 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 .scene-multi .multi-history{
   font-size:.9rem;color:var(--gold-dim);font-style:italic;margin-bottom:40px;z-index:2;
   max-width:500px;
+  background:rgba(10,10,12,.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(237,188,29,.06);border-radius:12px;padding:16px 20px;
+  box-shadow:0 4px 20px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.03);
   opacity:0;transform:translateY(20px);transition:opacity .8s ease .2s,transform .8s ease .2s;
 }
 .scene-multi.in-view .multi-year-label,.scene-multi.in-view .multi-history{opacity:1;transform:translateY(0)}
@@ -431,10 +446,40 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 }
 .multi-card:hover .flip-hint-multi,.multi-card .mc-coin:focus-within .flip-hint-multi{opacity:.7}
 
+/* ═══ SNAP SCROLL ═══ */
+html{scroll-snap-type:y proximity}
+.scene{scroll-snap-align:center}
+.hero{scroll-snap-align:start}
+.era-divider{scroll-snap-align:none}
+
+/* ═══ NAV ARROWS (prev/next) ═══ */
+.scene-arrow{
+  position:fixed;top:50%;z-index:998;
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(10,10,12,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(237,188,29,.15);
+  color:var(--gold-dim);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;
+  transition:opacity .3s,color .2s,border-color .2s,transform .2s;
+}
+.scene-arrow.visible{opacity:.7;pointer-events:auto}
+.scene-arrow:hover{opacity:1;color:var(--gold);border-color:var(--gold);transform:translateY(-50%) scale(1.1)}
+.scene-arrow svg{width:18px;height:18px}
+.arrow-prev{left:16px;transform:translateY(-50%)}
+.arrow-next{right:16px;transform:translateY(-50%)}
+@media(max-width:800px){
+  .scene-arrow{width:36px;height:36px}
+  .arrow-prev{left:8px}
+  .arrow-next{right:8px}
+  .scene-arrow svg{width:14px;height:14px}
+}
+
 /* ═══ ERA DIVIDER ═══ */
 .era-divider{
   height:15vh;position:relative;
   background:linear-gradient(to bottom,transparent,rgba(237,188,29,.02),transparent);
+  scroll-snap-align:none;
 }
 
 /* ═══ FINALE ═══ */
@@ -1243,6 +1288,14 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
   <p><a href="index.html">Back to the collection</a> · <a href="https://cercit.github.io/me/" target="_blank" rel="noopener">About</a></p>
 </footer>
 
+<!-- SCENE NAV ARROWS -->
+<button class="scene-arrow arrow-prev" id="arrowPrev" aria-label="Previous scene">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+</button>
+<button class="scene-arrow arrow-next" id="arrowNext" aria-label="Next scene">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
+</button>
+
 <script>
 (function(){
   var progressBar = document.getElementById('scrollProgress');
@@ -1415,9 +1468,47 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
     if(link){
       e.preventDefault();
       var target = document.querySelector(link.getAttribute('href'));
-      if(target) target.scrollIntoView({behavior:'smooth',block:'center'});
+      if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
     }
   });
+
+  // SCENE NAV ARROWS
+  var arrowPrev = document.getElementById('arrowPrev');
+  var arrowNext = document.getElementById('arrowNext');
+  var allScenes = Array.from(document.querySelectorAll('.scene:not(.era-divider), .hero'));
+
+  function getCurrentSceneIndex(){
+    var scrollY = window.pageYOffset || document.documentElement.scrollTop;
+    var viewCenter = scrollY + window.innerHeight * 0.4;
+    var best = 0, bestDist = Infinity;
+    for(var i = 0; i < allScenes.length; i++){
+      var rect = allScenes[i].getBoundingClientRect();
+      var elTop = rect.top + scrollY;
+      var d = Math.abs(viewCenter - elTop);
+      if(d < bestDist){ bestDist = d; best = i; }
+    }
+    return best;
+  }
+
+  function updateArrows(){
+    var idx = getCurrentSceneIndex();
+    if(idx > 0){ arrowPrev.classList.add('visible'); }
+    else { arrowPrev.classList.remove('visible'); }
+    if(idx < allScenes.length - 1){ arrowNext.classList.add('visible'); }
+    else { arrowNext.classList.remove('visible'); }
+  }
+
+  arrowPrev.addEventListener('click', function(){
+    var idx = getCurrentSceneIndex();
+    if(idx > 0) allScenes[idx - 1].scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  arrowNext.addEventListener('click', function(){
+    var idx = getCurrentSceneIndex();
+    if(idx < allScenes.length - 1) allScenes[idx + 1].scrollIntoView({behavior:'smooth',block:'center'});
+  });
+
+  window.addEventListener('scroll', updateArrows, {passive:true});
+  updateArrows();
 
 })();
 </script>
