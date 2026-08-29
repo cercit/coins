@@ -24,7 +24,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;600;700&family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet">
 
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
@@ -35,7 +35,6 @@
   --dark:#0b0916;--dark-warm:#120e1f;--dark-panel:#1a1428;--dark-glass:rgba(18,14,31,.88);
   --serif:'EB Garamond',Georgia,serif;
   --display:'Cormorant Garamond','EB Garamond',Georgia,serif;
-  --deva:'Noto Serif Devanagari',serif;
   --sans:system-ui,-apple-system,sans-serif;
   --ease:.4s cubic-bezier(.19,1,.22,1);
   --metal:#c8ccd2;
@@ -169,9 +168,9 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
   background-size:60%;background-position:center 40%;background-repeat:no-repeat;
   filter:blur(60px) brightness(.3) saturate(.6);opacity:.4;will-change:transform;
 }
-.hero-deva{
+.hero-mark{
   position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  font-family:var(--deva);font-weight:700;font-size:min(30vw,340px);
+  font-family:var(--display);font-weight:700;font-size:min(30vw,340px);
   color:rgba(244,166,60,.06);line-height:1;z-index:1;
   pointer-events:none;user-select:none;
 }
@@ -222,24 +221,18 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 .scene-chapter .scene-histo::after{background:rgba(11,9,22,.4)}
 .finale .scene-histo::after{background:rgba(11,9,22,.5)}
 
-.scene-deva{
+.scene-mark{
   position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  font-family:var(--deva);font-weight:700;font-size:min(26vw,300px);
+  font-family:var(--display);font-weight:700;font-size:min(26vw,300px);
   color:rgba(244,166,60,.055);line-height:1;z-index:1;
   pointer-events:none;user-select:none;
   opacity:0;transition:opacity 1.8s ease;
 }
-.scene.in-view .scene-deva{opacity:1}
+.scene.in-view .scene-mark{opacity:1}
 
 /* ═══ CHAPTERS ═══ */
 .scene-chapter{min-height:100vh;flex-direction:column;text-align:center;padding:0 24px}
 .scene-chapter .chapter-num{font-family:var(--display);font-size:.7rem;letter-spacing:.5em;text-transform:uppercase;color:var(--saffron-deep);margin-bottom:12px;opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s ease;z-index:2}
-.scene-chapter .chapter-deva{
-  font-family:var(--deva);font-size:clamp(1.5rem,3.6vw,2.4rem);font-weight:600;
-  color:var(--green);letter-spacing:.16em;margin-bottom:14px;z-index:2;
-  opacity:0;transform:translateY(24px);transition:opacity 1s ease .05s,transform 1s ease .05s;
-  text-shadow:0 0 30px rgba(74,168,118,.3);
-}
 .scene-chapter .chapter-title{font-family:var(--display);font-weight:300;font-size:clamp(2.2rem,5.5vw,4.4rem);color:var(--saffron);letter-spacing:.1em;opacity:0;transform:translateY(40px);transition:opacity 1.2s ease .1s,transform 1.2s ease .1s;text-shadow:0 0 40px rgba(244,166,60,.2);z-index:2}
 .scene-chapter .chapter-years{font-size:.8rem;color:var(--ink-dim);letter-spacing:.3em;margin-top:10px;opacity:0;transform:translateY(20px);transition:opacity 1s ease .3s,transform 1s ease .3s;z-index:2}
 .scene-chapter .chapter-desc{
@@ -249,8 +242,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
   box-shadow:0 4px 20px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.03);
   opacity:0;transform:translateY(20px);transition:opacity 1s ease .5s,transform 1s ease .5s;z-index:2;
 }
-.scene-chapter.in-view .chapter-num,.scene-chapter.in-view .chapter-deva,
-.scene-chapter.in-view .chapter-title,.scene-chapter.in-view .chapter-years,
+.scene-chapter.in-view .chapter-num,.scene-chapter.in-view .chapter-title,.scene-chapter.in-view .chapter-years,
 .scene-chapter.in-view .chapter-desc{opacity:1;transform:translateY(0)}
 .scene-chapter::before{content:'';position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 50%,rgba(244,166,60,.05) 0%,transparent 60%);pointer-events:none}
 
@@ -316,12 +308,6 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
   border-radius:16px;padding:28px 32px;
   box-shadow:0 8px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.04);
 }
-.coin-info .coin-deva{
-  font-family:var(--deva);font-size:clamp(1.5rem,3vw,2.2rem);font-weight:600;
-  color:var(--green);line-height:1.2;margin-bottom:4px;letter-spacing:.06em;
-  opacity:0;transform:translateY(24px);transition:opacity .8s ease .15s,transform .8s ease .15s;
-  text-shadow:0 0 26px rgba(74,168,118,.32);
-}
 .coin-info .coin-year{
   font-family:var(--display);font-size:clamp(2.5rem,5.2vw,4.2rem);font-weight:300;
   color:var(--saffron);line-height:1;margin-bottom:4px;
@@ -334,31 +320,24 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
   opacity:0;transform:translateY(20px);transition:opacity .8s ease .35s,transform .8s ease .35s;
 }
 .coin-info .coin-note{font-size:.98rem;color:var(--ink);opacity:0;line-height:1.85;max-width:440px;transform:translateY(20px);transition:opacity .8s ease .5s,transform .8s ease .5s}
-.coin-info .coin-history{
-  margin-top:16px;padding-top:14px;border-top:1px solid rgba(244,166,60,.16);
-  font-size:.84rem;color:var(--saffron-deep);line-height:1.65;max-width:440px;letter-spacing:.01em;
-  opacity:0;transform:translateY(15px);transition:opacity .8s ease .7s,transform .8s ease .7s;
-}
-.coin-info .coin-history::before{content:'That year \2014 ';font-weight:600;color:var(--saffron)}
 .coin-info .coin-spec{
-  margin-top:12px;font-family:var(--sans);font-size:.62rem;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--ink-faint);opacity:0;transition:opacity .8s ease .8s;
+  margin-top:18px;padding-top:14px;border-top:1px solid rgba(244,166,60,.16);
+  font-family:var(--sans);font-size:.66rem;letter-spacing:.13em;line-height:1.9;
+  text-transform:uppercase;color:var(--saffron-deep);max-width:440px;
+  opacity:0;transition:opacity .8s ease .6s;
 }
-.scene-coin.in-view .coin-info .coin-deva,
 .scene-coin.in-view .coin-info .coin-year,
 .scene-coin.in-view .coin-info .coin-name{opacity:1;transform:translateY(0)}
 .scene-coin.in-view .coin-info .coin-note{opacity:.8;transform:translateY(0)}
-.scene-coin.in-view .coin-info .coin-history{opacity:1;transform:translateY(0)}
 .scene-coin.in-view .coin-info .coin-spec{opacity:.75}
 
 .from-right .coin-info{text-align:right}
-.from-right .coin-info .coin-note,.from-right .coin-info .coin-history{margin-left:auto}
+.from-right .coin-info .coin-note{margin-left:auto}
 @media(max-width:800px){
   .from-right .coin-info{text-align:center}
-  .from-right .coin-info .coin-note,.from-right .coin-info .coin-history{margin:0 auto}
+  .from-right .coin-info .coin-note{margin:0 auto}
   .coin-info{padding:22px 20px}
-  .coin-info .coin-note,.coin-info .coin-history{margin:0 auto}
-  .coin-info .coin-history{margin-top:12px;padding-top:12px}
+  .coin-info .coin-note{margin:0 auto}
 }
 
 .era-divider{height:15vh;position:relative;scroll-snap-align:none;background:linear-gradient(to bottom,transparent,rgba(244,166,60,.03),transparent)}
@@ -367,7 +346,6 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 .finale{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 24px;text-align:center;position:relative;overflow:hidden}
 .finale .scene-bg{background-image:url('assets/coins/311196_back.webp');filter:blur(80px) brightness(.15) saturate(.4)}
 .finale h2{font-family:var(--display);font-weight:300;font-size:clamp(2rem,5vw,3.6rem);color:var(--saffron);letter-spacing:.1em;margin-bottom:12px;z-index:2;text-shadow:0 0 40px rgba(244,166,60,.2)}
-.finale .finale-deva{font-family:var(--deva);font-size:clamp(1.1rem,2.6vw,1.8rem);color:var(--green);letter-spacing:.2em;margin-bottom:28px;z-index:2;text-shadow:0 0 30px rgba(74,168,118,.3)}
 .finale .stat-row{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(24px,5vw,60px);margin:34px 0 40px;z-index:2}
 .finale .stat{display:flex;flex-direction:column;align-items:center;gap:4px}
 .finale .stat b{font-family:var(--display);font-size:clamp(2rem,4.5vw,3.2rem);font-weight:300;color:var(--saffron);line-height:1}
@@ -439,7 +417,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
   <div class="hero-bg"></div>
   <div class="hero-histo"></div>
   <div class="hero-coin-bg" id="heroCoinBg"></div>
-  <div class="hero-deva" aria-hidden="true">५</div>
+  <div class="hero-mark" aria-hidden="true">5</div>
   <div class="hero-content" id="heroContent">
     <div class="hero-coin-wrap">
       <div class="hero-coin-glow"></div>
@@ -456,7 +434,6 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <section class="scene scene-chapter" data-reveal>
   <div class="scene-histo" style="background-image:url('assets/history-in/in_temple_carved.jpg')"></div>
   <p class="chapter-num">Chapter I</p>
-  <p class="chapter-deva">ताम्र निकल</p>
   <h2 class="chapter-title">Copper-Nickel</h2>
   <p class="chapter-years">1985 &ndash; 2006</p>
   <p class="chapter-desc">The five rupee coin arrived in 1985 as a thick copper-nickel piece of about nine grams. Over the next two decades it carried commemoratives for national figures and for United Nations and FAO themes, running alongside the plain circulating type.</p>
@@ -466,7 +443,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal data-year="1985">
   <div class="scene-histo" style="background-image:url('assets/history-in/in_delhi_fort.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/10624_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">१९८५</div>
+  <div class="scene-mark" aria-hidden="true">1985</div>
   <div class="scene-content from-left">
     <div class="coin-float era-cuni" tabindex="0" role="button" aria-label="1985 Indira Gandhi — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/10624_back.webp" alt="Indira Gandhi reverse">
@@ -474,12 +451,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">१९८५</p>
       <p class="coin-year">1985</p>
       <p class="coin-name">Indira Gandhi</p>
       <p class="coin-note">Prime minister from 1966 to 1977 and again from 1980, Indira Gandhi nationalised fourteen banks in 1969 and led India through the 1971 war that created Bangladesh. Her own bodyguards shot her dead on 31 October 1984, and this memorial coin followed.</p>
-      <p class="coin-history">Rajiv Gandhi signed the Punjab Accord with Sant Longowal in July and the Assam Accord in August. A bomb destroyed Air India Flight 182 off the Irish coast on 23 June, killing all 329 aboard. Mikhail Gorbachev took charge of the Soviet Union in March.</p>
-      <p class="coin-spec">5 Rupees · Copper-nickel · Round</p>
+      <p class="coin-spec">5 Rupees &middot; Copper-nickel &middot; 31.1 mm &middot; 12.6 g &middot; KM# 150</p>
     </div>
   </div>
 </div>
@@ -488,7 +463,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal data-year="1989">
   <div class="scene-histo" style="background-image:url('assets/history-in/in_flag.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/4850_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">१९८९</div>
+  <div class="scene-mark" aria-hidden="true">1989</div>
   <div class="scene-content from-right">
     <div class="coin-float era-cuni" tabindex="0" role="button" aria-label="1989 Jawaharlal Nehru — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/4850_back.webp" alt="Jawaharlal Nehru reverse">
@@ -496,12 +471,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">१९८९</p>
       <p class="coin-year">1989</p>
       <p class="coin-name">Jawaharlal Nehru</p>
       <p class="coin-note">Nehru was prime minister from August 1947 until his death in May 1964, ran the Planning Commission himself and kept India out of both Cold War blocs. The coin marks a hundred years since his birth on 14 November 1889.</p>
-      <p class="coin-history">The Berlin Wall opened on 9 November after weeks of protest across East Germany. Soviet troops finished pulling out of Afghanistan in February. India voted in November, and V. P. Singh replaced Rajiv Gandhi as prime minister on 2 December.</p>
-      <p class="coin-spec">5 Rupees · Copper-nickel · Round</p>
+      <p class="coin-spec">5 Rupees &middot; Copper-nickel (75% Copper, 25% Nickel) &middot; 31.1 mm &middot; 12.6 g &middot; KM# 151</p>
     </div>
   </div>
 </div>
@@ -510,7 +483,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal data-year="1994">
   <div class="scene-histo" style="background-image:url('assets/history-in/in_worker.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/5311_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">१९९४</div>
+  <div class="scene-mark" aria-hidden="true">1994</div>
   <div class="scene-content from-left">
     <div class="coin-float era-cuni" tabindex="0" role="button" aria-label="1994 World of Work — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/5311_back.webp" alt="World of Work reverse">
@@ -518,12 +491,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">१९९४</p>
       <p class="coin-year">1994</p>
       <p class="coin-name">World of Work</p>
       <p class="coin-note">The coin carries the legend World of Work and was struck for the seventy-fifth year of the International Labour Organisation, founded in 1919 with India among its original members. Few Indian coins take labour as the subject rather than a person.</p>
-      <p class="coin-history">Pneumonic plague broke out in Surat in September and emptied much of the city. Nelson Mandela was sworn in as South Africa's president in May, weeks after the country's first non-racial election. The Channel Tunnel opened for traffic the same month.</p>
-      <p class="coin-spec">5 Rupees · Copper-nickel · Round</p>
+      <p class="coin-spec">5 Rupees &middot; Copper-nickel &middot; 23.3 mm &middot; 8.9 g &middot; KM# 155</p>
     </div>
   </div>
 </div>
@@ -532,7 +503,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal data-year="1995">
   <div class="scene-histo" style="background-image:url('assets/history-in/in_archive.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/10788_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">१९९५</div>
+  <div class="scene-mark" aria-hidden="true">1995</div>
   <div class="scene-content from-right">
     <div class="coin-float era-cuni" tabindex="0" role="button" aria-label="1995 50 Years of the United Nations — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/10788_back.webp" alt="United Nations 50 years reverse">
@@ -540,12 +511,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">१९९५</p>
       <p class="coin-year">1995</p>
       <p class="coin-name">50 Years of the United Nations</p>
       <p class="coin-note">The United Nations Charter was signed at San Francisco on 26 June 1945 and came into force that October. India signed as an original member while still under British rule, and the coin marks fifty years of that membership.</p>
-      <p class="coin-history">India's first mobile phone call was made in July, from Calcutta to Delhi. VSNL opened public internet access on 15 August. A truck bomb destroyed the federal building in Oklahoma City on 19 April, killing 168 people.</p>
-      <p class="coin-spec">5 Rupees · Copper-nickel · Round</p>
+      <p class="coin-spec">5 Rupees &middot; Copper-nickel &middot; 23 mm &middot; 9.18 g &middot; KM# 156</p>
     </div>
   </div>
 </div>
@@ -554,7 +523,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal>
   <div class="scene-histo" style="background-image:url('assets/history-in/in_paddy.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/7016_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">१९९५</div>
+  <div class="scene-mark" aria-hidden="true">1995</div>
   <div class="scene-content from-left">
     <div class="coin-float era-cuni" tabindex="0" role="button" aria-label="1995 FAO — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/7016_back.webp" alt="FAO reverse">
@@ -562,12 +531,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">१९९५</p>
       <p class="coin-year">1995</p>
       <p class="coin-name">FAO</p>
       <p class="coin-note">The Food and Agriculture Organisation was founded on 16 October 1945 at Quebec, with India a member from the start. India struck FAO coins for two decades on themes of food production, and this one marks the organisation's fiftieth year.</p>
-      <p class="coin-history">Bombay was officially renamed Mumbai. In September, crowds queued at temples across the country after reports that stone Ganesha idols were drinking milk. Yitzhak Rabin was shot dead at a peace rally in Tel Aviv on 4 November.</p>
-      <p class="coin-spec">5 Rupees · Copper-nickel · Round</p>
+      <p class="coin-spec">5 Rupees &middot; Copper-nickel &middot; 23 mm &middot; 9 g &middot; KM# 157</p>
     </div>
   </div>
 </div>
@@ -576,7 +543,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal data-year="1996">
   <div class="scene-histo" style="background-image:url('assets/history-in/in_market.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/12048_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">१९९६</div>
+  <div class="scene-mark" aria-hidden="true">1996</div>
   <div class="scene-content from-right">
     <div class="coin-float era-cuni" tabindex="0" role="button" aria-label="1996 Mother's Health is Child's Health — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/12048_back.webp" alt="Mother's Health is Child's Health reverse">
@@ -584,12 +551,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">१९९६</p>
       <p class="coin-year">1996</p>
       <p class="coin-name">Mother's Health is Child's Health</p>
       <p class="coin-note">The legend Mother's Health is Child's Health turned a circulating coin into a public health message about maternal care and nutrition. India's maternal death rate then ranked among the world's highest, and most births still took place at home.</p>
-      <p class="coin-history">Sri Lanka won the cricket World Cup at Lahore in March, in a tournament hosted across the subcontinent. India had three prime ministers that year, ending with H. D. Deve Gowda in June. Leander Paes took a tennis bronze at the Atlanta Olympics.</p>
-      <p class="coin-spec">5 Rupees · Copper-nickel · Round</p>
+      <p class="coin-spec">5 Rupees &middot; Copper-nickel &middot; 23 mm &middot; 8.97 g &middot; KM# 159</p>
     </div>
   </div>
 </div>
@@ -598,7 +563,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal data-year="1999">
   <div class="scene-histo" style="background-image:url('assets/history-in/in_street.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/1608_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">१९९९</div>
+  <div class="scene-mark" aria-hidden="true">1999</div>
   <div class="scene-content from-left">
     <div class="coin-float era-cuni" tabindex="0" role="button" aria-label="1999 base type — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/1608_back.webp" alt="1999 base type reverse">
@@ -606,12 +571,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">१९९९</p>
       <p class="coin-year">1999</p>
       <p class="coin-name">The plain type</p>
       <p class="coin-note">This is the plain circulating type with no commemorative design, struck in copper-nickel with the Ashoka lion capital on the obverse and the value and year on the reverse. The metal in it came to be worth more than five rupees.</p>
-      <p class="coin-history">Fighting in Kargil ran from May to July after Pakistani troops occupied posts on the Indian side of the Line of Control. A cyclone hit the Odisha coast on 29 October and killed close to ten thousand people. Indian Airlines Flight 814 was hijacked on 24 December.</p>
-      <p class="coin-spec">5 Rupees · Copper-nickel · Round · also struck 2002</p>
+      <p class="coin-spec">5 Rupees &middot; Copper-nickel &middot; 23 mm &middot; 9 g &middot; KM# 154 &middot; also struck 2002</p>
     </div>
   </div>
 </div>
@@ -620,7 +583,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal data-year="2001">
   <div class="scene-histo" style="background-image:url('assets/history-in/in_jain_temple.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/6085_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">२००१</div>
+  <div class="scene-mark" aria-hidden="true">2001</div>
   <div class="scene-content from-right">
     <div class="coin-float era-cuni" tabindex="0" role="button" aria-label="2001 Bhagwan Mahavir Janm Kalyanak — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/6085_back.webp" alt="Bhagwan Mahavir reverse">
@@ -628,12 +591,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">२००१</p>
       <p class="coin-year">2001</p>
       <p class="coin-name">Bhagwan Mahavir Janm Kalyanak</p>
       <p class="coin-note">Mahavira, the twenty-fourth Tirthankara of the Jains, taught non-violence and renunciation in the sixth century BCE, in the same region and period as the Buddha. The coin belongs to the 2600th birth anniversary observance that began in April 2001.</p>
-      <p class="coin-history">An earthquake struck Bhuj in Gujarat on 26 January and killed more than twenty thousand people. Vajpayee and Musharraf met at Agra in July, and the summit ended without an agreement. Gunmen attacked the Indian Parliament on 13 December.</p>
-      <p class="coin-spec">5 Rupees · Copper-nickel · Round</p>
+      <p class="coin-spec">5 Rupees &middot; Copper-nickel &middot; 23.19 mm &middot; 9.07 g &middot; KM# 304</p>
     </div>
   </div>
 </div>
@@ -642,7 +603,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal data-year="2003">
   <div class="scene-histo" style="background-image:url('assets/history-in/in_mumbai_alt.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/10789_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">२००३</div>
+  <div class="scene-mark" aria-hidden="true">2003</div>
   <div class="scene-content from-left">
     <div class="coin-float era-cuni" tabindex="0" role="button" aria-label="2003 Dadabhai Naoroji — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/10789_back.webp" alt="Dadabhai Naoroji reverse">
@@ -650,12 +611,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">२००३</p>
       <p class="coin-year">2003</p>
       <p class="coin-name">Dadabhai Naoroji</p>
       <p class="coin-note">Dadabhai Naoroji worked out the drain theory, arguing in Poverty and Un-British Rule in India that colonial administration was pulling wealth out of the country. He won the Finsbury Central seat in 1892 and became the first Indian in the British House of Commons.</p>
-      <p class="coin-history">The shuttle Columbia broke apart on re-entry on 1 February, killing all seven crew including Kalpana Chawla. American and British forces invaded Iraq on 20 March. Two car bombs went off in Mumbai on 25 August, killing more than fifty people.</p>
-      <p class="coin-spec">5 Rupees · Copper-nickel · Round</p>
+      <p class="coin-spec">5 Rupees &middot; Copper-nickel &middot; 23 mm &middot; 9 g &middot; KM# 308</p>
     </div>
   </div>
 </div>
@@ -664,7 +623,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal data-year="2006">
   <div class="scene-histo" style="background-image:url('assets/history-in/in_hampi.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/5707_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">२००६</div>
+  <div class="scene-mark" aria-hidden="true">2006</div>
   <div class="scene-content from-right">
     <div class="coin-float era-cuni" tabindex="0" role="button" aria-label="2006 Mahatma Basaveshwara in copper-nickel — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/5707_back.webp" alt="Mahatma Basaveshwara reverse">
@@ -672,12 +631,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">२००६</p>
       <p class="coin-year">2006</p>
       <p class="coin-name">Mahatma Basaveshwara</p>
       <p class="coin-note">Basavanna was a minister at the court of King Bijjala II in twelfth century Karnataka, and used the post to attack caste rank and temple ritual. He founded the Lingayat movement and opened the Anubhava Mantapa at Kalyana, a hall open to any speaker.</p>
-      <p class="coin-history">Seven bombs went off on Mumbai suburban trains within eleven minutes on 11 July, killing about 190 people. George W. Bush visited Delhi in March and advanced the civil nuclear agreement. Astronomers reclassified Pluto as a dwarf planet in August.</p>
-      <p class="coin-spec">5 Rupees · Copper-nickel · Round · the last of the alloy</p>
+      <p class="coin-spec">5 Rupees &middot; Copper-nickel &middot; 23 mm &middot; 9 g &middot; KM# 324 &middot; the last of the alloy</p>
     </div>
   </div>
 </div>
@@ -688,7 +645,6 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <section class="scene scene-chapter" data-reveal>
   <div class="scene-histo" style="background-image:url('assets/history-in/in_industrial.jpg')"></div>
   <p class="chapter-num">Chapter II</p>
-  <p class="chapter-deva">इस्पात</p>
   <h2 class="chapter-title">Stainless Steel</h2>
   <p class="chapter-years">2004 &ndash; 2007</p>
   <p class="chapter-desc">From 2004 the coin was struck in ferritic stainless steel, an alloy with little scrap value. The change followed a long-running problem with coins being melted for their metal, and reports at the time described five rupee pieces smuggled out and turned into razor blades.</p>
@@ -698,7 +654,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal data-year="2004">
   <div class="scene-histo" style="background-image:url('assets/history-in/in_farmland.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/27349_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">२००४</div>
+  <div class="scene-mark" aria-hidden="true">2004</div>
   <div class="scene-content from-left">
     <div class="coin-float era-steel" tabindex="0" role="button" aria-label="2004 Birth Centenary of Lal Bahadur Shastri — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/27349_back.webp" alt="Lal Bahadur Shastri reverse">
@@ -706,12 +662,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">२००४</p>
       <p class="coin-year">2004</p>
       <p class="coin-name">Birth Centenary of Lal Bahadur Shastri</p>
       <p class="coin-note">Shastri was born on 2 October 1904, became prime minister in June 1964, and died at Tashkent on 11 January 1966 hours after signing an agreement with Pakistan. His slogan Jai Jawan Jai Kisan tied the soldier to the farmer during food rationing.</p>
-      <p class="coin-history">A tsunami from the Sumatra earthquake hit the Tamil Nadu coast and the Andamans on 26 December. The Congress-led alliance won the general election, and Manmohan Singh became prime minister on 22 May. Facebook started at Harvard in February.</p>
-      <p class="coin-spec">5 Rupees · Stainless steel · Round · first of the alloy</p>
+      <p class="coin-spec">5 Rupees &middot; Stainless steel &middot; 23 mm &middot; 6 g &middot; KM# 329a &middot; first of the alloy</p>
     </div>
   </div>
 </div>
@@ -720,7 +674,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal data-year="2005">
   <div class="scene-histo" style="background-image:url('assets/history-in/in_saltflat.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/27777_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">२००५</div>
+  <div class="scene-mark" aria-hidden="true">2005</div>
   <div class="scene-content from-right">
     <div class="coin-float era-steel" tabindex="0" role="button" aria-label="2005 Dandi March — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/27777_back.webp" alt="Dandi March reverse">
@@ -728,12 +682,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">२००५</p>
       <p class="coin-year">2005</p>
       <p class="coin-name">Dandi March</p>
       <p class="coin-note">Gandhi walked about 385 kilometres from Sabarmati Ashram to the sea at Dandi, leaving on 12 March 1930 with 78 marchers and breaking the salt law on 6 April. The coin marks seventy-five years since that walk.</p>
-      <p class="coin-history">Mumbai took 944 millimetres of rain on 26 July and the city stopped for days. The Right to Information Act came into force on 12 October. An earthquake in Kashmir on 8 October killed more than seventy thousand people, most of them on the Pakistani side.</p>
-      <p class="coin-spec">5 Rupees · Stainless steel · Round</p>
+      <p class="coin-spec">5 Rupees &middot; Stainless steel &middot; 23 mm &middot; 6 g</p>
     </div>
   </div>
 </div>
@@ -742,7 +694,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal>
   <div class="scene-histo" style="background-image:url('assets/history-in/in_kerala_backwater.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/5706_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">२००६</div>
+  <div class="scene-mark" aria-hidden="true">2006</div>
   <div class="scene-content from-left">
     <div class="coin-float era-steel" tabindex="0" role="button" aria-label="2006 Narayana Gurudev — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/5706_back.webp" alt="Narayana Gurudev reverse">
@@ -750,12 +702,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">२००६</p>
       <p class="coin-year">2006</p>
       <p class="coin-name">Narayana Gurudev</p>
       <p class="coin-note">Narayana Guru consecrated a Shiva idol at Aruvippuram in 1888, an act forbidden to a man of the Ezhava caste, and went on to build temples and schools across Kerala. The coin marks 150 years since his birth in 1856.</p>
-      <p class="coin-history">Medical students shut down hospitals in May, protesting against reserved seats for other backward classes in central institutions. Italy beat France on penalties in the World Cup final on 9 July. Muhammad Yunus won the Nobel Peace Prize for micro-lending in Bangladesh.</p>
-      <p class="coin-spec">5 Rupees · Stainless steel · Round</p>
+      <p class="coin-spec">5 Rupees &middot; Stainless steel &middot; 22.9 mm &middot; 6.03 g &middot; KM# 355a</p>
     </div>
   </div>
 </div>
@@ -764,7 +714,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal>
   <div class="scene-histo" style="background-image:url('assets/history-in/in_karnataka_ruins.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/27293_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">२००६</div>
+  <div class="scene-mark" aria-hidden="true">2006</div>
   <div class="scene-content from-right">
     <div class="coin-float era-steel" tabindex="0" role="button" aria-label="2006 Mahatma Basaveshwara in stainless steel — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/27293_back.webp" alt="Mahatma Basaveshwara stainless steel reverse">
@@ -772,12 +722,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">२००६</p>
       <p class="coin-year">2006</p>
       <p class="coin-name">Mahatma Basaveshwara, struck again</p>
       <p class="coin-note">The same subject as the copper-nickel piece, struck again in stainless steel as the mints changed alloy. Basavanna wrote his vachanas in spoken Kannada rather than Sanskrit, which put religious argument within reach of farmers and weavers.</p>
-      <p class="coin-history">North Korea tested a nuclear device on 9 October. Google bought YouTube the same month for 1.65 billion dollars. Lage Raho Munna Bhai ran through the autumn and put Gandhian nonviolence back into everyday conversation.</p>
-      <p class="coin-spec">5 Rupees · Stainless steel · Round · same design, new metal</p>
+      <p class="coin-spec">5 Rupees &middot; Stainless steel &middot; 23 mm &middot; 6 g &middot; KM# 324a &middot; same design, new metal</p>
     </div>
   </div>
 </div>
@@ -786,7 +734,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal>
   <div class="scene-histo" style="background-image:url('assets/history-in/in_oilrig.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/7121_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">२००६</div>
+  <div class="scene-mark" aria-hidden="true">2006</div>
   <div class="scene-content from-left">
     <div class="coin-float era-steel" tabindex="0" role="button" aria-label="2006 ONGC Anniversary — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/7121_back.webp" alt="ONGC Anniversary reverse">
@@ -794,12 +742,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">२००६</p>
       <p class="coin-year">2006</p>
       <p class="coin-name">ONGC Anniversary</p>
       <p class="coin-note">The Oil and Natural Gas Commission was set up in 1956 to find oil in a country that imported almost all of it. The coin marks fifty years, and the Bombay High field found offshore in 1974 remains the company's biggest strike.</p>
-      <p class="coin-history">Nepal's king gave up direct rule in April after weeks of street protest. Saddam Hussein was hanged in Baghdad on 30 December. Twitter went live in July with a 140-character limit.</p>
-      <p class="coin-spec">5 Rupees · Stainless steel · Round</p>
+      <p class="coin-spec">5 Rupees &middot; Stainless steel &middot; 22.8 mm &middot; 6.03 g &middot; KM# 354</p>
     </div>
   </div>
 </div>
@@ -808,7 +754,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal>
   <div class="scene-histo" style="background-image:url('assets/history-in/in_mumbai.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/27645_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">२००६</div>
+  <div class="scene-mark" aria-hidden="true">2006</div>
   <div class="scene-content from-right">
     <div class="coin-float era-steel" tabindex="0" role="button" aria-label="2006 State Bank of India — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/27645_back.webp" alt="State Bank of India reverse">
@@ -816,12 +762,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">२००६</p>
       <p class="coin-year">2006</p>
       <p class="coin-name">State Bank of India</p>
       <p class="coin-note">The State Bank of India traces itself to the Bank of Calcutta, opened in June 1806, and the coin marks two hundred years from that date. The present bank was created by an Act of Parliament in 1955, taking over the Imperial Bank of India.</p>
-      <p class="coin-history">India won a Test series in the West Indies in June, their first there since 1971. Montenegro voted for independence from Serbia in May. Nintendo released the Wii in November.</p>
-      <p class="coin-spec">5 Rupees · Stainless steel · Round</p>
+      <p class="coin-spec">5 Rupees &middot; Stainless steel &middot; 23 mm &middot; 6 g &middot; KM# 357</p>
     </div>
   </div>
 </div>
@@ -830,7 +774,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal data-year="2007">
   <div class="scene-histo" style="background-image:url('assets/history-in/in_steel.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/5021_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">२००७</div>
+  <div class="scene-mark" aria-hidden="true">2007</div>
   <div class="scene-content from-left">
     <div class="coin-float era-steel" tabindex="0" role="button" aria-label="2007 base type — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/5021_back.webp" alt="2007 base type reverse">
@@ -838,12 +782,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">२००७</p>
       <p class="coin-year">2007</p>
       <p class="coin-name">The plain type, in steel</p>
       <p class="coin-note">The 2007 plain type carries no commemorative subject and is struck in ferritic stainless steel. The switch came after copper-nickel coins were melted down for their metal, and the steel piece sits lighter in the hand than the older one.</p>
-      <p class="coin-history">Pratibha Patil was sworn in as India's first woman President on 25 July. The first iPhone went on sale in the United States on 29 June. The rupee climbed to around 39 to the dollar, its strongest in nearly a decade.</p>
-      <p class="coin-spec">5 Rupees · Stainless steel · Round</p>
+      <p class="coin-spec">5 Rupees &middot; Stainless steel &middot; 23 mm &middot; 6 g &middot; KM# 330</p>
     </div>
   </div>
 </div>
@@ -852,7 +794,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal>
   <div class="scene-histo" style="background-image:url('assets/history-in/in_amritsar.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/32705_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">२००७</div>
+  <div class="scene-mark" aria-hidden="true">2007</div>
   <div class="scene-content from-right">
     <div class="coin-float era-steel" tabindex="0" role="button" aria-label="2007 Shaheed Bhagat Singh — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/32705_back.webp" alt="Shaheed Bhagat Singh reverse">
@@ -860,12 +802,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">२००७</p>
       <p class="coin-year">2007</p>
       <p class="coin-name">Shaheed Bhagat Singh</p>
       <p class="coin-note">The coin marks a hundred years since Bhagat Singh's birth in September 1907. He and Batukeshwar Dutt threw bombs and leaflets into the Central Legislative Assembly in April 1929 and waited to be arrested, and he was hanged at Lahore on 23 March 1931.</p>
-      <p class="coin-history">India won the first World Twenty20 at Johannesburg on 24 September, beating Pakistan by five runs. A bomb tore through the Samjhauta Express near Panipat on 18 February and killed 68 people. Police firing at Nandigram in West Bengal killed fourteen villagers in March.</p>
-      <p class="coin-spec">5 Rupees · Stainless steel · Round · last of the alloy</p>
+      <p class="coin-spec">5 Rupees &middot; Stainless steel &middot; 23 mm &middot; 6 g &middot; KM# 406 &middot; last of the alloy</p>
     </div>
   </div>
 </div>
@@ -876,7 +816,6 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <section class="scene scene-chapter" data-reveal>
   <div class="scene-histo" style="background-image:url('assets/history-in/in_brass_pots.jpg')"></div>
   <p class="chapter-num">Chapter III</p>
-  <p class="chapter-deva">पीतल</p>
   <h2 class="chapter-title">Nickel Brass</h2>
   <p class="chapter-years">2009 &ndash; 2026</p>
   <p class="chapter-desc">Nickel brass came in 2009 and the coin turned golden and got smaller. This era carries the widest spread of commemorative subjects, running from a canonised nun in Kerala to the founder of the Indian Statistical Institute.</p>
@@ -886,7 +825,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal data-year="2009">
   <div class="scene-histo" style="background-image:url('assets/history-in/in_brass.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/12049_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">२००९</div>
+  <div class="scene-mark" aria-hidden="true">2009</div>
   <div class="scene-content from-left">
     <div class="coin-float era-brass" tabindex="0" role="button" aria-label="2009 base type — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/12049_back.webp" alt="2009 base type reverse">
@@ -894,12 +833,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">२००९</p>
       <p class="coin-year">2009</p>
       <p class="coin-name">The plain type, in brass</p>
       <p class="coin-note">Nickel brass replaced stainless steel for the five rupee coin in 2009. The new piece runs about 23 mm across and roughly 6 grams, golden in colour, and sits lighter in the hand than either coin before it.</p>
-      <p class="coin-history">The Satyam accounting fraud broke open in January. Barack Obama was sworn in the same month, and the general election in April and May returned the UPA to power. Sri Lanka's civil war ended in May.</p>
-      <p class="coin-spec">5 Rupees · Nickel brass · Round · also struck 2010</p>
+      <p class="coin-spec">5 Rupees &middot; Nickel brass &middot; 23 mm &middot; 6 g &middot; KM# 373 &middot; also struck 2010</p>
     </div>
   </div>
 </div>
@@ -908,7 +845,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal>
   <div class="scene-histo" style="background-image:url('assets/history-in/in_govt_delhi.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/13934_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">२००९</div>
+  <div class="scene-mark" aria-hidden="true">2009</div>
   <div class="scene-content from-right">
     <div class="coin-float era-brass" tabindex="0" role="button" aria-label="2009 60 Years of the Commonwealth — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/13934_back.webp" alt="60 Years of the Commonwealth reverse">
@@ -916,12 +853,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">२००९</p>
       <p class="coin-year">2009</p>
       <p class="coin-name">60 Years of the Commonwealth</p>
       <p class="coin-note">Marks sixty years since the London Declaration of 1949, which let India stay in the Commonwealth after becoming a republic. That formula, a republic recognising the Crown as head of the association, was worked out largely for India's case.</p>
-      <p class="coin-history">Chandrayaan-1 data confirmed traces of water on the Moon in September. A. R. Rahman took two Oscars in February for Slumdog Millionaire. The H1N1 flu spread across most of the world through the year.</p>
-      <p class="coin-spec">5 Rupees · Nickel brass · Round</p>
+      <p class="coin-spec">5 Rupees &middot; Nickel brass &middot; 23 mm &middot; 6 g &middot; KM# 376</p>
     </div>
   </div>
 </div>
@@ -930,7 +865,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal>
   <div class="scene-histo" style="background-image:url('assets/history-in/in_redfort.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/16924_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">२००९</div>
+  <div class="scene-mark" aria-hidden="true">2009</div>
   <div class="scene-content from-left">
     <div class="coin-float era-brass" tabindex="0" role="button" aria-label="2009 Dr. Rajendra Prasad — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/16924_back.webp" alt="Dr. Rajendra Prasad reverse">
@@ -938,12 +873,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">२००९</p>
       <p class="coin-year">2009</p>
       <p class="coin-name">Dr. Rajendra Prasad</p>
       <p class="coin-note">Rajendra Prasad, born 3 December 1884, presided over the Constituent Assembly and then served as India's first President from 1950 to 1962. He remains the only person to hold two full terms in that office, and the coin marks his 125th birth anniversary.</p>
-      <p class="coin-history">The Delhi High Court read down Section 377 in July. Parliament passed the Right to Education Act in August. Michael Jackson died in June.</p>
-      <p class="coin-spec">5 Rupees · Nickel brass · Round</p>
+      <p class="coin-spec">5 Rupees &middot; Nickel brass &middot; 23 mm &middot; 6 g &middot; KM# 392</p>
     </div>
   </div>
 </div>
@@ -952,7 +885,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal>
   <div class="scene-histo" style="background-image:url('assets/history-in/in_kerala_church.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/10716_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">२००९</div>
+  <div class="scene-mark" aria-hidden="true">2009</div>
   <div class="scene-content from-right">
     <div class="coin-float era-brass" tabindex="0" role="button" aria-label="2009 Saint Alphonsa — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/10716_back.webp" alt="Saint Alphonsa reverse">
@@ -960,12 +893,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">२००९</p>
       <p class="coin-year">2009</p>
       <p class="coin-name">Saint Alphonsa</p>
       <p class="coin-note">Alphonsa Muttathupadathu, a Franciscan Clarist nun from Kerala, died in 1946 at thirty-five after years of illness. She was canonised in Rome in October 2008, the first woman of Indian origin declared a saint by the Catholic Church.</p>
-      <p class="coin-history">The second IPL season was played in South Africa because it clashed with the general election. General Motors filed for bankruptcy in June. The world economy was still working through the aftermath of the 2008 crash.</p>
-      <p class="coin-spec">5 Rupees · Nickel brass · Round</p>
+      <p class="coin-spec">5 Rupees &middot; Nickel brass &middot; 23 mm &middot; 6 g &middot; KM# 365</p>
     </div>
   </div>
 </div>
@@ -974,7 +905,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal data-year="2010">
   <div class="scene-histo" style="background-image:url('assets/history-in/in_library.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/33016_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">२०१०</div>
+  <div class="scene-mark" aria-hidden="true">2010</div>
   <div class="scene-content from-left">
     <div class="coin-float era-brass" tabindex="0" role="button" aria-label="2010 Comptroller and Auditor General of India — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/33016_back.webp" alt="Comptroller and Auditor General reverse">
@@ -982,12 +913,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">२०१०</p>
       <p class="coin-year">2010</p>
       <p class="coin-name">Comptroller and Auditor General of India</p>
       <p class="coin-note">The Comptroller and Auditor General audits government spending and reports to Parliament, an office written into Article 148 of the Constitution. The coin marks 150 years of the institution, dated from the appointment of the first Auditor General in 1860.</p>
-      <p class="coin-history">Delhi hosted the Commonwealth Games in October. Sachin Tendulkar made the first double century in one day internationals in February at Gwalior. The Deepwater Horizon rig blew out in the Gulf of Mexico in April.</p>
-      <p class="coin-spec">5 Rupees · Nickel brass · Round</p>
+      <p class="coin-spec">5 Rupees &middot; Nickel brass &middot; 23 mm &middot; 6 g &middot; KM# 403</p>
     </div>
   </div>
 </div>
@@ -996,7 +925,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal>
   <div class="scene-histo" style="background-image:url('assets/history-in/in_mumbai_night.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/18700_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">२०१०</div>
+  <div class="scene-mark" aria-hidden="true">2010</div>
   <div class="scene-content from-right">
     <div class="coin-float era-brass" tabindex="0" role="button" aria-label="2010 Platinum Jubilee of the Reserve Bank of India — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/18700_back.webp" alt="Platinum Jubilee of RBI reverse">
@@ -1004,12 +933,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">२०१०</p>
       <p class="coin-year">2010</p>
       <p class="coin-name">Platinum Jubilee of the Reserve Bank of India</p>
       <p class="coin-note">The Reserve Bank began operations on 1 April 1935 and was nationalised in 1949. The coin marks seventy-five years of the bank that issues the currency and sets the policy rate.</p>
-      <p class="coin-history">The Allahabad High Court delivered its Ayodhya title verdict in September. Spain won the football World Cup in South Africa in July. Thirty-three miners were brought out of a collapsed shaft in Chile in October.</p>
-      <p class="coin-spec">5 Rupees · Nickel brass · Round</p>
+      <p class="coin-spec">5 Rupees &middot; Nickel brass &middot; 23 mm &middot; 6 g &middot; KM# 387</p>
     </div>
   </div>
 </div>
@@ -1018,7 +945,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal data-year="2011">
   <div class="scene-histo" style="background-image:url('assets/history-in/in_howrah.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/16925_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">२०११</div>
+  <div class="scene-mark" aria-hidden="true">2011</div>
   <div class="scene-content from-left">
     <div class="coin-float era-brass" tabindex="0" role="button" aria-label="2011 Rabindranath Tagore — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/16925_back.webp" alt="Rabindranath Tagore reverse">
@@ -1026,12 +953,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">२०११</p>
       <p class="coin-year">2011</p>
       <p class="coin-name">Rabindranath Tagore</p>
       <p class="coin-note">Rabindranath Tagore, born 7 May 1861, won the Nobel Prize in Literature in 1913, the first person from outside Europe to take it. He wrote the words and music of what later became the national anthem, and the coin marks his 150th birth anniversary.</p>
-      <p class="coin-history">India won the cricket World Cup at the Wankhede on 2 April. An earthquake and tsunami hit north-east Japan in March and wrecked the Fukushima plant. Anna Hazare's fasts against corruption drew large crowds through the year.</p>
-      <p class="coin-spec">5 Rupees · Nickel brass · Round</p>
+      <p class="coin-spec">5 Rupees &middot; Nickel brass &middot; 23 mm &middot; 6 g &middot; KM# 393</p>
     </div>
   </div>
 </div>
@@ -1040,7 +965,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal data-year="2012">
   <div class="scene-histo" style="background-image:url('assets/history-in/in_parliament.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/35107_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">२०१२</div>
+  <div class="scene-mark" aria-hidden="true">2012</div>
   <div class="scene-content from-right">
     <div class="coin-float era-brass" tabindex="0" role="button" aria-label="2012 Indian Parliament — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/35107_back.webp" alt="Indian Parliament reverse">
@@ -1048,12 +973,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">२०१२</p>
       <p class="coin-year">2012</p>
       <p class="coin-name">Indian Parliament</p>
       <p class="coin-note">The first Lok Sabha met on 13 May 1952, after the country's first general election under universal adult franchise. The coin marks sixty years of that chamber and shows Sansad Bhavan, the circular Council House opened in 1927.</p>
-      <p class="coin-history">Two grid failures in July left much of north and east India without power across parts of two days. Sachin Tendulkar reached his hundredth international century in March. The December gang rape in Delhi brought months of protest.</p>
-      <p class="coin-spec">5 Rupees · Nickel brass · Round</p>
+      <p class="coin-spec">5 Rupees &middot; Nickel brass &middot; 23 mm &middot; 6 g &middot; KM# 404</p>
     </div>
   </div>
 </div>
@@ -1062,7 +985,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal>
   <div class="scene-histo" style="background-image:url('assets/history-in/in_himalaya.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/44902_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">२०१२</div>
+  <div class="scene-mark" aria-hidden="true">2012</div>
   <div class="scene-content from-left">
     <div class="coin-float era-brass" tabindex="0" role="button" aria-label="2012 Shri Mata Vaishno Devi Shrine Board — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/44902_back.webp" alt="Shri Mata Vaishno Devi Shrine Board reverse">
@@ -1070,12 +993,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">२०१२</p>
       <p class="coin-year">2012</p>
       <p class="coin-name">Shri Mata Vaishno Devi Shrine Board</p>
       <p class="coin-note">The Jammu and Kashmir government set up the Shri Mata Vaishno Devi Shrine Board in 1986 to run the cave shrine in the Trikuta hills above Katra. The board took over the offerings, the track and the pilgrim arrangements, and the coin marks its silver jubilee.</p>
-      <p class="coin-history">Pranab Mukherjee was sworn in as President in July. India took six medals at the London Olympics, its highest count at any Games to that point. NASA's Curiosity rover landed on Mars in August.</p>
-      <p class="coin-spec">5 Rupees · Nickel brass · Round</p>
+      <p class="coin-spec">5 Rupees &middot; Nickel brass &middot; 23 mm &middot; 6 g &middot; KM# 429</p>
     </div>
   </div>
 </div>
@@ -1084,7 +1005,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal data-year="2016">
   <div class="scene-histo" style="background-image:url('assets/history-in/in_mysore_palace.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/105618_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">२०१६</div>
+  <div class="scene-mark" aria-hidden="true">2016</div>
   <div class="scene-content from-right">
     <div class="coin-float era-brass" tabindex="0" role="button" aria-label="2016 University of Mysore Centenary — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/105618_back.webp" alt="University of Mysore Centenary reverse">
@@ -1092,12 +1013,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">२०१६</p>
       <p class="coin-year">2016</p>
       <p class="coin-name">University of Mysore Centenary</p>
       <p class="coin-note">The University of Mysore opened on 27 July 1916, the sixth university in India and the first in a princely state. It was set up under Krishnaraja Wadiyar IV with M. Visvesvaraya as Dewan, and the coin marks its centenary.</p>
-      <p class="coin-history">The government withdrew 500 and 1000 rupee notes on 8 November. P. V. Sindhu and Sakshi Malik won India's two medals at the Rio Olympics in August. Britain voted to leave the European Union in June.</p>
-      <p class="coin-spec">5 Rupees · Nickel brass · Round</p>
+      <p class="coin-spec">5 Rupees &middot; Nickel brass &middot; 23 mm &middot; 6 g &middot; KM# 496</p>
     </div>
   </div>
 </div>
@@ -1106,7 +1025,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal data-year="2018">
   <div class="scene-histo" style="background-image:url('assets/history-in/in_kolkata.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/148616_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">२०१८</div>
+  <div class="scene-mark" aria-hidden="true">2018</div>
   <div class="scene-content from-left">
     <div class="coin-float era-brass" tabindex="0" role="button" aria-label="2018 125th Birth Anniversary of PC Mahalanobis — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/148616_back.webp" alt="PC Mahalanobis reverse">
@@ -1114,12 +1033,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">२०१८</p>
       <p class="coin-year">2018</p>
       <p class="coin-name">125th Birth Anniversary of PC Mahalanobis</p>
       <p class="coin-note">Prasanta Chandra Mahalanobis, born 29 June 1893, founded the Indian Statistical Institute in 1931 and built the country's large-scale sample survey system. He shaped the Second Five Year Plan, and the coin marks his 125th birth anniversary.</p>
-      <p class="coin-history">Kerala flooded in August, the worst since 1924. The Supreme Court struck down Section 377 in September. The Statue of Unity was unveiled in Gujarat on 31 October.</p>
-      <p class="coin-spec">5 Rupees · Nickel brass · Round</p>
+      <p class="coin-spec">5 Rupees &middot; Nickel brass &middot; 23 mm &middot; 6 g &middot; KM# 480</p>
     </div>
   </div>
 </div>
@@ -1128,7 +1045,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal data-year="2020">
   <div class="scene-histo" style="background-image:url('assets/history-in/in_market_alt.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/161818_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">२०२०</div>
+  <div class="scene-mark" aria-hidden="true">2020</div>
   <div class="scene-content from-right">
     <div class="coin-float era-brass" tabindex="0" role="button" aria-label="2020 base type — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/161818_back.webp" alt="2020 base type reverse">
@@ -1136,12 +1053,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">२०२०</p>
       <p class="coin-year">2020</p>
       <p class="coin-name">The new series</p>
       <p class="coin-note">A redesigned coin series was announced in 2019, with denominations graded by size so they can be told apart by touch. The five rupee stayed in nickel brass at the same weight, and the 2020 coins carry the new series design.</p>
-      <p class="coin-history">The national lockdown began on 25 March and ran in stages for months. Indian and Chinese troops fought in the Galwan valley in June. The IPL was played in the United Arab Emirates with empty stands.</p>
-      <p class="coin-spec">5 Rupees · Nickel brass · Round</p>
+      <p class="coin-spec">5 Rupees &middot; Nickel brass &middot; 25 mm &middot; 6.74 g &middot; KM# 513</p>
     </div>
   </div>
 </div>
@@ -1150,7 +1065,7 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
 <div class="scene scene-coin" data-reveal data-year="2025">
   <div class="scene-histo" style="background-image:url('assets/history-in/in_tricolour.jpg')"></div>
   <div class="scene-bg" style="background-image:url('assets/coins/311196_back.webp')"></div>
-  <div class="scene-deva" aria-hidden="true">२०२५</div>
+  <div class="scene-mark" aria-hidden="true">2025</div>
   <div class="scene-content from-left">
     <div class="coin-float era-brass" tabindex="0" role="button" aria-label="2025 75th Year of Independence — click or press Enter to flip">
       <img class="coin-img" src="assets/coins/311196_back.webp" alt="75th Year of Independence reverse">
@@ -1158,12 +1073,10 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
       <div class="coin-shadow"></div><span class="flip-hint">Click to flip</span>
     </div>
     <div class="coin-info">
-      <p class="coin-deva">२०२५</p>
       <p class="coin-year">2025</p>
       <p class="coin-name">75th Year of Independence</p>
       <p class="coin-note">Counts seventy-five years from 15 August 1947, when British rule ended and the subcontinent was partitioned. The anniversary programme, Azadi ka Amrit Mahotsav, opened in March 2021, and commemorative issues on the theme continued to appear in the years after.</p>
-      <p class="coin-history">The Maha Kumbh at Prayagraj ran from January into February and drew crowds counted in the hundreds of millions. Donald Trump began a second term on 20 January. Shubhanshu Shukla flew to the space station in June on the Axiom-4 mission.</p>
-      <p class="coin-spec">5 Rupees · Nickel brass · Round · also struck 2026</p>
+      <p class="coin-spec">5 Rupees &middot; Nickel brass &middot; 25 mm &middot; 6.74 g &middot; KM# 540 &middot; also struck 2026</p>
     </div>
   </div>
 </div>
@@ -1173,7 +1086,6 @@ body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x
   <div class="scene-histo" style="background-image:url('assets/history-in/in_goldentemple.jpg')"></div>
   <div class="scene-bg"></div>
   <h2>Three Metals, One Denomination</h2>
-  <p class="finale-deva">पाँच रुपये</p>
   <div class="stat-row">
     <div class="stat"><b>41</b><span>years</span></div>
     <div class="stat"><b>31</b><span>types</span></div>

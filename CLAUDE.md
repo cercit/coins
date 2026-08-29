@@ -39,9 +39,11 @@ china.html                   "The Middle Kingdom" — immersive China scroll exp
                              Serves both #/x/china-lunar and #/x/china-mountains
 india.html                   "Three Metals" — India 5 Rupee scroll experience, standalone
                              Indigo (#0b0916) with saffron (#f4a63c) + India green (#4aa876)
-                             Noto Serif Devanagari + Cormorant Garamond, Devanagari year watermarks
+                             Cormorant Garamond + EB Garamond. English only, no Devanagari
+                             Latin year watermark per scene (.scene-mark), big "5" on the hero
                              3 chapters by ALLOY, not by date: copper-nickel, stainless steel, nickel brass
                              31 coin types, 1985–2026. Coin rim tinted to its real metal via .era-* classes
+                             Spec line carries real data from collection.json: diameter, weight, KM ref
                              Serves #/x/india-five-rupees
 mockup-museum.html           Exhibition mockup page (design prototype)
 404.html                     GitHub Pages 404
@@ -142,7 +144,11 @@ Coins are organised **Country → Issuer → Ruling authority**. A country with 
 
 Same architecture as timeline.html but a distinct Chinese theme: imperial red (#e0454a) and gold (#e8b64c) on near-black (#0d0708), Noto Serif SC + Cormorant Garamond, and a large Chinese character watermark behind each scene (猴 鸡 狗 猪 鼠 牛 虎 兔 龙 蛇 马 for the zodiac, 泰山 武夷山 峨眉山 黄山 for the mountains). Backgrounds come from `assets/history-cn/` and are rendered desaturated with a warm sepia cast — not the flat greyscale used on timeline.html.
 
-**India** — `#/x/india-five-rupees` redirects to `india.html` ("Three Metals"), 31 coin types across 1985–2026. Organised by **alloy rather than by date**, which is the point of the page: copper-nickel (1985–2006, 10 coins), stainless steel (2004–2007, 8), nickel brass (2009–2026, 13). India kept changing the alloy because the metal in the coin came to be worth more than its face value, and coins were being melted down. Each coin's rim is tinted to the metal it was actually struck in via `.era-cuni` / `.era-steel` / `.era-brass`, which set a `--metal` custom property. Indigo (#0b0916) with saffron (#f4a63c) and India green (#4aa876), Noto Serif Devanagari, and the year in Devanagari numerals as the scene watermark.
+**India** — `#/x/india-five-rupees` redirects to `india.html` ("Three Metals"), 31 coin types across 1985–2026. Organised by **alloy rather than by date**, which is the point of the page: copper-nickel (1985–2006, 10 coins), stainless steel (2004–2007, 8), nickel brass (2009–2026, 13). India kept changing the alloy because the metal in the coin came to be worth more than its face value, and coins were being melted down. Each coin's rim is tinted to the metal it was actually struck in via `.era-cuni` / `.era-steel` / `.era-brass`, which set a `--metal` custom property. Indigo (#0b0916) with saffron (#f4a63c) and India green (#4aa876). The page is English only — no Devanagari — with the year as a Latin watermark behind each scene.
+
+Instead of a "That year" history block, each coin ends with a spec line built from real `collection.json` fields: denomination, composition, diameter, weight, KM reference. That makes the shrinking visible in the data, 31.1 mm and 12.6 g in 1985 down to 25 mm and 6.74 g in 2025.
+
+**There is no mint field in the Numista export.** Do not add per-coin mint attributions unless the data arrives from somewhere real. India struck these at four mints (Mumbai, Kolkata, Hyderabad, Noida) identified by a mark under the year, and a single coin type is often struck at several, so it cannot be inferred from the type alone.
 
 Note the count vocabulary: the collection holds **39 physical 5-rupee coins**, **31 distinct N numbers** (what the page shows as scenes, called "types"), and **27 distinct variant strings** (what the foyer card computes as "designs", since the four base types share the variant name "(base type)"). Say "types" for the 31.
 
