@@ -440,9 +440,12 @@ button { font-family: inherit; }
 .collection-map-section .map-countries path[data-map-bucket="4"] { fill: var(--map-collected-4); }
 .collection-map-section .map-countries path[data-map-state="collected"] { cursor: pointer; }
 .collection-map-section .map-countries path[data-map-state="collected"]:hover,
-.collection-map-section .map-countries path[data-map-state="collected"]:focus-visible {
+.collection-map-section .map-countries path[data-map-state="collected"]:focus-visible,
+.collection-map-section .map-countries a:focus-visible path[data-map-state="collected"] {
   stroke: var(--ink); stroke-width: 1.3; outline: none;
 }
+
+.collection-map-section .map-countries a:focus { outline: none; }
 
 .map-legend { display: flex; align-items: center; gap: 6px; margin: 12px 0 2px; font-size: .72rem; color: var(--ink-faint); }
 .map-swatch { width: 22px; height: 12px; border-radius: 3px; border: 1px solid var(--map-border); }
@@ -937,7 +940,7 @@ button { font-family: inherit; }
   .object { grid-template-columns: 1fr; gap: 18px; }
 }
 @media (max-width: 640px) {
-  .header-link { display: none; }
+  .header-link { padding: 6px 11px; }
   .exhibit-page { padding: 14px; }
   .object-label { padding: 16px; }
   .label-tomb > div { grid-template-columns: 1fr; gap: 0; }
@@ -1153,3 +1156,21 @@ button { font-family: inherit; }
   transition: border-color .15s, color .15s;
 }
 .exhibit-foot .exhibit-btn:hover { border-color: var(--gold); color: var(--gold-text); }
+
+/* ---------- link to the static country page (country/{slug}/) ---------- */
+.page-link { margin: 14px 0 0; font-size: .88rem; }
+.page-link a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ---------- mobile: bigger tap targets (WCAG 2.5.8) ---------- */
+.site-footer p { line-height: 2.1; }
+.site-footer a { display: inline-block; padding: 6px 2px; line-height: 1.4; }
+@media (max-width: 640px) {
+  .header-row { gap: 10px; }
+  .brand-text { font-size: 1.15rem; }
+  .header-link, .theme-toggle { min-height: 40px; }
+  .header-link { display: inline-flex; align-items: center; margin-left: auto; }
+  .theme-toggle { width: 40px; height: 40px; }
+}
+@media (pointer: coarse) {
+  .map-region-chip { min-height: 44px; padding: 8px 14px; }
+}

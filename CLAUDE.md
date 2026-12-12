@@ -14,6 +14,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 npm run serve              # static file server at http://localhost:4321
 npm run build-data         # rebuild collection.json from Numista CSV (also runs check-prose)
 npm run check-prose        # validate speciality.json against collection data
+npm run build-pages        # regenerate country/*/index.html, the hub country list and sitemap.xml
 npm run process-images     # background removal + resize + WebP → assets/coins/
 npm run build-world-map    # regenerate world-map.svg from GeoJSON source
 npm test                   # node --test assets/map-utils.test.js
@@ -46,6 +47,15 @@ india.html                   "Three Metals" — India 5 Rupee scroll experience,
                              Spec line carries real data from collection.json: diameter, weight, KM ref
                              Serves #/x/india-five-rupees
 mockup-museum.html           Exhibition mockup page (design prototype)
+country/                     GENERATED static pages, one per country (country/{name-slug}/index.html)
+                             plus country/index.html (A-Z by region). Built by scripts/build-country-pages.js
+                             from collection.json: coins listed in the HTML, unique title/description,
+                             canonical, OG, JSON-LD (CollectionPage + ItemList, author = #person).
+                             Never hand-edit; rerun `npm run build-pages`. The same script rewrites the
+                             static country list in index.html (between country-list markers),
+                             data/country-pages.json (slug -> page folder, read by app.js) and sitemap.xml.
+                             World-map countries are real <a href="country/.../"> links; a plain click
+                             is intercepted and opens the app's #/c/ view instead.
 404.html                     GitHub Pages 404
 llms.txt                     LLM-friendly site description for AI crawlers
 robots.txt / sitemap.xml     SEO
