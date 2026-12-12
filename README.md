@@ -1,6 +1,6 @@
 # World of Coins
 
-A personal numismatic collection — 674 coins from 102 countries and 121 issuing
+A personal numismatic collection — 770 coins from 102 countries and 120 issuing
 authorities — browsable by world map or by flag. Pick a country, and the drawer opens:
 every coin photographed front and back, background removed, with denomination, year and a
 short write-up on what's distinctive about that country's coinage.

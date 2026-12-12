@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-**World of Coins** — a personal numismatic collection site (674 coins, 102 countries, 121 issuing authorities). Browsable by interactive world map and flag grid. Hosted at **cercit.github.io/coins** via GitHub Pages. Owner: Sameer Shreenivas Mittimani (Numista handle: dhuryodhana).
+**World of Coins** — a personal numismatic collection site (770 coins, 102 countries, 120 issuing authorities). Browsable by interactive world map and flag grid. Hosted at **cercit.github.io/coins** via GitHub Pages. Owner: Sameer Shreenivas Mittimani (Numista handle: dhuryodhana).
 
 **Repo is private** — never make public or push without explicit user approval.
 
