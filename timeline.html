@@ -525,6 +525,24 @@ html{scroll-snap-type:y proximity}
 .site-footer a{color:var(--gold);text-decoration:none;transition:color .2s}
 .site-footer a:hover{color:var(--gold-glow);text-decoration:underline}
 .site-footer p{font-family:var(--sans);font-size:.75rem;color:var(--ink-dim);margin:4px 0}
+/* ═══ MOBILE + TAP TARGETS (SEO audit, Dec 2026) ═══ */
+.hero .subtitle{color:var(--ink)}
+.hero .read-time{color:var(--ink-dim);font-size:.66rem}
+.site-footer a{display:inline-block;padding:10px 6px;min-height:44px;line-height:24px}
+.site-footer p+p{margin-top:0}
+.year-nav{gap:0}
+.year-nav a{box-sizing:content-box;padding:6px 11px;background-clip:content-box}
+.strip-year{display:inline-flex;align-items:center;min-height:32px;padding:6px 11px;font-size:.66rem}
+@media(max-width:800px){
+  /* Keep the whole hero above the fixed year strip (46px) on small screens. */
+  .hero{height:130svh}
+  .hero-content{height:100svh;padding:0 0 64px;box-sizing:border-box}
+  .hero-coin-wrap{width:min(200px,52vw);height:min(200px,52vw);margin-bottom:28px}
+  .hero h1{font-size:clamp(2rem,10vw,2.6rem);letter-spacing:.1em;line-height:1.15}
+  .hero .scroll-cue{bottom:calc(46px + 6svh)}
+  .scene-arrow{width:44px;height:44px}
+}
+
 </style>
 </head>
 <body>
