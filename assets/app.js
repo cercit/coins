@@ -3,16 +3,6 @@
 
   var app = document.getElementById('app');
   var headerStats = document.getElementById('header-stats');
-  var themeBtn = document.getElementById('theme-toggle');
-
-  themeBtn.addEventListener('click', function () {
-    var cur = document.documentElement.getAttribute('data-theme');
-    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-    var next = isDark ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    try { localStorage.setItem('coins-theme', next); } catch (e) {}
-  });
-
   var DATA = null;
   var state = { query: '', region: 'All', sort: 'series' };
   var REGION_ORDER = ['All', 'Africa', 'Americas', 'Asia', 'Europe', 'Oceania', 'Historical & Regional'];
@@ -32,7 +22,7 @@
 
   fetch('data/collection.json').then(function (r) { return r.json(); }).then(function (d) {
     DATA = d;
-    headerStats.innerHTML =
+    if (headerStats) headerStats.innerHTML =
       '<span><b>' + d.totalCoins + '</b> coins</span>' +
       '<span><b>' + d.countryCount + '</b> countries</span>' +
       '<span><b>' + d.issuerCount + '</b> issuers</span>';

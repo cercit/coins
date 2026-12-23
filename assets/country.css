@@ -22,6 +22,7 @@
   background: var(--gold); color: #17120c; font-weight: 600; font-size: .9rem; text-decoration: none;
 }
 .cp-btn:hover, .cp-btn:focus-visible { background: var(--gold-bright); color: #17120c; }
+.cp-btn:not(.cp-btn-ghost), .cp-btn:not(.cp-btn-ghost):hover { background: #f5a623; color: #14110a; } /* the main button, same gold on all my sites */
 .cp-btn-ghost { background: transparent; color: var(--gold-text); border: 1px solid var(--gold); }
 .cp-btn-ghost:hover, .cp-btn-ghost:focus-visible { background: color-mix(in srgb, var(--gold) 14%, transparent); color: var(--gold-text); }
 

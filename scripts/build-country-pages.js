@@ -125,7 +125,7 @@ function head(o) {
 <script>
 (function(){
   try {
-    var t = localStorage.getItem('coins-theme');
+    var t = localStorage.getItem('sameer-portfolio-theme');
     if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
   } catch (e) {}
 })();
@@ -134,17 +134,7 @@ function head(o) {
 </head>
 <body class="static-page">
 
-<header class="site-header">
-  <div class="wrap header-row">
-    <a class="brand" href="${o.base}">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" class="mark-ring"/><circle cx="20" cy="20" r="12" class="mark-face"/></svg>
-      </span>
-      <span class="brand-text">World of Coins</span>
-    </a>
-    <a class="header-link" href="${o.base}country/">Countries</a>
-  </div>
-</header>
+<script src="https://samsm.vercel.app/assets/frame.js?v=2" data-site="coins"></script>
 `;
 }
 
@@ -153,7 +143,6 @@ function foot() {
 <footer class="site-footer">
   <div class="wrap">
     <p>A personal numismatic collection, catalogued with <a href="https://en.numista.com" target="_blank" rel="noopener">Numista</a>. Flags via <a href="https://flagcdn.com" target="_blank" rel="noopener">flagcdn</a>.</p>
-    <p><a href="https://samsm.vercel.app/">Back to my main site</a></p>
   </div>
 </footer>
 </body>
