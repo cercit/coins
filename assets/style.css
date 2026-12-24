@@ -93,7 +93,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .map-region-list { margin-top: 26px; }
 .map-region-list-title { margin-bottom: 14px; font-size: 16px; font-weight: 600; color: var(--s-ink); }
 .map-region-list-items { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; }
-.map-tip { position: absolute; left: 0; top: 0; z-index: 5; transform: translate(-50%, calc(-100% - 14px)); padding: 7px 16px; border-radius: 999px; background: var(--s-face); box-shadow: var(--s-up-1); font-size: 15px; font-weight: 600; line-height: 1.4; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s ease; }
+.map-tip { position: absolute; left: 0; top: 0; z-index: 5; transform: translate(-50%, calc(-100% - 14px)); padding: 7px 16px; border-radius: 999px; background: var(--s-top, var(--s-face)); box-shadow: var(--s-up-1); font-size: 15px; font-weight: 600; line-height: 1.4; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s ease; }
 .map-tip[data-show="1"] { opacity: 1; }
 @media (hover: none) { .map-tip { display: none; } }
 

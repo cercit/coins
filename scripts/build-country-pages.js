@@ -21,7 +21,7 @@ const SITE = 'https://samsm.vercel.app/coins/';
 const PERSON = 'https://samsm.vercel.app/#person';
 const WEBSITE = SITE + '#website';
 const OG_IMAGE = SITE + 'assets/og-cover.png';
-const CSS_VERSION = '3';
+const CSS_VERSION = '52';
 
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/collection.json'), 'utf8'));
 
@@ -101,7 +101,7 @@ countries.forEach(c => {
 function head(o) {
   return `<!doctype html>
 <html lang="en">
-<head><script async src="https://samsm.vercel.app/assets/gtm.js?v=51"></script>
+<head><script async src="https://samsm.vercel.app/assets/gtm.js?v=52"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(o.title)}</title>
@@ -120,14 +120,14 @@ function head(o) {
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23e7e5e1%22 stroke=%22%23ff5a36%22 stroke-width=%226%22/></svg>">
 <script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
 <link rel="stylesheet" href="https://samsm.vercel.app/assets/fonts.css">
-<link rel="stylesheet" href="https://samsm.vercel.app/assets/soft.css?v=51">
+<link rel="stylesheet" href="https://samsm.vercel.app/assets/soft.css?v=52">
 <link rel="stylesheet" href="${o.base}assets/style.css?v=${CSS_VERSION}">
 <link rel="stylesheet" href="${o.base}assets/country.css?v=${CSS_VERSION}">
 <script type="application/ld+json">${JSON.stringify(o.jsonld)}</script>
 </head>
 <body class="static-page">
 
-<script src="https://samsm.vercel.app/assets/frame.js?v=51" data-site="coins"></script>
+<script src="https://samsm.vercel.app/assets/frame.js?v=52" data-site="coins"></script>
 `;
 }
 
