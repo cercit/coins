@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<head><script async src="https://samsm.vercel.app/assets/gtm.js?v=51"></script>
 <meta charset="UTF-8">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UK Round Pound 1983–2015: Every Design and Portrait | World of Coins</title>
+<title>UK Round Pound 1983–2015: Designs and Portraits | World of Coins</title>
 <meta name="description" content="Every UK round pound from 1983 to 2015: 38 coins, 7 chapters, each reverse design and obverse portrait, set against the events of its year.">
 <meta name="keywords" content="UK round pound, £1 coin, coin timeline, numismatic timeline, British coinage, Royal Mint, pound coin history">
 <link rel="canonical" href="https://samsm.vercel.app/coins/timeline.html">
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="World of Coins">
-<meta property="og:title" content="UK Round Pound 1983–2015: Every Design and Portrait | World of Coins">
+<meta property="og:title" content="UK Round Pound 1983–2015: Designs and Portraits | World of Coins">
 <meta property="og:description" content="Every UK round pound from 1983 to 2015: 38 coins, 7 chapters, each reverse design and obverse portrait, set against the events of its year.">
 <meta property="og:url" content="https://samsm.vercel.app/coins/timeline.html">
 <meta property="og:image" content="https://samsm.vercel.app/coins/assets/coins/1389_back.webp">
@@ -28,525 +29,16 @@
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23161310%22 stroke=%22%23c9a15a%22 stroke-width=%226%22/></svg>">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;600;700&display=swap" rel="stylesheet">
-
+<link rel="preload" as="image" href="assets/history/bg_parliament_dusk.webp" fetchpriority="high">
+<link rel="stylesheet" href="https://samsm.vercel.app/assets/fonts.css">
+<link rel="stylesheet" href="https://samsm.vercel.app/assets/soft.css?v=51">
+<link rel="stylesheet" href="assets/story.css">
 <style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --gold:#edbc1d;--gold-dim:#a8872a;--gold-glow:#f5d76e;--gold-soft:rgba(237,188,29,.15);
-  --ink:#f0e6d2;--ink-dim:#9e9585;--ink-faint:#6b6359;
-  --dark:#0a0a0c;--dark-warm:#12100e;--dark-panel:#1a1714;--dark-glass:rgba(18,16,14,.88);
-  --serif:'EB Garamond',Georgia,serif;
-  --display:'Cormorant Garamond','EB Garamond',Georgia,serif;
-  --sans:system-ui,-apple-system,sans-serif;
-  --ease:.4s cubic-bezier(.19,1,.22,1);
-}
-html{background:var(--dark);scroll-behavior:smooth}
-body{font-family:var(--serif);color:var(--ink);background:var(--dark);overflow-x:hidden;line-height:1.7;-webkit-font-smoothing:antialiased}
-:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:2px}
-::selection{background:rgba(237,188,29,.25);color:var(--ink)}
-
-/* ═══ TOP NAV ═══ */
-.top-nav{
-  position:fixed;top:0;left:0;right:0;z-index:1000;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 24px;height:52px;
-  background:var(--dark-glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border-bottom:1px solid rgba(237,188,29,.1);
-  opacity:0;transform:translateY(-100%);transition:opacity .4s ease,transform .4s ease;
-}
-.top-nav.visible{opacity:1;transform:translateY(0)}
-.top-nav .nav-brand{
-  display:flex;align-items:center;gap:10px;
-  font-family:var(--display);font-size:.95rem;letter-spacing:.08em;
-  color:var(--gold);text-decoration:none;transition:color .2s;
-}
-.top-nav .nav-brand:hover{color:var(--gold-glow)}
-.nav-brand svg{width:22px;height:22px;flex-shrink:0}
-.nav-brand .mark-ring{fill:none;stroke:currentColor;stroke-width:2.5}
-.nav-brand .mark-face{fill:currentColor;opacity:.25}
-.nav-actions{display:flex;align-items:center;gap:10px}
-.nav-btn{
-  background:none;border:1px solid rgba(237,188,29,.2);color:var(--ink-dim);
-  width:34px;height:34px;border-radius:50%;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  transition:all .2s;position:relative;
-}
-.nav-btn:hover,.nav-btn:focus-visible{color:var(--gold);border-color:var(--gold)}
-.nav-btn svg{width:15px;height:15px}
-.share-tooltip{
-  position:absolute;top:calc(100% + 8px);right:0;
-  background:var(--dark-panel);color:var(--ink);
-  font-family:var(--sans);font-size:.7rem;padding:5px 10px;
-  border-radius:6px;border:1px solid var(--gold-dim);
-  white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;
-}
-.share-tooltip.show{opacity:1}
-
-/* ═══ SCROLL PROGRESS ═══ */
-.scroll-progress{position:fixed;top:0;left:0;height:3px;background:var(--gold);z-index:1001;width:0%;box-shadow:0 0 12px rgba(237,188,29,.6)}
-
-/* ═══ YEAR NAV (DESKTOP) ═══ */
-.year-nav{
-  position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:100;
-  display:flex;flex-direction:column;gap:3px;
-  opacity:.3;transition:opacity .4s;
-}
-.year-nav:hover,.year-nav:focus-within{opacity:.9}
-.year-nav a{
-  display:block;width:3px;height:12px;background:var(--ink-dim);border-radius:2px;
-  transition:all .3s;text-decoration:none;outline:none;
-}
-.year-nav a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:3px}
-.year-nav a.active,.year-nav a:hover{background:var(--gold);height:20px;width:4px}
-.year-nav a.active{box-shadow:0 0 8px rgba(237,188,29,.4)}
-@media(max-width:800px){.year-nav{display:none}}
-
-/* ═══ YEAR NAV (MOBILE) ═══ */
-.mobile-year-strip{
-  display:none;position:fixed;bottom:0;left:0;right:0;z-index:999;
-  background:var(--dark-glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border-top:1px solid rgba(237,188,29,.12);
-  padding:8px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
-  scrollbar-width:none;
-}
-.mobile-year-strip::-webkit-scrollbar{display:none}
-@media(max-width:800px){.mobile-year-strip{display:flex}}
-.mobile-year-strip .strip-inner{display:flex;gap:5px;padding:0 14px;flex-shrink:0}
-.strip-year{
-  font-family:var(--sans);font-size:.6rem;font-weight:500;
-  letter-spacing:.06em;color:var(--ink-dim);
-  padding:5px 9px;border-radius:16px;border:1px solid transparent;
-  text-decoration:none;white-space:nowrap;transition:all .2s;
-}
-.strip-year:hover,.strip-year:focus-visible{color:var(--gold);border-color:var(--gold-dim)}
-.strip-year.active{color:var(--gold);border-color:var(--gold);background:rgba(237,188,29,.08)}
-
-/* ═══ FLOATING PARTICLES ═══ */
-.particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.particle{
-  position:absolute;width:2px;height:2px;border-radius:50%;
-  background:var(--gold);opacity:0;
-  animation:float-particle linear infinite;
-}
-@keyframes float-particle{
-  0%{opacity:0;transform:translateY(100vh) scale(0)}
-  10%{opacity:.25}90%{opacity:.25}
-  100%{opacity:0;transform:translateY(-20vh) scale(1)}
-}
-
-/* ═══ BACK TO TOP ═══ */
-.back-to-top{
-  position:fixed;bottom:82px;right:22px;z-index:999;
-  width:42px;height:42px;border-radius:50%;
-  background:var(--dark-panel);border:1px solid var(--gold-dim);
-  color:var(--gold);cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  opacity:0;transform:translateY(16px);pointer-events:none;
-  transition:opacity .3s,transform .3s;font-size:1rem;
-}
-.back-to-top.visible{opacity:.8;transform:translateY(0);pointer-events:auto}
-.back-to-top:hover{opacity:1;box-shadow:0 0 16px rgba(237,188,29,.2)}
-@media(max-width:800px){.back-to-top{bottom:112px;right:12px;width:38px;height:38px}}
-
-/* ═══ HERO ═══ */
-.hero{
-  height:150vh;position:relative;overflow:hidden;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-}
-.hero-bg{
-  position:absolute;inset:0;
-  background:radial-gradient(ellipse at 50% 60%,#1a150e 0%,var(--dark) 70%);
-}
-.hero-coin-bg{
-  position:absolute;inset:-20%;
-  background-image:url('assets/coins/1389_back.webp');
-  background-size:60%;background-position:center 40%;background-repeat:no-repeat;
-  filter:blur(60px) brightness(.3) saturate(.6);opacity:.4;
-  will-change:transform;
-}
-.hero-histo{
-  position:absolute;inset:0;z-index:0;
-  background-image:url('assets/history/bg_parliament_dusk.jpg');
-  background-size:cover;background-position:center;
-  filter:grayscale(1) brightness(.5) contrast(1.1);
-  opacity:.35;
-}
-.hero-content{
-  position:sticky;top:0;height:100vh;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  will-change:transform,opacity;z-index:2;
-}
-.hero-coin-wrap{position:relative;width:260px;height:260px;margin-bottom:48px}
-.hero-coin{
-  width:100%;height:100%;border-radius:50%;object-fit:cover;
-  border:2px solid var(--gold);
-  box-shadow:0 0 80px rgba(237,188,29,.2),0 0 160px rgba(237,188,29,.05);
-  animation:hero-float 6s ease-in-out infinite;
-}
-@keyframes hero-float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-15px) rotate(2deg)}}
-.hero-coin-glow{
-  position:absolute;inset:-50px;border-radius:50%;
-  background:radial-gradient(circle,rgba(237,188,29,.12) 0%,transparent 70%);
-  animation:glow-pulse 4s ease-in-out infinite alternate;
-}
-@keyframes glow-pulse{from{transform:scale(.9);opacity:.5}to{transform:scale(1.3);opacity:1}}
-.hero h1{
-  font-family:var(--display);font-weight:300;font-size:clamp(2.8rem,7vw,5.5rem);
-  color:var(--gold);letter-spacing:.15em;text-transform:uppercase;
-  text-align:center;text-shadow:0 0 60px rgba(237,188,29,.2);
-}
-.hero .subtitle{
-  font-family:var(--serif);font-size:clamp(.85rem,1.8vw,1.1rem);
-  color:var(--ink-dim);letter-spacing:.3em;text-transform:uppercase;margin-top:16px;
-}
-.hero .read-time{
-  font-family:var(--sans);font-size:.6rem;color:var(--ink-faint);
-  letter-spacing:.2em;text-transform:uppercase;margin-top:18px;
-}
-.hero .scroll-cue{
-  position:absolute;bottom:15vh;left:50%;transform:translateX(-50%);
-  display:flex;flex-direction:column;align-items:center;gap:12px;
-}
-.scroll-cue span{font-size:.65rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold-dim)}
-.scroll-arrow{
-  width:20px;height:20px;border-right:1px solid var(--gold-dim);border-bottom:1px solid var(--gold-dim);
-  transform:rotate(45deg);animation:arrow-bob 2s ease-in-out infinite;
-}
-@keyframes arrow-bob{0%,100%{transform:rotate(45deg) translate(0,0);opacity:.4}50%{transform:rotate(45deg) translate(4px,4px);opacity:1}}
-
-/* ═══ SCENE ═══ */
-.scene{
-  position:relative;min-height:100vh;
-  display:flex;align-items:center;justify-content:center;
-  padding:10vh 24px;overflow:hidden;
-}
-
-/* Historical atmospheric layer — sits behind everything, visible as a real photo */
-.scene-histo{
-  position:absolute;inset:0;z-index:0;
-  background-size:cover;background-position:center;background-repeat:no-repeat;
-  filter:grayscale(1) brightness(.55) contrast(1.1);
-  opacity:0;transition:opacity 2s ease;
-}
-.scene-histo::after{
-  content:'';position:absolute;inset:0;
-  background:rgba(10,10,12,.5);
-}
-.scene.in-view .scene-histo{opacity:1}
-
-/* Coin blur layer — sits above histo */
-.scene-bg{
-  position:absolute;inset:-10%;z-index:1;
-  background-size:cover;background-position:center;background-repeat:no-repeat;
-  filter:blur(50px) brightness(.2) saturate(.5);
-  opacity:0;transition:opacity 1.5s ease;
-  will-change:opacity;
-}
-.scene.in-view .scene-bg{opacity:.15}
-
-/* Chapter histo — slightly more presence */
-.scene-chapter .scene-histo::after{background:rgba(10,10,12,.35)}
-/* Finale histo — softer */
-.finale .scene-histo::after{background:rgba(10,10,12,.45)}
-
-/* ═══ CHAPTER SCENES ═══ */
-.scene-chapter{min-height:100vh;flex-direction:column;text-align:center;padding:0 24px}
-.scene-chapter .chapter-num{
-  font-family:var(--display);font-size:.7rem;letter-spacing:.5em;
-  text-transform:uppercase;color:var(--gold-dim);margin-bottom:12px;
-  opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s ease;z-index:2;
-}
-.scene-chapter .chapter-title{
-  font-family:var(--display);font-weight:300;font-size:clamp(2.2rem,5.5vw,4.5rem);
-  color:var(--gold);letter-spacing:.1em;
-  opacity:0;transform:translateY(40px);transition:opacity 1.2s ease .1s,transform 1.2s ease .1s;
-  text-shadow:0 0 40px rgba(237,188,29,.15);z-index:2;
-}
-.scene-chapter .chapter-years{
-  font-size:.8rem;color:var(--ink-dim);letter-spacing:.3em;margin-top:10px;
-  opacity:0;transform:translateY(20px);transition:opacity 1s ease .3s,transform 1s ease .3s;z-index:2;
-}
-.scene-chapter .chapter-desc{
-  max-width:550px;margin:28px auto 0;font-size:1rem;color:var(--ink-dim);
-  line-height:1.9;font-style:italic;
-  background:rgba(10,10,12,.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border:1px solid rgba(237,188,29,.06);border-radius:12px;padding:20px 24px;
-  box-shadow:0 4px 20px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.03);
-  opacity:0;transform:translateY(20px);transition:opacity 1s ease .5s,transform 1s ease .5s;z-index:2;
-}
-.scene-chapter.in-view .chapter-num,
-.scene-chapter.in-view .chapter-title,
-.scene-chapter.in-view .chapter-years,
-.scene-chapter.in-view .chapter-desc{opacity:1;transform:translateY(0)}
-.scene-chapter::before{
-  content:'';position:absolute;inset:0;z-index:1;
-  background:radial-gradient(ellipse at 50% 50%,rgba(237,188,29,.04) 0%,transparent 60%);
-  pointer-events:none;
-}
-
-/* ═══ COIN SCENES ═══ */
-.scene-coin{min-height:90vh;gap:clamp(30px,6vw,80px);max-width:1100px;margin:0 auto;z-index:1}
-.scene-coin .scene-content{display:flex;align-items:center;gap:clamp(30px,6vw,80px);z-index:2;position:relative;width:100%}
-.scene-coin .scene-content.from-left{flex-direction:row}
-.scene-coin .scene-content.from-right{flex-direction:row-reverse}
-@media(max-width:800px){
-  .scene-coin .scene-content,.scene-coin .scene-content.from-left,.scene-coin .scene-content.from-right{
-    flex-direction:column;text-align:center;
-  }
-}
-
-/* ═══ COIN VISUAL ═══ */
-.coin-float{
-  flex:0 0 auto;position:relative;
-  width:clamp(200px,30vw,360px);height:clamp(200px,30vw,360px);
-  will-change:transform;cursor:pointer;
-  opacity:0;transform:translateX(-80px) scale(.8) rotate(-8deg);
-  transition:opacity 1s var(--ease),transform 1.2s var(--ease);
-}
-.coin-float[tabindex]{outline:none}
-.coin-float:focus-visible{box-shadow:0 0 0 3px rgba(237,188,29,.5);border-radius:50%}
-.from-right .coin-float{transform:translateX(80px) scale(.8) rotate(8deg)}
-.scene-coin.in-view .coin-float{opacity:1;transform:translateX(0) scale(1) rotate(0deg);animation:coin-drift 8s ease-in-out infinite 1.2s}
-@keyframes coin-drift{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-12px) rotate(1.5deg)}75%{transform:translateY(8px) rotate(-1deg)}}
-
-.coin-float .coin-img{
-  width:100%;height:100%;border-radius:50%;object-fit:cover;
-  border:2px solid var(--gold);
-  box-shadow:0 10px 60px rgba(0,0,0,.7),0 0 40px rgba(237,188,29,.12);
-  position:relative;z-index:2;background:var(--dark-panel);
-  transition:box-shadow .5s,transform .6s,opacity .6s;
-}
-.coin-float:hover .coin-img{box-shadow:0 15px 80px rgba(0,0,0,.8),0 0 60px rgba(237,188,29,.25)}
-.coin-float .coin-shadow{
-  position:absolute;bottom:-20px;left:10%;right:10%;height:40px;
-  background:radial-gradient(ellipse,rgba(237,188,29,.1) 0%,transparent 70%);
-  filter:blur(15px);z-index:1;
-}
-.coin-float .coin-back-img{
-  position:absolute;top:0;left:0;width:100%;height:100%;border-radius:50%;
-  object-fit:cover;border:2px solid var(--gold);background:var(--dark-panel);
-  opacity:0;z-index:3;transform:rotateY(180deg);
-  transition:opacity .6s,transform .6s;
-}
-.coin-float.flipped .coin-img{opacity:0;transform:rotateY(180deg)}
-.coin-float.flipped .coin-back-img{opacity:1;transform:rotateY(0)}
-
-/* Flip hint */
-.flip-hint{
-  position:absolute;bottom:6px;left:50%;transform:translateX(-50%);z-index:4;
-  font-family:var(--sans);font-size:.55rem;letter-spacing:.12em;
-  color:var(--gold-dim);background:rgba(10,10,12,.7);
-  padding:2px 10px;border-radius:10px;
-  opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;
-}
-.coin-float:hover .flip-hint,.coin-float:focus-within .flip-hint{opacity:.8}
-
-/* ═══ COIN INFO ═══ */
-.coin-info{
-  flex:1;min-width:0;z-index:2;
-  background:rgba(10,10,12,.55);
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  border:1px solid rgba(237,188,29,.08);
-  border-radius:16px;padding:28px 32px;
-  box-shadow:0 8px 32px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.04);
-}
-.coin-info .coin-year{
-  font-family:var(--display);font-size:clamp(3rem,6vw,5rem);font-weight:300;
-  color:var(--gold);line-height:1;margin-bottom:4px;
-  opacity:0;transform:translateY(30px);transition:opacity .8s ease .2s,transform .8s ease .2s;
-  text-shadow:0 0 30px rgba(237,188,29,.1);
-}
-.coin-info .coin-name{
-  font-family:var(--serif);font-size:clamp(1.2rem,2.5vw,1.8rem);font-weight:600;
-  color:var(--ink);margin-bottom:12px;
-  opacity:0;transform:translateY(20px);transition:opacity .8s ease .35s,transform .8s ease .35s;
-}
-.coin-info .coin-note{
-  font-size:1rem;color:var(--ink);opacity:0;line-height:1.8;max-width:440px;
-  transform:translateY(20px);transition:opacity .8s ease .5s,transform .8s ease .5s;
-}
-.coin-info .coin-history{
-  margin-top:16px;padding-top:14px;border-top:1px solid rgba(237,188,29,.15);
-  font-size:.85rem;color:var(--gold-dim);line-height:1.6;max-width:440px;
-  font-style:italic;letter-spacing:.01em;
-  opacity:0;transform:translateY(15px);transition:opacity .8s ease .7s,transform .8s ease .7s;
-}
-.coin-info .coin-history::before{
-  content:'Meanwhile \2014 ';font-weight:600;color:var(--gold);font-style:normal;
-}
-.scene-coin.in-view .coin-info .coin-year,
-.scene-coin.in-view .coin-info .coin-name{opacity:1;transform:translateY(0)}
-.scene-coin.in-view .coin-info .coin-note{opacity:.75;transform:translateY(0)}
-.scene-coin.in-view .coin-info .coin-history{opacity:1;transform:translateY(0)}
-
-.from-right .coin-info{text-align:right}
-.from-right .coin-info .coin-note,.from-right .coin-info .coin-history{margin-left:auto}
-@media(max-width:800px){
-  .from-right .coin-info{text-align:center}
-  .from-right .coin-info .coin-note,.from-right .coin-info .coin-history{margin:0 auto}
-  .coin-info .coin-note,.coin-info .coin-history{margin:0 auto}
-  .coin-info .coin-history{margin-top:12px;padding-top:12px}
-}
-
-/* ═══ MULTI-COIN SCENES ═══ */
-.scene-multi{min-height:90vh;flex-direction:column;text-align:center}
-.scene-multi .multi-year-label{
-  font-family:var(--display);font-size:clamp(3rem,6vw,5rem);font-weight:300;
-  color:var(--gold);margin-bottom:12px;z-index:2;
-  opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s ease;
-  text-shadow:0 0 30px rgba(237,188,29,.1);
-}
-.scene-multi .multi-history{
-  font-size:.9rem;color:var(--gold-dim);font-style:italic;margin-bottom:40px;z-index:2;
-  max-width:500px;
-  background:rgba(10,10,12,.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border:1px solid rgba(237,188,29,.06);border-radius:12px;padding:16px 20px;
-  box-shadow:0 4px 20px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.03);
-  opacity:0;transform:translateY(20px);transition:opacity .8s ease .2s,transform .8s ease .2s;
-}
-.scene-multi.in-view .multi-year-label,.scene-multi.in-view .multi-history{opacity:1;transform:translateY(0)}
-
-.multi-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(24px,4vw,50px);z-index:2}
-.multi-card{
-  width:clamp(140px,20vw,200px);text-align:center;
-  opacity:0;transform:translateY(40px) scale(.85);
-  transition:opacity .8s var(--ease),transform .8s var(--ease);
-}
-.multi-card.in-view{opacity:1;transform:translateY(0) scale(1)}
-.multi-card .mc-coin{
-  position:relative;width:100%;aspect-ratio:1;cursor:pointer;
-}
-.multi-card .mc-coin[tabindex]{outline:none}
-.multi-card .mc-coin:focus-visible{box-shadow:0 0 0 3px rgba(237,188,29,.5);border-radius:50%}
-.multi-card .mc-coin img{
-  width:100%;height:100%;border-radius:50%;object-fit:cover;
-  border:2px solid var(--gold);
-  box-shadow:0 8px 40px rgba(0,0,0,.6),0 0 25px rgba(237,188,29,.1);
-  transition:transform .5s var(--ease),box-shadow .5s,opacity .5s;
-  background:var(--dark-panel);
-}
-.multi-card:hover .mc-coin img{transform:scale(1.1) translateY(-8px);box-shadow:0 16px 60px rgba(0,0,0,.8),0 0 50px rgba(237,188,29,.2)}
-.multi-card .mc-coin .mc-back{
-  position:absolute;top:0;left:0;opacity:0;z-index:2;transform:rotateY(180deg);
-}
-.multi-card .mc-coin.flipped .mc-front{opacity:0;transform:rotateY(180deg)}
-.multi-card .mc-coin.flipped .mc-back{opacity:1;transform:rotateY(0)}
-.multi-card .mc-name{font-size:.9rem;color:var(--ink);margin-top:14px;font-weight:600;letter-spacing:.02em}
-
-/* Flip hint on multi cards */
-.flip-hint-multi{
-  position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);z-index:4;
-  font-family:var(--sans);font-size:.5rem;letter-spacing:.1em;
-  color:var(--gold-dim);background:rgba(10,10,12,.7);
-  padding:1px 8px;border-radius:6px;
-  opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;
-}
-.multi-card:hover .flip-hint-multi,.multi-card .mc-coin:focus-within .flip-hint-multi{opacity:.7}
-
-/* ═══ SNAP SCROLL ═══ */
-html{scroll-snap-type:y proximity}
-.scene{scroll-snap-align:center}
-.hero{scroll-snap-align:start}
-.era-divider{scroll-snap-align:none}
-
-/* ═══ NAV ARROWS (prev/next) ═══ */
-/* Bottom corners, clear of the coin artwork */
-.scene-arrow{
-  position:fixed;bottom:28px;z-index:998;
-  width:44px;height:44px;border-radius:50%;
-  background:rgba(10,10,12,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  border:1px solid rgba(237,188,29,.15);
-  color:var(--gold-dim);cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  opacity:0;pointer-events:none;
-  transition:opacity .3s,color .2s,border-color .2s,transform .2s;
-}
-.scene-arrow.visible{opacity:.72;pointer-events:auto}
-.scene-arrow:hover{opacity:1;color:var(--gold);border-color:var(--gold);transform:scale(1.12)}
-.scene-arrow svg{width:18px;height:18px}
-.arrow-prev{left:22px}
-.arrow-next{right:22px}
-@media(max-width:800px){
-  .scene-arrow{width:38px;height:38px;bottom:64px}
-  .arrow-prev{left:12px}
-  .arrow-next{right:12px}
-  .scene-arrow svg{width:14px;height:14px}
-}
-
-/* ═══ ERA DIVIDER ═══ */
-.era-divider{
-  height:15vh;position:relative;
-  background:linear-gradient(to bottom,transparent,rgba(237,188,29,.02),transparent);
-  scroll-snap-align:none;
-}
-
-/* ═══ FINALE ═══ */
-.finale{
-  min-height:100vh;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  padding:80px 24px;text-align:center;position:relative;
-  overflow:hidden;
-}
-.finale .scene-bg{
-  background-image:url('assets/coins/71494_back.webp');
-  filter:blur(80px) brightness(.15) saturate(.4);
-}
-.finale h2{
-  font-family:var(--display);font-weight:300;font-size:clamp(2rem,4vw,3.5rem);
-  color:var(--gold);letter-spacing:.1em;margin-bottom:50px;z-index:2;
-  opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s ease;
-}
-.finale.in-view h2{opacity:1;transform:translateY(0)}
-.stat-row{display:flex;justify-content:center;gap:clamp(30px,6vw,80px);margin-bottom:50px;flex-wrap:wrap;z-index:2}
-.stat{text-align:center;opacity:0;transform:translateY(30px) scale(.9);transition:opacity .8s ease,transform .8s ease}
-.finale.in-view .stat{opacity:1;transform:translateY(0) scale(1)}
-.finale.in-view .stat:nth-child(2){transition-delay:.1s}
-.finale.in-view .stat:nth-child(3){transition-delay:.2s}
-.finale.in-view .stat:nth-child(4){transition-delay:.3s}
-.stat b{
-  display:block;font-family:var(--display);font-size:clamp(2.5rem,5vw,4rem);
-  font-weight:300;color:var(--gold);line-height:1.2;text-shadow:0 0 30px rgba(237,188,29,.15);
-}
-.stat span{font-family:var(--sans);font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--ink-dim)}
-.finale p{
-  font-size:1rem;color:var(--ink-dim);max-width:560px;line-height:1.9;z-index:2;
-  opacity:0;transform:translateY(20px);transition:opacity 1s ease .5s,transform 1s ease .5s;
-}
-.finale.in-view p{opacity:1;transform:translateY(0)}
-
-/* ═══ FOOTER ═══ */
-.site-footer{
-  position:relative;z-index:1;padding:40px 24px;text-align:center;
-  border-top:1px solid rgba(237,188,29,.08);background:var(--dark);
-}
-.site-footer a{color:var(--gold);text-decoration:none;transition:color .2s}
-.site-footer a:hover{color:var(--gold-glow);text-decoration:underline}
-.site-footer p{font-family:var(--sans);font-size:.75rem;color:var(--ink-dim);margin:4px 0}
-/* ═══ MOBILE + TAP TARGETS (SEO audit, Dec 2026) ═══ */
-.hero .subtitle{color:var(--ink)}
-.hero .read-time{color:var(--ink-dim);font-size:.66rem}
-.site-footer a{display:inline-block;padding:10px 6px;min-height:44px;line-height:24px}
-.site-footer p+p{margin-top:0}
-.year-nav{gap:0}
-.year-nav a{box-sizing:content-box;padding:6px 11px;background-clip:content-box}
-.strip-year{display:inline-flex;align-items:center;min-height:32px;padding:6px 11px;font-size:.66rem}
-@media(max-width:800px){
-  /* Keep the whole hero above the fixed year strip (46px) on small screens. */
-  .hero{height:130svh}
-  .hero-content{height:100svh;padding:0 0 64px;box-sizing:border-box}
-  .hero-coin-wrap{width:min(200px,52vw);height:min(200px,52vw);margin-bottom:28px}
-  .hero h1{font-size:clamp(2rem,10vw,2.6rem);letter-spacing:.1em;line-height:1.15}
-  .hero .scroll-cue{bottom:calc(46px + 6svh)}
-  .scene-arrow{width:44px;height:44px}
-}
-
+  .hero-histo { background-image: url('assets/history/bg_parliament_dusk.webp'); }
 </style>
 </head>
 <body>
-<script src="https://samsm.vercel.app/assets/frame.js?v=2" data-site="coins-story"></script>
+<script src="https://samsm.vercel.app/assets/frame.js?v=51" data-site="coins-story"></script>
 
 <!-- SCROLL PROGRESS -->
 <div class="scroll-progress" id="scrollProgress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Reading progress"></div>
@@ -568,8 +60,7 @@ html{scroll-snap-type:y proximity}
   </div>
 </nav>
 
-<!-- PARTICLES -->
-<div class="particles" id="particles" aria-hidden="true"></div>
+<div id="particles" hidden></div>
 
 <!-- DESKTOP YEAR NAV -->
 <nav class="year-nav" id="yearNav" aria-label="Jump to year"></nav>
@@ -579,22 +70,17 @@ html{scroll-snap-type:y proximity}
   <div class="strip-inner" id="stripInner"></div>
 </nav>
 
-<!-- BACK TO TOP -->
-<button class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">&#8593;</button>
-
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-histo"></div>
-  <div class="hero-coin-bg"></div>
   <div class="hero-content" id="heroContent">
     <div class="hero-coin-wrap">
-      <div class="hero-coin-glow"></div>
-      <img class="hero-coin" src="assets/coins/1389_back.webp" alt="Royal Arms 1983">
+      <img class="hero-coin" fetchpriority="high" src="assets/coins/1389_back.webp" alt="Royal Arms 1983">
+      <div class="coin-arc"></div>
     </div>
     <h1>The Sovereign<br>Timeline</h1>
     <p class="subtitle">Every Round Pound &middot; 1983 &ndash; 2015</p>
     <p class="read-time">7 chapters &middot; ~8 minute read</p>
+    <div class="hero-histo"></div>
   </div>
   <div class="scroll-cue">
     <span>Scroll to begin</span>
@@ -604,8 +90,7 @@ html{scroll-snap-type:y proximity}
 
 <!-- ═══ CHAPTER I — THE GENESIS ═══ -->
 <div class="scene scene-chapter" id="year-1983" data-year="1983" data-reveal>
-  <div class="scene-histo" style="background-image:url('assets/history/bg_parliament_dusk.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/1389_back.webp')"></div>
+  <div class="scene-histo" style="background-image:url('assets/history/bg_parliament_dusk.webp')"></div>
   <p class="chapter-num">Chapter I</p>
   <h2 class="chapter-title">The Genesis</h2>
   <p class="chapter-years">1983 – 1987</p>
@@ -613,15 +98,14 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <div class="scene scene-coin" data-reveal data-year="1983">
-  <div class="scene-histo" style="background-image:url('assets/history/bg_royal.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/1389_back.webp')"></div>
   <div class="scene-content from-left">
     <div class="coin-float" tabindex="0" role="button" aria-label="1983 Royal Arms — click or press Enter to flip">
-      <img class="coin-img" src="assets/coins/1389_back.webp" alt="Royal Arms reverse">
+      <img class="coin-img" src="assets/coins/1389_back.webp" alt="Royal Arms reverse" loading="lazy">
       <img class="coin-back-img" src="assets/coins/1389_front.webp" alt="Royal Arms obverse" loading="lazy">
-      <div class="coin-shadow"></div>
+      <div class="coin-arc"></div>
       <span class="flip-hint">Click to flip</span>
     </div>
+    <div class="scene-histo" style="background-image:url('assets/history/bg_royal.jpg')"></div>
     <div class="coin-info">
       <p class="coin-year">1983</p>
       <p class="coin-name">Royal Arms</p>
@@ -632,15 +116,14 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <div class="scene scene-coin" data-reveal data-year="1984">
-  <div class="scene-histo" style="background-image:url('assets/history/bg_industrial.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/1393_back.webp')"></div>
   <div class="scene-content from-right">
     <div class="coin-float" tabindex="0" role="button" aria-label="1984 Scottish Thistle — click or press Enter to flip">
-      <img class="coin-img" src="assets/coins/1393_back.webp" alt="Scottish Thistle reverse">
+      <img class="coin-img" src="assets/coins/1393_back.webp" alt="Scottish Thistle reverse" loading="lazy">
       <img class="coin-back-img" src="assets/coins/1393_front.webp" alt="Scottish Thistle obverse" loading="lazy">
-      <div class="coin-shadow"></div>
+      <div class="coin-arc"></div>
       <span class="flip-hint">Click to flip</span>
     </div>
+    <div class="scene-histo" style="background-image:url('assets/history/bg_industrial.webp')"></div>
     <div class="coin-info">
       <p class="coin-year">1984</p>
       <p class="coin-name">Scottish Thistle</p>
@@ -651,15 +134,14 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <div class="scene scene-coin" data-reveal data-year="1985">
-  <div class="scene-histo" style="background-image:url('assets/history/bg_wales.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/863_back.webp')"></div>
   <div class="scene-content from-left">
     <div class="coin-float" tabindex="0" role="button" aria-label="1985 Welsh Leek — click or press Enter to flip">
-      <img class="coin-img" src="assets/coins/863_back.webp" alt="Welsh Leek reverse">
+      <img class="coin-img" src="assets/coins/863_back.webp" alt="Welsh Leek reverse" loading="lazy">
       <img class="coin-back-img" src="assets/coins/863_front.webp" alt="Welsh Leek obverse" loading="lazy">
-      <div class="coin-shadow"></div>
+      <div class="coin-arc"></div>
       <span class="flip-hint">Click to flip</span>
     </div>
+    <div class="scene-histo" style="background-image:url('assets/history/bg_wales.webp')"></div>
     <div class="coin-info">
       <p class="coin-year">1985</p>
       <p class="coin-name">Welsh Leek</p>
@@ -670,15 +152,14 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <div class="scene scene-coin" data-reveal data-year="1986">
-  <div class="scene-histo" style="background-image:url('assets/history/bg_northern_ireland.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/1387_back.webp')"></div>
   <div class="scene-content from-right">
     <div class="coin-float" tabindex="0" role="button" aria-label="1986 Northern Irish Flax — click or press Enter to flip">
-      <img class="coin-img" src="assets/coins/1387_back.webp" alt="Northern Irish Flax reverse">
+      <img class="coin-img" src="assets/coins/1387_back.webp" alt="Northern Irish Flax reverse" loading="lazy">
       <img class="coin-back-img" src="assets/coins/1387_front.webp" alt="Northern Irish Flax obverse" loading="lazy">
-      <div class="coin-shadow"></div>
+      <div class="coin-arc"></div>
       <span class="flip-hint">Click to flip</span>
     </div>
+    <div class="scene-histo" style="background-image:url('assets/history/bg_northern_ireland.webp')"></div>
     <div class="coin-info">
       <p class="coin-year">1986</p>
       <p class="coin-name">Northern Irish Flax</p>
@@ -689,15 +170,14 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <div class="scene scene-coin" data-reveal data-year="1987">
-  <div class="scene-histo" style="background-image:url('assets/history/bg_english_countryside.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/1392_back.webp')"></div>
   <div class="scene-content from-left">
     <div class="coin-float" tabindex="0" role="button" aria-label="1987 English Oak — click or press Enter to flip">
-      <img class="coin-img" src="assets/coins/1392_back.webp" alt="English Oak reverse">
+      <img class="coin-img" src="assets/coins/1392_back.webp" alt="English Oak reverse" loading="lazy">
       <img class="coin-back-img" src="assets/coins/1392_front.webp" alt="English Oak obverse" loading="lazy">
-      <div class="coin-shadow"></div>
+      <div class="coin-arc"></div>
       <span class="flip-hint">Click to flip</span>
     </div>
+    <div class="scene-histo" style="background-image:url('assets/history/bg_english_countryside.webp')"></div>
     <div class="coin-info">
       <p class="coin-year">1987</p>
       <p class="coin-name">English Oak</p>
@@ -711,8 +191,7 @@ html{scroll-snap-type:y proximity}
 
 <!-- ═══ CHAPTER II — THE FLORAL RETURN ═══ -->
 <div class="scene scene-chapter" id="year-1988" data-year="1988" data-reveal>
-  <div class="scene-histo" style="background-image:url('assets/history/bg_london_street.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/7405_back.webp')"></div>
+  <div class="scene-histo" style="background-image:url('assets/history/bg_london_street.webp')"></div>
   <p class="chapter-num">Chapter II</p>
   <h2 class="chapter-title">The Floral Return</h2>
   <p class="chapter-years">1988 – 1992</p>
@@ -720,15 +199,14 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <div class="scene scene-coin" data-reveal data-year="1988">
-  <div class="scene-histo" style="background-image:url('assets/history/bg_royal.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/7405_back.webp')"></div>
   <div class="scene-content from-right">
     <div class="coin-float" tabindex="0" role="button" aria-label="1988 Crowned Royal Shield — click or press Enter to flip">
-      <img class="coin-img" src="assets/coins/7405_back.webp" alt="Crowned Royal Shield reverse">
+      <img class="coin-img" src="assets/coins/7405_back.webp" alt="Crowned Royal Shield reverse" loading="lazy">
       <img class="coin-back-img" src="assets/coins/7405_front.webp" alt="Crowned Royal Shield obverse" loading="lazy">
-      <div class="coin-shadow"></div>
+      <div class="coin-arc"></div>
       <span class="flip-hint">Click to flip</span>
     </div>
+    <div class="scene-histo" style="background-image:url('assets/history/bg_royal.jpg')"></div>
     <div class="coin-info">
       <p class="coin-year">1988</p>
       <p class="coin-name">Crowned Royal Shield</p>
@@ -739,15 +217,14 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <div class="scene scene-coin" data-reveal data-year="1989">
-  <div class="scene-histo" style="background-image:url('assets/history/1989_berlin_wall.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/1388_back.webp')"></div>
   <div class="scene-content from-left">
     <div class="coin-float" tabindex="0" role="button" aria-label="1989 Scottish Thistle — click or press Enter to flip">
-      <img class="coin-img" src="assets/coins/1388_back.webp" alt="Scottish Thistle reverse">
+      <img class="coin-img" src="assets/coins/1388_back.webp" alt="Scottish Thistle reverse" loading="lazy">
       <img class="coin-back-img" src="assets/coins/1388_front.webp" alt="Scottish Thistle obverse" loading="lazy">
-      <div class="coin-shadow"></div>
+      <div class="coin-arc"></div>
       <span class="flip-hint">Click to flip</span>
     </div>
+    <div class="scene-histo" style="background-image:url('assets/history/1989_berlin_wall.webp')"></div>
     <div class="coin-info">
       <p class="coin-year">1989</p>
       <p class="coin-name">Scottish Thistle</p>
@@ -758,15 +235,14 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <div class="scene scene-coin" data-reveal data-year="1990">
-  <div class="scene-histo" style="background-image:url('assets/history/bg_wales.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/863_back.webp')"></div>
   <div class="scene-content from-right">
     <div class="coin-float" tabindex="0" role="button" aria-label="1990 Welsh Leek — click or press Enter to flip">
-      <img class="coin-img" src="assets/coins/863_back.webp" alt="Welsh Leek reverse">
+      <img class="coin-img" src="assets/coins/863_back.webp" alt="Welsh Leek reverse" loading="lazy">
       <img class="coin-back-img" src="assets/coins/863_front.webp" alt="Welsh Leek obverse" loading="lazy">
-      <div class="coin-shadow"></div>
+      <div class="coin-arc"></div>
       <span class="flip-hint">Click to flip</span>
     </div>
+    <div class="scene-histo" style="background-image:url('assets/history/bg_wales.webp')"></div>
     <div class="coin-info">
       <p class="coin-year">1990</p>
       <p class="coin-name">Welsh Leek</p>
@@ -777,15 +253,14 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <div class="scene scene-coin" data-reveal data-year="1991">
-  <div class="scene-histo" style="background-image:url('assets/history/bg_northern_ireland.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/1387_back.webp')"></div>
   <div class="scene-content from-left">
     <div class="coin-float" tabindex="0" role="button" aria-label="1991 Northern Irish Flax — click or press Enter to flip">
-      <img class="coin-img" src="assets/coins/1387_back.webp" alt="Northern Irish Flax reverse">
+      <img class="coin-img" src="assets/coins/1387_back.webp" alt="Northern Irish Flax reverse" loading="lazy">
       <img class="coin-back-img" src="assets/coins/1387_front.webp" alt="Northern Irish Flax obverse" loading="lazy">
-      <div class="coin-shadow"></div>
+      <div class="coin-arc"></div>
       <span class="flip-hint">Click to flip</span>
     </div>
+    <div class="scene-histo" style="background-image:url('assets/history/bg_northern_ireland.webp')"></div>
     <div class="coin-info">
       <p class="coin-year">1991</p>
       <p class="coin-name">Northern Irish Flax</p>
@@ -796,15 +271,14 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <div class="scene scene-coin" data-reveal data-year="1992">
-  <div class="scene-histo" style="background-image:url('assets/history/bg_city_skyline.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/1392_back.webp')"></div>
   <div class="scene-content from-right">
     <div class="coin-float" tabindex="0" role="button" aria-label="1992 English Oak — click or press Enter to flip">
-      <img class="coin-img" src="assets/coins/1392_back.webp" alt="English Oak reverse">
+      <img class="coin-img" src="assets/coins/1392_back.webp" alt="English Oak reverse" loading="lazy">
       <img class="coin-back-img" src="assets/coins/1392_front.webp" alt="English Oak obverse" loading="lazy">
-      <div class="coin-shadow"></div>
+      <div class="coin-arc"></div>
       <span class="flip-hint">Click to flip</span>
     </div>
+    <div class="scene-histo" style="background-image:url('assets/history/bg_city_skyline.webp')"></div>
     <div class="coin-info">
       <p class="coin-year">1992</p>
       <p class="coin-name">English Oak</p>
@@ -819,7 +293,6 @@ html{scroll-snap-type:y proximity}
 <!-- ═══ CHAPTER III — THE HERALDIC BEASTS ═══ -->
 <div class="scene scene-chapter" id="year-1993" data-year="1993" data-reveal>
   <div class="scene-histo" style="background-image:url('assets/history/bg_castle.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/1391_back.webp')"></div>
   <p class="chapter-num">Chapter III</p>
   <h2 class="chapter-title">The Heraldic Beasts</h2>
   <p class="chapter-years">1993 – 1997</p>
@@ -827,15 +300,14 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <div class="scene scene-coin" data-reveal data-year="1993">
-  <div class="scene-histo" style="background-image:url('assets/history/bg_parliament_dusk.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/1384_back.webp')"></div>
   <div class="scene-content from-left">
     <div class="coin-float" tabindex="0" role="button" aria-label="1993 Royal Arms — click or press Enter to flip">
-      <img class="coin-img" src="assets/coins/1384_back.webp" alt="Royal Arms reverse">
+      <img class="coin-img" src="assets/coins/1384_back.webp" alt="Royal Arms reverse" loading="lazy">
       <img class="coin-back-img" src="assets/coins/1384_front.webp" alt="Royal Arms obverse" loading="lazy">
-      <div class="coin-shadow"></div>
+      <div class="coin-arc"></div>
       <span class="flip-hint">Click to flip</span>
     </div>
+    <div class="scene-histo" style="background-image:url('assets/history/bg_parliament_dusk.webp')"></div>
     <div class="coin-info">
       <p class="coin-year">1993</p>
       <p class="coin-name">Royal Arms</p>
@@ -846,15 +318,14 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <div class="scene scene-coin" data-reveal data-year="1994">
-  <div class="scene-histo" style="background-image:url('assets/history/bg_castle.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/1391_back.webp')"></div>
   <div class="scene-content from-right">
     <div class="coin-float" tabindex="0" role="button" aria-label="1994 Scottish Lion Rampant — click or press Enter to flip">
-      <img class="coin-img" src="assets/coins/1391_back.webp" alt="Scottish Lion reverse">
+      <img class="coin-img" src="assets/coins/1391_back.webp" alt="Scottish Lion reverse" loading="lazy">
       <img class="coin-back-img" src="assets/coins/1391_front.webp" alt="Scottish Lion obverse" loading="lazy">
-      <div class="coin-shadow"></div>
+      <div class="coin-arc"></div>
       <span class="flip-hint">Click to flip</span>
     </div>
+    <div class="scene-histo" style="background-image:url('assets/history/bg_castle.jpg')"></div>
     <div class="coin-info">
       <p class="coin-year">1994</p>
       <p class="coin-name">Scottish Lion Rampant</p>
@@ -865,15 +336,14 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <div class="scene scene-coin" data-reveal data-year="1995">
-  <div class="scene-histo" style="background-image:url('assets/history/bg_wales.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/2577_back.webp')"></div>
   <div class="scene-content from-left">
     <div class="coin-float" tabindex="0" role="button" aria-label="1995 Welsh Dragon — click or press Enter to flip">
-      <img class="coin-img" src="assets/coins/2577_back.webp" alt="Welsh Dragon reverse">
+      <img class="coin-img" src="assets/coins/2577_back.webp" alt="Welsh Dragon reverse" loading="lazy">
       <img class="coin-back-img" src="assets/coins/2577_front.webp" alt="Welsh Dragon obverse" loading="lazy">
-      <div class="coin-shadow"></div>
+      <div class="coin-arc"></div>
       <span class="flip-hint">Click to flip</span>
     </div>
+    <div class="scene-histo" style="background-image:url('assets/history/bg_wales.webp')"></div>
     <div class="coin-info">
       <p class="coin-year">1995</p>
       <p class="coin-name">Welsh Dragon</p>
@@ -884,15 +354,14 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <div class="scene scene-coin" data-reveal data-year="1996">
-  <div class="scene-histo" style="background-image:url('assets/history/bg_northern_ireland.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/1390_back.webp')"></div>
   <div class="scene-content from-right">
     <div class="coin-float" tabindex="0" role="button" aria-label="1996 Celtic Cross — click or press Enter to flip">
-      <img class="coin-img" src="assets/coins/1390_back.webp" alt="Celtic Cross reverse">
+      <img class="coin-img" src="assets/coins/1390_back.webp" alt="Celtic Cross reverse" loading="lazy">
       <img class="coin-back-img" src="assets/coins/1390_front.webp" alt="Celtic Cross obverse" loading="lazy">
-      <div class="coin-shadow"></div>
+      <div class="coin-arc"></div>
       <span class="flip-hint">Click to flip</span>
     </div>
+    <div class="scene-histo" style="background-image:url('assets/history/bg_northern_ireland.webp')"></div>
     <div class="coin-info">
       <p class="coin-year">1996</p>
       <p class="coin-name">Celtic Cross</p>
@@ -903,15 +372,14 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <div class="scene scene-coin" data-reveal data-year="1997">
-  <div class="scene-histo" style="background-image:url('assets/history/bg_flowers.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/1397_back.webp')"></div>
   <div class="scene-content from-left">
     <div class="coin-float" tabindex="0" role="button" aria-label="1997 Three Lions Passant — click or press Enter to flip">
-      <img class="coin-img" src="assets/coins/1397_back.webp" alt="Three Lions reverse">
+      <img class="coin-img" src="assets/coins/1397_back.webp" alt="Three Lions reverse" loading="lazy">
       <img class="coin-back-img" src="assets/coins/1397_front.webp" alt="Three Lions obverse" loading="lazy">
-      <div class="coin-shadow"></div>
+      <div class="coin-arc"></div>
       <span class="flip-hint">Click to flip</span>
     </div>
+    <div class="scene-histo" style="background-image:url('assets/history/bg_flowers.webp')"></div>
     <div class="coin-info">
       <p class="coin-year">1997</p>
       <p class="coin-name">Three Lions Passant</p>
@@ -925,8 +393,7 @@ html{scroll-snap-type:y proximity}
 
 <!-- ═══ CHAPTER IV — A NEW PORTRAIT ═══ -->
 <div class="scene scene-chapter" id="year-1999" data-year="1999" data-reveal>
-  <div class="scene-histo" style="background-image:url('assets/history/bg_london_modern.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/10609_back.webp')"></div>
+  <div class="scene-histo" style="background-image:url('assets/history/bg_london_modern.webp')"></div>
   <p class="chapter-num">Chapter IV</p>
   <h2 class="chapter-title">A New Portrait</h2>
   <p class="chapter-years">1999 – 2003</p>
@@ -934,15 +401,14 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <div class="scene scene-coin" data-reveal data-year="1999">
-  <div class="scene-histo" style="background-image:url('assets/history/bg_parliament_dusk.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/10609_back.webp')"></div>
   <div class="scene-content from-right">
     <div class="coin-float" tabindex="0" role="button" aria-label="1999 Scottish Lion Rampant — click or press Enter to flip">
-      <img class="coin-img" src="assets/coins/10609_back.webp" alt="Scottish Lion reverse">
+      <img class="coin-img" src="assets/coins/10609_back.webp" alt="Scottish Lion reverse" loading="lazy">
       <img class="coin-back-img" src="assets/coins/10609_front.webp" alt="Scottish Lion obverse" loading="lazy">
-      <div class="coin-shadow"></div>
+      <div class="coin-arc"></div>
       <span class="flip-hint">Click to flip</span>
     </div>
+    <div class="scene-histo" style="background-image:url('assets/history/bg_parliament_dusk.webp')"></div>
     <div class="coin-info">
       <p class="coin-year">1999</p>
       <p class="coin-name">Scottish Lion Rampant</p>
@@ -953,15 +419,14 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <div class="scene scene-coin" data-reveal data-year="2000">
-  <div class="scene-histo" style="background-image:url('assets/history/bg_london_modern.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/1396_back.webp')"></div>
   <div class="scene-content from-left">
     <div class="coin-float" tabindex="0" role="button" aria-label="2000 Welsh Dragon — click or press Enter to flip">
-      <img class="coin-img" src="assets/coins/1396_back.webp" alt="Welsh Dragon reverse">
+      <img class="coin-img" src="assets/coins/1396_back.webp" alt="Welsh Dragon reverse" loading="lazy">
       <img class="coin-back-img" src="assets/coins/1396_front.webp" alt="Welsh Dragon obverse" loading="lazy">
-      <div class="coin-shadow"></div>
+      <div class="coin-arc"></div>
       <span class="flip-hint">Click to flip</span>
     </div>
+    <div class="scene-histo" style="background-image:url('assets/history/bg_london_modern.webp')"></div>
     <div class="coin-info">
       <p class="coin-year">2000</p>
       <p class="coin-name">Welsh Dragon</p>
@@ -972,15 +437,14 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <div class="scene scene-coin" data-reveal data-year="2001">
-  <div class="scene-histo" style="background-image:url('assets/history/bg_nyc_skyline.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/1395_back.webp')"></div>
   <div class="scene-content from-right">
     <div class="coin-float" tabindex="0" role="button" aria-label="2001 Celtic Cross — click or press Enter to flip">
-      <img class="coin-img" src="assets/coins/1395_back.webp" alt="Celtic Cross reverse">
+      <img class="coin-img" src="assets/coins/1395_back.webp" alt="Celtic Cross reverse" loading="lazy">
       <img class="coin-back-img" src="assets/coins/1395_front.webp" alt="Celtic Cross obverse" loading="lazy">
-      <div class="coin-shadow"></div>
+      <div class="coin-arc"></div>
       <span class="flip-hint">Click to flip</span>
     </div>
+    <div class="scene-histo" style="background-image:url('assets/history/bg_nyc_skyline.webp')"></div>
     <div class="coin-info">
       <p class="coin-year">2001</p>
       <p class="coin-name">Celtic Cross</p>
@@ -991,15 +455,14 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <div class="scene scene-coin" data-reveal data-year="2002">
-  <div class="scene-histo" style="background-image:url('assets/history/bg_royal.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/1394_back.webp')"></div>
   <div class="scene-content from-left">
     <div class="coin-float" tabindex="0" role="button" aria-label="2002 Three Lions Passant — click or press Enter to flip">
-      <img class="coin-img" src="assets/coins/1394_back.webp" alt="Three Lions reverse">
+      <img class="coin-img" src="assets/coins/1394_back.webp" alt="Three Lions reverse" loading="lazy">
       <img class="coin-back-img" src="assets/coins/1394_front.webp" alt="Three Lions obverse" loading="lazy">
-      <div class="coin-shadow"></div>
+      <div class="coin-arc"></div>
       <span class="flip-hint">Click to flip</span>
     </div>
+    <div class="scene-histo" style="background-image:url('assets/history/bg_royal.jpg')"></div>
     <div class="coin-info">
       <p class="coin-year">2002</p>
       <p class="coin-name">Three Lions Passant</p>
@@ -1010,15 +473,14 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <div class="scene scene-coin" data-reveal data-year="2003">
-  <div class="scene-histo" style="background-image:url('assets/history/bg_newspaper.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/7385_back.webp')"></div>
   <div class="scene-content from-right">
     <div class="coin-float" tabindex="0" role="button" aria-label="2003 Royal Arms — click or press Enter to flip">
-      <img class="coin-img" src="assets/coins/7385_back.webp" alt="Royal Arms reverse">
+      <img class="coin-img" src="assets/coins/7385_back.webp" alt="Royal Arms reverse" loading="lazy">
       <img class="coin-back-img" src="assets/coins/7385_front.webp" alt="Royal Arms obverse" loading="lazy">
-      <div class="coin-shadow"></div>
+      <div class="coin-arc"></div>
       <span class="flip-hint">Click to flip</span>
     </div>
+    <div class="scene-histo" style="background-image:url('assets/history/bg_newspaper.jpg')"></div>
     <div class="coin-info">
       <p class="coin-year">2003</p>
       <p class="coin-name">Royal Arms</p>
@@ -1033,7 +495,6 @@ html{scroll-snap-type:y proximity}
 <!-- ═══ CHAPTER V — THE BRIDGE SERIES ═══ -->
 <div class="scene scene-chapter" id="year-2004" data-year="2004" data-reveal>
   <div class="scene-histo" style="background-image:url('assets/history/bg_bridge.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/881_back.webp')"></div>
   <p class="chapter-num">Chapter V</p>
   <h2 class="chapter-title">The Bridge Series</h2>
   <p class="chapter-years">2004 – 2007</p>
@@ -1041,15 +502,14 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <div class="scene scene-coin" data-reveal data-year="2004">
-  <div class="scene-histo" style="background-image:url('assets/history/bg_bridge.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/881_back.webp')"></div>
   <div class="scene-content from-left">
     <div class="coin-float" tabindex="0" role="button" aria-label="2004 Forth Railway Bridge — click or press Enter to flip">
-      <img class="coin-img" src="assets/coins/881_back.webp" alt="Forth Bridge reverse">
+      <img class="coin-img" src="assets/coins/881_back.webp" alt="Forth Bridge reverse" loading="lazy">
       <img class="coin-back-img" src="assets/coins/881_front.webp" alt="Forth Bridge obverse" loading="lazy">
-      <div class="coin-shadow"></div>
+      <div class="coin-arc"></div>
       <span class="flip-hint">Click to flip</span>
     </div>
+    <div class="scene-histo" style="background-image:url('assets/history/bg_bridge.jpg')"></div>
     <div class="coin-info">
       <p class="coin-year">2004</p>
       <p class="coin-name">Forth Railway Bridge</p>
@@ -1060,15 +520,14 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <div class="scene scene-coin" data-reveal data-year="2005">
-  <div class="scene-histo" style="background-image:url('assets/history/bg_wales.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/2763_back.webp')"></div>
   <div class="scene-content from-right">
     <div class="coin-float" tabindex="0" role="button" aria-label="2005 Menai Suspension Bridge — click or press Enter to flip">
-      <img class="coin-img" src="assets/coins/2763_back.webp" alt="Menai Bridge reverse">
+      <img class="coin-img" src="assets/coins/2763_back.webp" alt="Menai Bridge reverse" loading="lazy">
       <img class="coin-back-img" src="assets/coins/2763_front.webp" alt="Menai Bridge obverse" loading="lazy">
-      <div class="coin-shadow"></div>
+      <div class="coin-arc"></div>
       <span class="flip-hint">Click to flip</span>
     </div>
+    <div class="scene-histo" style="background-image:url('assets/history/bg_wales.webp')"></div>
     <div class="coin-info">
       <p class="coin-year">2005</p>
       <p class="coin-name">Menai Suspension Bridge</p>
@@ -1079,15 +538,14 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <div class="scene scene-coin" data-reveal data-year="2006">
-  <div class="scene-histo" style="background-image:url('assets/history/bg_northern_ireland.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/3807_back.webp')"></div>
   <div class="scene-content from-left">
     <div class="coin-float" tabindex="0" role="button" aria-label="2006 Egyptian Arch Bridge — click or press Enter to flip">
-      <img class="coin-img" src="assets/coins/3807_back.webp" alt="Egyptian Arch Bridge reverse">
+      <img class="coin-img" src="assets/coins/3807_back.webp" alt="Egyptian Arch Bridge reverse" loading="lazy">
       <img class="coin-back-img" src="assets/coins/3807_front.webp" alt="Egyptian Arch Bridge obverse" loading="lazy">
-      <div class="coin-shadow"></div>
+      <div class="coin-arc"></div>
       <span class="flip-hint">Click to flip</span>
     </div>
+    <div class="scene-histo" style="background-image:url('assets/history/bg_northern_ireland.webp')"></div>
     <div class="coin-info">
       <p class="coin-year">2006</p>
       <p class="coin-name">Egyptian Arch Bridge</p>
@@ -1098,15 +556,14 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <div class="scene scene-coin" data-reveal data-year="2007">
-  <div class="scene-histo" style="background-image:url('assets/history/bg_city_skyline.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/6260_back.webp')"></div>
   <div class="scene-content from-right">
     <div class="coin-float" tabindex="0" role="button" aria-label="2007 Gateshead Millennium Bridge — click or press Enter to flip">
-      <img class="coin-img" src="assets/coins/6260_back.webp" alt="Gateshead Millennium Bridge reverse">
+      <img class="coin-img" src="assets/coins/6260_back.webp" alt="Gateshead Millennium Bridge reverse" loading="lazy">
       <img class="coin-back-img" src="assets/coins/6260_front.webp" alt="Gateshead Millennium Bridge obverse" loading="lazy">
-      <div class="coin-shadow"></div>
+      <div class="coin-arc"></div>
       <span class="flip-hint">Click to flip</span>
     </div>
+    <div class="scene-histo" style="background-image:url('assets/history/bg_city_skyline.webp')"></div>
     <div class="coin-info">
       <p class="coin-year">2007</p>
       <p class="coin-name">Gateshead Millennium Bridge</p>
@@ -1120,8 +577,7 @@ html{scroll-snap-type:y proximity}
 
 <!-- ═══ CHAPTER VI — THE SHIELD YEARS ═══ -->
 <div class="scene scene-chapter" id="year-2008" data-year="2008" data-reveal>
-  <div class="scene-histo" style="background-image:url('assets/history/bg_city_skyline.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/5630_back.webp')"></div>
+  <div class="scene-histo" style="background-image:url('assets/history/bg_city_skyline.webp')"></div>
   <p class="chapter-num">Chapter VI</p>
   <h2 class="chapter-title">The Shield Years</h2>
   <p class="chapter-years">2008 – 2012</p>
@@ -1129,15 +585,14 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <div class="scene scene-coin" data-reveal data-year="2008">
-  <div class="scene-histo" style="background-image:url('assets/history/bg_city_skyline.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/5630_back.webp')"></div>
   <div class="scene-content from-left">
     <div class="coin-float" tabindex="0" role="button" aria-label="2008 Royal Shield — click or press Enter to flip">
-      <img class="coin-img" src="assets/coins/5630_back.webp" alt="Royal Shield reverse">
+      <img class="coin-img" src="assets/coins/5630_back.webp" alt="Royal Shield reverse" loading="lazy">
       <img class="coin-back-img" src="assets/coins/5630_front.webp" alt="Royal Shield obverse" loading="lazy">
-      <div class="coin-shadow"></div>
+      <div class="coin-arc"></div>
       <span class="flip-hint">Click to flip</span>
     </div>
+    <div class="scene-histo" style="background-image:url('assets/history/bg_city_skyline.webp')"></div>
     <div class="coin-info">
       <p class="coin-year">2008</p>
       <p class="coin-name">Royal Shield</p>
@@ -1148,14 +603,13 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <div class="scene scene-multi" data-reveal data-year="2010">
-  <div class="scene-histo" style="background-image:url('assets/history/bg_london_street.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/16547_back.webp')"></div>
+  <div class="scene-histo" style="background-image:url('assets/history/bg_london_street.webp')"></div>
   <p class="multi-year-label">2010</p>
   <p class="multi-history">The first coalition government since 1945 — Cameron and Clegg. The Deepwater Horizon spill. The Arab Spring stirs. Eyjafjallajökull grounds European aviation for a week.</p>
   <div class="multi-grid">
     <div class="multi-card" data-reveal>
       <div class="mc-coin" tabindex="0" role="button" aria-label="2010 Royal Shield — click or press Enter to flip">
-        <img class="mc-front" src="assets/coins/5630_back.webp" alt="Royal Shield reverse">
+        <img class="mc-front" src="assets/coins/5630_back.webp" alt="Royal Shield reverse" loading="lazy">
         <img class="mc-back" src="assets/coins/5630_front.webp" alt="Royal Shield obverse" loading="lazy">
         <span class="flip-hint-multi">Click to flip</span>
       </div>
@@ -1163,7 +617,7 @@ html{scroll-snap-type:y proximity}
     </div>
     <div class="multi-card" data-reveal>
       <div class="mc-coin" tabindex="0" role="button" aria-label="2010 London — click or press Enter to flip">
-        <img class="mc-front" src="assets/coins/16547_back.webp" alt="London reverse">
+        <img class="mc-front" src="assets/coins/16547_back.webp" alt="London reverse" loading="lazy">
         <img class="mc-back" src="assets/coins/16547_front.webp" alt="London obverse" loading="lazy">
         <span class="flip-hint-multi">Click to flip</span>
       </div>
@@ -1171,7 +625,7 @@ html{scroll-snap-type:y proximity}
     </div>
     <div class="multi-card" data-reveal>
       <div class="mc-coin" tabindex="0" role="button" aria-label="2010 Belfast — click or press Enter to flip">
-        <img class="mc-front" src="assets/coins/16548_back.webp" alt="Belfast reverse">
+        <img class="mc-front" src="assets/coins/16548_back.webp" alt="Belfast reverse" loading="lazy">
         <img class="mc-back" src="assets/coins/16548_front.webp" alt="Belfast obverse" loading="lazy">
         <span class="flip-hint-multi">Click to flip</span>
       </div>
@@ -1182,13 +636,12 @@ html{scroll-snap-type:y proximity}
 
 <div class="scene scene-multi" data-reveal data-year="2011">
   <div class="scene-histo" style="background-image:url('assets/history/bg_royal.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/17097_back.webp')"></div>
   <p class="multi-year-label">2011</p>
   <p class="multi-history">Prince William marries Catherine Middleton at Westminster Abbey — 2 billion watch worldwide. The England riots. Osama bin Laden is killed. The phone-hacking scandal shuts down the News of the World.</p>
   <div class="multi-grid">
     <div class="multi-card" data-reveal>
       <div class="mc-coin" tabindex="0" role="button" aria-label="2011 Royal Shield — click or press Enter to flip">
-        <img class="mc-front" src="assets/coins/5630_back.webp" alt="Royal Shield reverse">
+        <img class="mc-front" src="assets/coins/5630_back.webp" alt="Royal Shield reverse" loading="lazy">
         <img class="mc-back" src="assets/coins/5630_front.webp" alt="Royal Shield obverse" loading="lazy">
         <span class="flip-hint-multi">Click to flip</span>
       </div>
@@ -1196,7 +649,7 @@ html{scroll-snap-type:y proximity}
     </div>
     <div class="multi-card" data-reveal>
       <div class="mc-coin" tabindex="0" role="button" aria-label="2011 Edinburgh — click or press Enter to flip">
-        <img class="mc-front" src="assets/coins/17097_back.webp" alt="Edinburgh reverse">
+        <img class="mc-front" src="assets/coins/17097_back.webp" alt="Edinburgh reverse" loading="lazy">
         <img class="mc-back" src="assets/coins/17097_front.webp" alt="Edinburgh obverse" loading="lazy">
         <span class="flip-hint-multi">Click to flip</span>
       </div>
@@ -1204,7 +657,7 @@ html{scroll-snap-type:y proximity}
     </div>
     <div class="multi-card" data-reveal>
       <div class="mc-coin" tabindex="0" role="button" aria-label="2011 Cardiff — click or press Enter to flip">
-        <img class="mc-front" src="assets/coins/17096_back.webp" alt="Cardiff reverse">
+        <img class="mc-front" src="assets/coins/17096_back.webp" alt="Cardiff reverse" loading="lazy">
         <img class="mc-back" src="assets/coins/17096_front.webp" alt="Cardiff obverse" loading="lazy">
         <span class="flip-hint-multi">Click to flip</span>
       </div>
@@ -1217,8 +670,7 @@ html{scroll-snap-type:y proximity}
 
 <!-- ═══ CHAPTER VII — THE FINAL BLOOMS ═══ -->
 <div class="scene scene-chapter" id="year-2013" data-year="2013" data-reveal>
-  <div class="scene-histo" style="background-image:url('assets/history/bg_flowers.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/41305_back.webp')"></div>
+  <div class="scene-histo" style="background-image:url('assets/history/bg_flowers.webp')"></div>
   <p class="chapter-num">Chapter VII</p>
   <h2 class="chapter-title">The Final Blooms</h2>
   <p class="chapter-years">2013 – 2015</p>
@@ -1226,15 +678,14 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <div class="scene scene-coin" data-reveal data-year="2013">
-  <div class="scene-histo" style="background-image:url('assets/history/bg_flowers.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/41305_back.webp')"></div>
   <div class="scene-content from-right">
     <div class="coin-float" tabindex="0" role="button" aria-label="2013 Leek and Daffodil — click or press Enter to flip">
-      <img class="coin-img" src="assets/coins/41305_back.webp" alt="Leek and Daffodil reverse">
+      <img class="coin-img" src="assets/coins/41305_back.webp" alt="Leek and Daffodil reverse" loading="lazy">
       <img class="coin-back-img" src="assets/coins/41305_front.webp" alt="Leek and Daffodil obverse" loading="lazy">
-      <div class="coin-shadow"></div>
+      <div class="coin-arc"></div>
       <span class="flip-hint">Click to flip</span>
     </div>
+    <div class="scene-histo" style="background-image:url('assets/history/bg_flowers.webp')"></div>
     <div class="coin-info">
       <p class="coin-year">2013</p>
       <p class="coin-name">Leek and Daffodil</p>
@@ -1246,13 +697,12 @@ html{scroll-snap-type:y proximity}
 
 <div class="scene scene-multi" data-reveal data-year="2014">
   <div class="scene-histo" style="background-image:url('assets/history/bg_storm.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/53080_back.webp')"></div>
   <p class="multi-year-label">2014</p>
   <p class="multi-history">Scotland votes No in the independence referendum — 55% to 45%. The Ice Bucket Challenge goes viral. ISIS declares a caliphate. Malaysia Airlines Flight 370 vanishes without a trace.</p>
   <div class="multi-grid">
     <div class="multi-card" data-reveal>
       <div class="mc-coin" tabindex="0" role="button" aria-label="2014 Flax and Shamrock — click or press Enter to flip">
-        <img class="mc-front" src="assets/coins/53080_back.webp" alt="Flax and Shamrock reverse">
+        <img class="mc-front" src="assets/coins/53080_back.webp" alt="Flax and Shamrock reverse" loading="lazy">
         <img class="mc-back" src="assets/coins/53080_front.webp" alt="Flax and Shamrock obverse" loading="lazy">
         <span class="flip-hint-multi">Click to flip</span>
       </div>
@@ -1260,7 +710,7 @@ html{scroll-snap-type:y proximity}
     </div>
     <div class="multi-card" data-reveal>
       <div class="mc-coin" tabindex="0" role="button" aria-label="2014 Thistle and Bluebell — click or press Enter to flip">
-        <img class="mc-front" src="assets/coins/53081_back.webp" alt="Thistle and Bluebell reverse">
+        <img class="mc-front" src="assets/coins/53081_back.webp" alt="Thistle and Bluebell reverse" loading="lazy">
         <img class="mc-back" src="assets/coins/53081_front.webp" alt="Thistle and Bluebell obverse" loading="lazy">
         <span class="flip-hint-multi">Click to flip</span>
       </div>
@@ -1270,15 +720,14 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <div class="scene scene-coin" data-reveal data-year="2015">
-  <div class="scene-histo" style="background-image:url('assets/history/bg_parliament_dusk.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/71494_back.webp')"></div>
   <div class="scene-content from-left">
     <div class="coin-float" tabindex="0" role="button" aria-label="2015 Royal Arms — click or press Enter to flip">
-      <img class="coin-img" src="assets/coins/71494_back.webp" alt="Royal Arms reverse">
+      <img class="coin-img" src="assets/coins/71494_back.webp" alt="Royal Arms reverse" loading="lazy">
       <img class="coin-back-img" src="assets/coins/71494_front.webp" alt="Royal Arms obverse" loading="lazy">
-      <div class="coin-shadow"></div>
+      <div class="coin-arc"></div>
       <span class="flip-hint">Click to flip</span>
     </div>
+    <div class="scene-histo" style="background-image:url('assets/history/bg_parliament_dusk.webp')"></div>
     <div class="coin-info">
       <p class="coin-year">2015</p>
       <p class="coin-name">Royal Arms</p>
@@ -1290,8 +739,7 @@ html{scroll-snap-type:y proximity}
 
 <!-- FINALE -->
 <section class="scene finale" data-reveal>
-  <div class="scene-histo" style="background-image:url('assets/history/bg_parliament_dusk.jpg')"></div>
-  <div class="scene-bg" style="background-image:url('assets/coins/71494_back.webp')"></div>
+  <div class="scene-histo" style="background-image:url('assets/history/bg_parliament_dusk.webp')"></div>
   <h2>The End of the Round</h2>
   <div class="stat-row">
     <div class="stat"><b>33</b><span>years</span></div>
@@ -1305,6 +753,7 @@ html{scroll-snap-type:y proximity}
 <!-- FOOTER -->
 <footer class="site-footer">
   <p>A personal numismatic collection, catalogued with <a href="https://en.numista.com" target="_blank" rel="noopener">Numista</a>.</p>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">&#8593;</button>
 </footer>
 
 <!-- SCENE NAV ARROWS -->
@@ -1318,23 +767,10 @@ html{scroll-snap-type:y proximity}
 <script>
 (function(){
   var progressBar = document.getElementById('scrollProgress');
-  var heroContent = document.getElementById('heroContent');
   var topNav = document.getElementById('topNav');
   var backToTop = document.getElementById('backToTop');
   var yearNav = document.getElementById('yearNav');
   var stripInner = document.getElementById('stripInner');
-
-  // PARTICLES
-  var particlesEl = document.getElementById('particles');
-  for(var i=0;i<20;i++){
-    var p = document.createElement('div');
-    p.className='particle';
-    p.style.left = Math.random()*100+'%';
-    p.style.animationDuration = (14+Math.random()*22)+'s';
-    p.style.animationDelay = (Math.random()*18)+'s';
-    p.style.width = p.style.height = (1+Math.random()*2)+'px';
-    particlesEl.appendChild(p);
-  }
 
   // BUILD YEAR NAV from data-year attributes
   var yearEls = document.querySelectorAll('[data-year]');
@@ -1371,6 +807,35 @@ html{scroll-snap-type:y proximity}
   },{threshold:0.08,rootMargin:'0px 0px -5% 0px'});
   document.querySelectorAll('[data-reveal]').forEach(function(el){ revealObs.observe(el) });
 
+  // PHOTOS: fetched when their scene is a screen and a half away (story.css keeps them back until then).
+  // Scenes that only fly past, on a jump to another year, are left out, so the one you land on is not waiting behind them.
+  var photoScenes = document.querySelectorAll('.scene');
+  var lastY = window.pageYOffset, lastT = 0, fast = false, settle;
+  var photoObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting && !fast) bring(e.target); });
+  },{rootMargin:'150% 0px'});
+  function bring(el){ el.classList.add('near'); photoObs.unobserve(el); }
+  function watchPhotos(){
+    fast = false;
+    photoScenes.forEach(function(el){
+      if(!el.classList.contains('near')){ photoObs.unobserve(el); photoObs.observe(el); }
+    });
+  }
+  function bringNow(el){
+    if(!el.matches('.scene')) return;
+    bring(el);
+    el.querySelectorAll('img').forEach(function(img){ img.fetchPriority = 'high'; img.loading = 'eager'; });
+  }
+  window.addEventListener('scroll', function(){
+    var y = window.pageYOffset, t = performance.now(), was = fast;
+    fast = Math.abs(y - lastY) / Math.max(t - lastT, 1) > window.innerHeight * .008;  // eight screens a second
+    lastY = y; lastT = t;
+    clearTimeout(settle);
+    if(fast) settle = setTimeout(watchPhotos, 120);
+    else if(was) watchPhotos();
+  }, {passive:true});
+  watchPhotos();
+
   // SCROLL LOOP
   var ticking = false;
 
@@ -1382,13 +847,6 @@ html{scroll-snap-type:y proximity}
     var pct = docH > 0 ? (scrollY / docH) * 100 : 0;
     progressBar.style.width = pct + '%';
     progressBar.setAttribute('aria-valuenow', Math.round(pct));
-
-    // Hero parallax
-    if(heroContent){
-      var heroFade = Math.max(0, 1 - scrollY / (window.innerHeight * 0.6));
-      heroContent.style.opacity = heroFade;
-      heroContent.style.transform = 'scale('+ Math.min(1 + scrollY * 0.0004, 1.3) +') translateY('+(scrollY*0.25)+'px)';
-    }
 
     // Top nav
     if(scrollY > window.innerHeight * 0.3){ topNav.classList.add('visible'); }
@@ -1481,13 +939,21 @@ html{scroll-snap-type:y proximity}
     showTooltip();
   }
 
+  // The top bar leaves on the way down and comes back on the way up: aim for where it will be
+  function goTo(el){
+    bringNow(el);
+    var bar = document.querySelector('sameer-bar'), up = el.getBoundingClientRect().top < 0;
+    document.documentElement.style.setProperty('--bar-h', (up && bar ? bar.offsetHeight : 0) + 'px');
+    el.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
   // SMOOTH SCROLL for year nav anchors
   document.addEventListener('click', function(e){
     var link = e.target.closest('a[href^="#year-"]');
     if(link){
       e.preventDefault();
       var target = document.querySelector(link.getAttribute('href'));
-      if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+      if(target) goTo(target);
     }
   });
 
@@ -1519,11 +985,11 @@ html{scroll-snap-type:y proximity}
 
   arrowPrev.addEventListener('click', function(){
     var idx = getCurrentSceneIndex();
-    if(idx > 0) allScenes[idx - 1].scrollIntoView({behavior:'smooth',block:'center'});
+    if(idx > 0) goTo(allScenes[idx - 1]);
   });
   arrowNext.addEventListener('click', function(){
     var idx = getCurrentSceneIndex();
-    if(idx < allScenes.length - 1) allScenes[idx + 1].scrollIntoView({behavior:'smooth',block:'center'});
+    if(idx < allScenes.length - 1) goTo(allScenes[idx + 1]);
   });
 
   window.addEventListener('scroll', updateArrows, {passive:true});

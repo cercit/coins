@@ -1,93 +1,97 @@
-/* Static country pages (country/*) and the static country list on the hub.
-   Built on the tokens in style.css. */
-
+/* Country pages (country/*) and the list of them under the map. Built on soft.css and style.css. */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-.cp-main { padding-bottom: 20px; }
-.cp-head { display: flex; align-items: center; gap: 20px; margin: 22px 0 14px; }
-.cp-head h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; }
-.cp-flag { width: 96px; height: 72px; object-fit: cover; border-radius: 6px; border: 1px solid var(--panel-border); flex: none; }
-.cp-badge {
-  width: 72px; height: 72px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center;
-  background: var(--badge-bg); color: var(--badge-ink); font-family: var(--serif); font-weight: 700; font-size: 1.3rem;
-  border: 1px solid var(--gold);
-}
-.cp-sub { margin: 6px 0 0; color: var(--ink-dim); font-size: .95rem; }
-.cp-intro { max-width: 72ch; color: var(--ink-dim); line-height: 1.7; }
-.cp-intro p { margin: 0 0 12px; }
+.cp-head { display: flex; align-items: center; gap: 30px; margin: 20px 0 30px; }
+.cp-head h1 { font-size: 60px; }
+.cp-sub { margin-top: 12px; font-size: 18px; line-height: 1.4; color: var(--s-ink-2); }
+.cp-flag { flex: none; width: 138px; height: 96px; }
+.cp-flag img { height: 100%; object-fit: cover; }
+.cp-badge { display: grid; place-items: center; flex: none; width: 138px; height: 96px; border-radius: 22px; box-shadow: var(--s-in-2); font-size: 32px; font-weight: 700; color: var(--s-label); }
+.cp-intro { max-width: 780px; line-height: 1.7; text-wrap: pretty; color: var(--s-ink-2); }
+.cp-intro p + p { margin-top: 14px; }
+.cp-actions { display: flex; flex-wrap: wrap; gap: 18px 20px; margin-top: 28px; }
+.cp-toc { margin-top: 44px; }
+.cp-toc-title { margin-bottom: 14px; font-size: 16px; font-weight: 600; letter-spacing: 0; line-height: 1.5; }
+.cp-toc ul { display: flex; flex-wrap: wrap; gap: 14px; margin: 0; padding: 0; list-style: none; }
 
-.cp-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 26px; }
-.cp-btn {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; border-radius: 999px;
-  background: var(--gold); color: #17120c; font-weight: 600; font-size: .9rem; text-decoration: none;
-}
-.cp-btn:hover, .cp-btn:focus-visible { background: var(--gold-bright); color: #17120c; }
-.cp-btn:not(.cp-btn-ghost), .cp-btn:not(.cp-btn-ghost):hover { background: #f5a623; color: #14110a; } /* the main button, same gold on all my sites */
-.cp-btn-ghost { background: transparent; color: var(--gold-text); border: 1px solid var(--gold); }
-.cp-btn-ghost:hover, .cp-btn-ghost:focus-visible { background: color-mix(in srgb, var(--gold) 14%, transparent); color: var(--gold-text); }
-
-.cp-toc { margin: 0 0 24px; }
-.cp-toc-title { font-size: .78rem; font-family: var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 8px; }
-.cp-toc ul, .cp-country-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.cp-toc a, .cp-country-list a {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border-radius: 999px;
-  border: 1px solid var(--panel-border); background: color-mix(in srgb, var(--panel) 70%, transparent);
-  color: var(--ink); text-decoration: none; font-size: .88rem;
-}
-.cp-toc a span, .cp-country-list a span { color: var(--gold-text); font-weight: 700; font-size: .76rem; }
-.cp-toc a:hover, .cp-country-list a:hover, .cp-toc a:focus-visible, .cp-country-list a:focus-visible { border-color: var(--gold); color: var(--gold-text); }
-
-.cp-issuer { margin: 34px 0 0; scroll-margin-top: 84px; }
-.cp-issuer h2 { font-size: 1.9rem; }
-.cp-era { font-family: var(--sans); font-size: .85rem; font-weight: 500; color: var(--ink-faint); margin-left: 6px; }
-.cp-meta { margin: 4px 0 10px; color: var(--ink-faint); font-size: .86rem; }
-.cp-note { max-width: 72ch; margin: 0 0 12px; color: var(--ink-dim); font-size: .92rem; line-height: 1.6; }
-.cp-authority { margin: 18px 0 0; }
-.cp-authority h3 { font-size: 1.35rem; margin: 0 0 8px; }
-.cp-count { font-family: var(--sans); font-size: .78rem; font-weight: 600; color: var(--gold-text); margin-left: 6px; }
-
-.cp-table-wrap { border: 1px solid var(--panel-border); border-radius: var(--radius-md); background: var(--panel); overflow: hidden; }
-.cp-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
-.cp-table th { text-align: left; font-weight: 600; font-size: .74rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-faint); padding: 10px 12px; border-bottom: 1px solid var(--panel-border); }
-.cp-table td { padding: 8px 12px; border-bottom: 1px solid color-mix(in srgb, var(--panel-border) 60%, transparent); vertical-align: middle; color: var(--ink-dim); }
-.cp-table tbody tr:last-child td { border-bottom: 0; }
-.cp-table td.cp-img { width: 88px; }
+/* One issuer: words flat on the surface, its coins in a pressed tray, rows parted by grooves */
+.cp-issuer { margin-top: var(--section); }
+.cp-issuer h2 { font-size: 36px; }
+.cp-era { margin-left: 8px; font-size: 17px; font-weight: 500; letter-spacing: 0; color: var(--s-label); }
+.cp-meta { margin-top: 10px; font-size: 16px; line-height: 1.5; color: var(--s-label); }
+.cp-note { max-width: 780px; margin-top: 10px; text-wrap: pretty; color: var(--s-ink-2); }
+.cp-authority { margin-top: 30px; }
+.cp-issuer .cp-authority > :is(h2, h3) { margin-bottom: 18px; font-size: 22px; letter-spacing: -.03em; line-height: 1.22; }
+.cp-count { margin-left: 8px; font-size: 16px; font-weight: 500; letter-spacing: 0; color: var(--s-label); }
+.cp-table-wrap { padding: 10px 30px 14px; border-radius: var(--s-r-l); box-shadow: var(--s-in-2); }
+.cp-table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.45; color: var(--s-ink-2); }
+.cp-table th { padding: 14px 14px 12px; text-align: left; font-size: 15px; font-weight: 500; color: var(--s-label); }
+.cp-table td { padding: 12px 14px; vertical-align: middle; }
+.cp-table :is(th, td):first-child { padding-left: 0; } .cp-table :is(th, td):last-child { padding-right: 0; }
+.cp-table tbody tr { background: var(--s-groove) top / 100% 2px no-repeat; }
+.cp-table td.cp-img { width: 92px; }
 .cp-img img, .cp-noimg { display: block; width: 72px; height: 72px; object-fit: contain; }
-.cp-noimg { border-radius: 50%; border: 1px dashed var(--panel-border); }
-.cp-name strong { color: var(--ink); font-weight: 600; }
-.cp-variant { display: block; color: var(--ink-faint); font-size: .8rem; }
-.cp-link a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; text-decoration: none; }
-.cp-link a:hover { text-decoration: underline; }
+.cp-noimg { border-radius: 50%; box-shadow: var(--s-in-1); }
+.cp-name strong { font-size: 17px; font-weight: 700; letter-spacing: -.015em; color: var(--s-ink); }
+.cp-variant { display: block; font-size: 15px; color: var(--s-label); }
+.cp-table td[data-label=Size], .cp-table td[data-label=Year] { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cp-link { text-align: right; }
+.cp-link a { display: inline-block; line-height: 44px; font-weight: 600; white-space: nowrap; color: var(--s-ink-2); transition: color .2s ease; }
+.cp-link a:hover { color: var(--s-accent-ink); }
 
-.cp-more, .cp-region { margin: 40px 0 0; }
-.cp-more h2, .cp-region h2 { font-size: 1.6rem; margin: 0 0 12px; }
-.cp-more p a { display: inline-flex; align-items: center; min-height: 44px; }
+/* The countries, as raised rows that line up: name on the left, number of coins on the right */
+.cp-more, .cp-region, .static-countries { margin-top: var(--section); }
+.cp-region:first-of-type { margin-top: 48px; }
+.cp-more h2, .cp-region h2, .static-countries h2 { font-size: 36px; }
+.cp-country-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px 22px; margin: 26px 0 0; padding: 0; list-style: none; }
+.cp-country-list li { display: flex; }
+.cp-country-list a { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; min-height: 54px; padding: 8px 20px; border-radius: 27px; background: var(--s-bg); box-shadow: var(--s-up-1); font-size: 16px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; transition: box-shadow .22s var(--s-ease), color .2s ease; }
+.cp-country-list a span { flex: none; font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--s-label); }
+.cp-country-list a:hover { color: var(--s-accent-ink); }
+.cp-country-list a:active { box-shadow: var(--s-in-1); }
+.cp-country-list a:focus-visible { border-radius: 27px; }
+.cp-more > p { margin-top: 22px; }
+.cp-more > p a, .static-stories a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 600; color: var(--s-ink); text-decoration: underline; text-decoration-color: var(--s-off); text-decoration-thickness: 2px; text-underline-offset: 6px; transition: color .2s ease; }
+.cp-more > p a:hover, .static-stories a:hover { color: var(--s-accent-ink); }
+/* Map page, until app.js has drawn it: the list waits, so nothing on screen is pushed down. Without scripts there is no data-boot and the list shows */
+[data-boot] .static-countries { display: none; }
+[data-boot] #app { min-height: 100svh; }
+[data-boot=view] #app > .hero { visibility: hidden; }
+.static-stories { margin-top: 8px; font-size: 16px; line-height: 1.6; color: var(--s-label); }
 
-/* Phone: each coin becomes a small card, photo on the left. */
-@media (max-width: 700px) {
-  .cp-head { gap: 14px; }
-  .cp-flag { width: 64px; height: 48px; }
-  .cp-badge { width: 56px; height: 56px; font-size: 1.1rem; }
-  .cp-table thead { display: none; }
-  .cp-table, .cp-table tbody { display: block; }
-  .cp-table tr {
-    display: grid; grid-template-columns: 72px 1fr; column-gap: 14px; row-gap: 2px;
-    padding: 12px; border-bottom: 1px solid var(--panel-border);
-  }
-  .cp-table tbody tr:last-child { border-bottom: 0; }
-  .cp-table td { display: block; padding: 0; border: 0; grid-column: 2; font-size: .84rem; }
-  .cp-table td.cp-img { grid-column: 1; grid-row: 1 / span 6; width: auto; }
-  .cp-table td[data-label]:not(.cp-name)::before { content: attr(data-label) ": "; color: var(--ink-faint); }
-  .cp-table td.cp-name { font-size: .95rem; }
+/* every table of a page keeps the same columns */
+@media (min-width: 1001px) {
+  .cp-table { table-layout: fixed; }
+  .cp-table th:nth-child(1) { width: 92px; } .cp-table th:nth-child(2) { width: 24%; } .cp-table th:nth-child(3) { width: 10%; } .cp-table th:nth-child(5) { width: 15%; } .cp-table th:nth-child(6) { width: 12%; } .cp-table th:nth-child(7) { width: 96px; }
+  .cp-table td { overflow-wrap: break-word; }
 }
-
-/* ---------- hub: static country list under the app ---------- */
-.static-countries { margin-top: 48px; }
-.static-countries h2 { font-size: 1.7rem; margin: 0 0 6px; }
-.static-stories { margin: 0 0 14px; color: var(--ink-dim); font-size: .9rem; line-height: 2.2; }
-.static-stories a { display: inline-block; padding: 6px 2px; }
-
-/* tap targets in the breadcrumb */
-.static-page .crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
-.static-page .crumbs { margin-top: 14px; }
-.cp-table td[data-label="Size"] { white-space: nowrap; }
+@media (max-width: 1180px) { .cp-country-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 22px; } }
+@media (max-width: 1000px) { .cp-table-wrap { padding-inline: 22px; } .cp-table { font-size: 15px; } .cp-table :is(th, td) { padding-inline: 9px; } }
+@media (min-width: 701px) and (max-width: 1000px) {
+  .cp-table { table-layout: fixed; } .cp-table td { overflow-wrap: break-word; } .cp-table td[data-label=Size] { white-space: normal; text-wrap: balance; }
+  .cp-table :is(th, td) { padding-inline: 7px; }
+  .cp-table th:nth-child(1) { width: 80px; } .cp-table th:nth-child(2) { width: 19%; } .cp-table th:nth-child(3) { width: 12%; } .cp-table th:nth-child(5) { width: 13%; } .cp-table th:nth-child(6) { width: 13%; } .cp-table th:nth-child(7) { width: 84px; }
+}
+@media (max-width: 700px) {
+  /* a short name stands beside its flag, a long one goes below it and keeps the full width */
+  .cp-head { flex-wrap: wrap; gap: 18px; margin: 14px 0 24px; } .cp-head > :last-child { flex: 1 1 auto; max-width: 100%; } .cp-sub { width: 0; min-width: 100%; }
+  .cp-head h1 { font-size: 38px; } .cp-sub { margin-top: 8px; font-size: 16px; }
+  .cp-flag, .cp-badge { width: 88px; height: 64px; border-radius: 16px; }
+  .cp-actions .s-btn { padding-block: 12px; }
+  .cp-toc { margin-top: 34px; } .cp-toc ul { gap: 12px; } .cp-toc a { padding: 8px 15px; font-size: 15px; }
+  .cp-issuer h2, .cp-more h2, .cp-region h2, .static-countries h2 { font-size: 30px; }
+  .cp-issuer h2 .cp-era { display: block; margin: 8px 0 0; line-height: 1.3; }
+  .cp-meta { margin-top: 6px; }
+  /* Each coin: photo on the left, its facts in a column. The field names come from data-label */
+  .cp-table-wrap { padding: 6px 20px; border-radius: 26px; }
+  .cp-table, .cp-table tbody { display: block; } .cp-table thead { display: none; }
+  .cp-table tbody tr { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 18px; align-items: start; padding: 18px 0 14px; }
+  .cp-table tbody tr:first-child { background: none; }
+  .cp-table td, .cp-table td:first-child { grid-column: 2; padding: 1px 0; }
+  .cp-table td.cp-img { grid-column: 1; grid-row: 1 / span 7; width: auto; } .cp-table .cp-img img { width: 76px; height: 76px; }
+  .cp-table td[data-label]:not(.cp-name)::before { content: attr(data-label) "\00a0\00a0"; color: var(--s-label); }
+  .cp-link { text-align: left; }
+  .cp-country-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+  .cp-country-list a { padding: 8px 16px; border-radius: 24px; font-size: 15px; }
+}
+@media (max-width: 360px) { .cp-head h1 { font-size: 33px; } .cp-actions .s-btn { padding-inline: 14px; font-size: 15px; text-wrap: balance; } .cp-country-list { gap: 14px 12px; } .cp-country-list a { gap: 8px; padding-inline: 13px; } }

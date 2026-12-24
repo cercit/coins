@@ -29,6 +29,7 @@
     render();
   }).catch(function (e) {
     app.innerHTML = '<div class="empty">Could not load the collection.<br>' + esc(e) + '</div>';
+    shown();
   });
 
   window.addEventListener('hashchange', render);
@@ -85,6 +86,9 @@
     'india-five-rupees': 'india.html',
   };
 
+  // The page is there: the country list below it may show (index.html, data-boot)
+  function shown() { delete document.documentElement.dataset.boot; }
+
   function render() {
     if (!DATA) return;
     var r = route();
@@ -114,11 +118,13 @@
     } else {
       renderHome();
     }
+    shown();
     window.scrollTo(0, 0);
   }
 
   function notFound() {
     app.innerHTML = '<div class="empty">That page isn’t in the cabinet. <a href="#/">Back to all countries</a>.</div>';
+    shown();
   }
 
   /* ---------------- home ---------------- */
@@ -130,7 +136,9 @@
 
   function renderHome() {
     app.innerHTML =
-      '<section class="hero">' + guilloche() +
+      '<section class="hero">' +
+        '<div class="s-dial hero-dial" aria-hidden="true"><div class="s-dial-disc">' + guilloche() + '</div>' +
+        '<svg class="s-dial-arc" viewBox="0 0 160 160" focusable="false"><circle cx="80" cy="80" r="69" pathLength="100"/></svg></div>' +
         '<h1>A cabinet of <em>' + DATA.totalCoins + '</em> coins</h1>' +
         '<p>Collected by hand and catalogued one at a time, from ' + DATA.countryCount +
         ' countries and ' + DATA.issuerCount + ' separate issuing authorities. Open a drawer to begin.</p>' +
@@ -139,6 +147,7 @@
       '<div class="section-title"><h2>Exhibition</h2><span class="count">now on show</span></div>' +
       '<div class="gallery-cards" id="home-exhibits"><div class="empty">Loading the gallery…</div></div>';
 
+    wireTabs();
     renderCollectionMap(DATA.countries);
     loadExhibition(function (ex) {
       var box = document.getElementById('home-exhibits');
@@ -158,6 +167,7 @@
       '</header>' +
       countriesSectionMarkup();
     wireHomeControls();
+    wireTabs();
     updateGrid();
   }
 
@@ -190,11 +200,16 @@
     each('.chip', function (btn) {
       btn.addEventListener('click', function () {
         state.region = btn.getAttribute('data-region');
-        each('.chip', function (b) { b.classList.toggle('active', b === btn); });
+        each('.chip', function (b) { b.classList.toggle('active', b === btn); b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
         updateGrid();
       });
     });
   }
+
+  // The raised pill that slides along a row of tabs (soft.js). render() rebuilds
+  // the page, so new rows are handed over here; if soft.js is not in yet, it
+  // finds them itself when it starts.
+  function wireTabs() { if (window.softSeg) each('[data-seg]', window.softSeg); }
 
   /* ---------------- collection world map ---------------- */
 
@@ -218,8 +233,8 @@
         '<div><p class="eyebrow">Geographic cabinet</p><h2 id="map-title">Explore the collection by map</h2></div>' +
         '<p>Brighter countries hold more coins. Select a country to open its issuing authorities.</p>' +
       '</div>' +
-      '<div class="map-views" role="group" aria-label="Zoom the map to a region">' + views + '</div>' +
-      '<div class="map-frame" id="collection-map" aria-busy="true"><p class="map-loading">Loading collection map…</p></div>' +
+      '<div class="map-views s-seg" data-seg role="group" aria-label="Zoom the map to a region">' + views + '</div>' +
+      '<div class="map-frame" id="collection-map" data-view="World" aria-busy="true"><p class="map-loading">Loading collection map…</p></div>' +
       legend +
       '<div class="map-region-list" id="map-region-list" hidden>' +
         '<p class="map-region-list-title" id="map-region-list-title"></p>' +
@@ -279,30 +294,30 @@
         e.preventDefault();
         location.hash = '#/c/' + c.slug;
       });
-      link.addEventListener('pointerenter', function (e) { showTip(frame, tip, c, e); });
-      link.addEventListener('pointermove', function (e) { showTip(frame, tip, c, e); });
+      link.addEventListener('pointerenter', function (e) { showTip(tip, c, e); });
+      link.addEventListener('pointermove', function (e) { showTip(tip, c, e); });
       link.addEventListener('pointerleave', function () { hideTip(tip); });
-      link.addEventListener('focus', function () { focusTip(frame, tip, c, path); });
+      link.addEventListener('focus', function () { focusTip(tip, c, path); });
       link.addEventListener('blur', function () { hideTip(tip); });
     });
   }
 
   // On keyboard focus there's no cursor to anchor the tooltip, so centre it on
   // the focused country's shape instead.
-  function focusTip(frame, tip, c, path) {
+  function focusTip(tip, c, path) {
     if (!tip) return;
     var pr = path.getBoundingClientRect();
-    var fr = frame.getBoundingClientRect();
+    var fr = tip.parentNode.getBoundingClientRect();
     tip.textContent = c.label + ' · ' + c.count + ' coin' + (c.count === 1 ? '' : 's');
     tip.style.left = (pr.left + pr.width / 2 - fr.left) + 'px';
     tip.style.top = (pr.top + pr.height / 2 - fr.top) + 'px';
     tip.setAttribute('data-show', '1');
   }
 
-  function showTip(frame, tip, c, e) {
+  function showTip(tip, c, e) {
     if (!tip) return;
     tip.textContent = c.label + ' · ' + c.count + ' coin' + (c.count === 1 ? '' : 's');
-    var r = frame.getBoundingClientRect();
+    var r = tip.parentNode.getBoundingClientRect();
     tip.style.left = (e.clientX - r.left) + 'px';
     tip.style.top = (e.clientY - r.top) + 'px';
     tip.setAttribute('data-show', '1');
@@ -322,6 +337,7 @@
           b.classList.toggle('active', on);
           b.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
+        frame.setAttribute('data-view', btn.getAttribute('data-view'));
         tweenViewBox(svg, vb);
         renderRegionList(btn.getAttribute('data-view'));
       });
@@ -492,7 +508,7 @@
 
     html += '<div class="tray-bar">' +
       '<div class="section-title tray-title"><h2>The coins</h2><span class="count">' + issuer.count + '</span></div>' +
-      '<div class="sorts" role="group" aria-label="Arrange coins">' +
+      '<div class="sorts s-seg" data-seg role="group" aria-label="Arrange coins">' +
       sortBtn('series', 'By ruler') + sortBtn('denomination', 'By denomination') + sortBtn('year', 'By year') +
       '</div></div>';
 
@@ -500,12 +516,15 @@
 
     app.innerHTML = html;
 
+    wireTabs();
     each('.sort-btn', function (b) {
       b.addEventListener('click', function () { state.sort = b.getAttribute('data-sort'); render(); });
     });
     each('.coin-stage', function (stage) {
       if (stage.getAttribute('data-flip') !== '1') return;
-      stage.addEventListener('click', function () { stage.closest('.coin-card').classList.toggle('flipped'); });
+      var flip = function () { stage.closest('.coin-card').classList.toggle('flipped'); };
+      stage.addEventListener('click', flip);
+      stage.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
     });
   }
 
@@ -564,7 +583,7 @@
 
   function coinCard(c) {
     var stage = c.hasImage
-      ? '<div class="coin-stage" data-flip="1" title="Click to flip">' +
+      ? '<div class="coin-stage" data-flip="1" title="Click to flip" tabindex="0" role="button" aria-label="Flip ' + esc(c.denomination + ', ' + c.year) + '">' +
         '<div class="coin-flip">' +
         '<div class="coin-face front"><img loading="lazy" src="' + c.front + '" alt="' + esc(c.denomination) + ', obverse"></div>' +
         '<div class="coin-face back"><img loading="lazy" src="' + c.back + '" alt="' + esc(c.denomination) + ', reverse"></div>' +
@@ -615,6 +634,7 @@
   function renderExhibition(r) {
     app.innerHTML = '<div class="empty">Opening the exhibition…</div>';
     loadExhibition(function (ex) {
+      shown();
       if (!ex) return void (app.innerHTML = '<div class="empty">The exhibition could not be loaded. <a href="#/">Back to the cabinet</a>.</div>');
       var series = r.series && ex.series.filter(function (s) { return s.slug === r.series; })[0];
       if (!series) return renderExhibitionIndex(ex);
@@ -685,7 +705,7 @@
         '<p class="gallery-card-dates">' + esc(item.years || '') + '</p>' +
         (item.lede ? '<p class="gallery-card-lede">' + esc(item.lede) + '</p>' : '') +
         '<p class="gallery-card-meta"><b>' + coins.length + '</b> objects · <b>' + countDesigns(ex, coins) + '</b> designs</p>' +
-        '<span class="gallery-card-cta">Enter the gallery →</span>' +
+        '<span class="gallery-card-cta">Enter the gallery <span class="s-disc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>' +
       '</div></a>';
   }
 
@@ -698,8 +718,8 @@
       '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>' +
       '<input type="text" id="search-input" placeholder="Search countries or issuers…" value="' + esc(state.query) + '" autocomplete="off">' +
       '</div>' +
-      '<div class="chips">' + REGION_ORDER.map(function (reg) {
-        return '<button class="chip' + (state.region === reg ? ' active' : '') + '" data-region="' + esc(reg) + '">' + esc(reg) + '</button>';
+      '<div class="chips s-seg" data-seg role="group" aria-label="Region">' + REGION_ORDER.map(function (reg) {
+        return '<button class="chip' + (state.region === reg ? ' active' : '') + '" aria-pressed="' + (state.region === reg) + '" data-region="' + esc(reg) + '">' + esc(reg) + '</button>';
       }).join('') + '</div>' +
       '</div>' +
       '<div class="section-title"><h2>Countries</h2><span class="count" id="grid-count"></span></div>' +

@@ -5,7 +5,8 @@
 //   country/index.html          A–Z list of every country page
 //   country/{slug}/index.html   one page per country, coins listed in the HTML
 //   index.html                  the static country list between the
-//                               <!-- country-list:start/end --> markers
+//                               <!-- country-list:start/end --> markers, and the
+//                               title between <!-- home-title:start/end -->
 //   sitemap.xml                 real URLs only (no #/ fragments)
 //
 // Run after build-data:  node scripts/build-country-pages.js
@@ -20,7 +21,7 @@ const SITE = 'https://samsm.vercel.app/coins/';
 const PERSON = 'https://samsm.vercel.app/#person';
 const WEBSITE = SITE + '#website';
 const OG_IMAGE = SITE + 'assets/og-cover.png';
-const CSS_VERSION = '2';
+const CSS_VERSION = '3';
 
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/collection.json'), 'utf8'));
 
@@ -100,7 +101,7 @@ countries.forEach(c => {
 function head(o) {
   return `<!doctype html>
 <html lang="en">
-<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<head><script async src="https://samsm.vercel.app/assets/gtm.js?v=51"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(o.title)}</title>
@@ -116,25 +117,17 @@ function head(o) {
 <meta name="twitter:title" content="${esc(o.title)}">
 <meta name="twitter:description" content="${esc(o.description)}">
 <meta name="twitter:image" content="${esc(o.image || OG_IMAGE)}">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23161310%22 stroke=%22%23c9a15a%22 stroke-width=%226%22/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23e7e5e1%22 stroke=%22%23ff5a36%22 stroke-width=%226%22/></svg>">
+<script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
+<link rel="stylesheet" href="https://samsm.vercel.app/assets/fonts.css">
+<link rel="stylesheet" href="https://samsm.vercel.app/assets/soft.css?v=51">
 <link rel="stylesheet" href="${o.base}assets/style.css?v=${CSS_VERSION}">
 <link rel="stylesheet" href="${o.base}assets/country.css?v=${CSS_VERSION}">
-<script>
-(function(){
-  try {
-    var t = localStorage.getItem('sameer-portfolio-theme');
-    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
-  } catch (e) {}
-})();
-</script>
 <script type="application/ld+json">${JSON.stringify(o.jsonld)}</script>
 </head>
 <body class="static-page">
 
-<script src="https://samsm.vercel.app/assets/frame.js?v=2" data-site="coins"></script>
+<script src="https://samsm.vercel.app/assets/frame.js?v=51" data-site="coins"></script>
 `;
 }
 
@@ -152,7 +145,7 @@ function foot() {
 
 function crumbs(items) {
   return '<nav class="crumbs" aria-label="Breadcrumb">' + items.map((it, i) =>
-    (i ? '<span class="sep" aria-hidden="true">/</span>' : '') +
+    (i ? '<span class="crumb-sep" aria-hidden="true">/</span>' : '') +
     (it.href ? '<a href="' + it.href + '">' + esc(it.label) + '</a>' : '<span aria-current="page">' + esc(it.label) + '</span>')
   ).join('') + '</nav>';
 }
@@ -166,8 +159,8 @@ function breadcrumbLd(id, items) {
 
 function flagImg(c, base, size) {
   const h = Math.round(size * .75);
-  if (c.iso2) return '<img class="cp-flag" src="https://flagcdn.com/w160/' + esc(c.iso2) + '.png" alt="Flag of ' + esc(c.label) + '" width="' + size + '" height="' + h + '">';
-  if (c.localFlag) return '<img class="cp-flag" src="' + base + esc(c.localFlag) + '" alt="Flag of ' + esc(c.label) + '" width="' + size + '" height="' + h + '">';
+  if (c.iso2) return '<span class="cp-flag s-window"><img src="https://flagcdn.com/w160/' + esc(c.iso2) + '.png" alt="Flag of ' + esc(c.label) + '" width="' + size + '" height="' + h + '"></span>';
+  if (c.localFlag) return '<span class="cp-flag s-window"><img src="' + base + esc(c.localFlag) + '" alt="Flag of ' + esc(c.label) + '" width="' + size + '" height="' + h + '"></span>';
   return '<span class="cp-badge" aria-hidden="true">' + esc(c.badge || (c.issuers[0] && c.issuers[0].badge) || c.label.slice(0, 2).toUpperCase()) + '</span>';
 }
 
@@ -200,10 +193,11 @@ function coinTable(authority, c, base, counter) {
     '<tbody>' + sorted.map(coin => coinRow(coin, c, base, counter.n++ < 4)).join('') + '</tbody></table></div>';
 }
 
-function authorityBlock(a, c, base, counter, showHeading) {
+// The heading is one step below what stands above it: the issuer's h2, or the page's h1.
+function authorityBlock(a, c, base, counter, showHeading, tag) {
   const title = [a.label, a.era && '(' + a.era + ')'].filter(Boolean).join(' ');
   return '<section class="cp-authority">' +
-    (showHeading ? '<h3>' + esc(title) + ' <span class="cp-count">' + plural(a.count, 'coin', 'coins') + '</span></h3>' : '') +
+    (showHeading ? '<' + tag + '>' + esc(title) + ' <span class="cp-count">' + plural(a.count, 'coin', 'coins') + '</span></' + tag + '>' : '') +
     coinTable(a, c, base, counter) + '</section>';
 }
 
@@ -218,7 +212,7 @@ function issuerBlock(i, c, base, counter, multi) {
   } else if (i.currencies && i.currencies.length) {
     html += '<p class="cp-meta">Currency: ' + esc(i.currencies.join(', ')) + '</p>';
   }
-  html += i.authorities.map(a => authorityBlock(a, c, base, counter, showAuth)).join('');
+  html += i.authorities.map(a => authorityBlock(a, c, base, counter, showAuth, multi ? 'h3' : 'h2')).join('');
   return html + '</section>';
 }
 
@@ -276,7 +270,7 @@ function countryPage(c) {
   const stories = STORIES[c.slug] || [];
 
   let body = '<main class="wrap cp-main">' +
-    crumbs([{ label: 'World of Coins', href: base }, { label: 'Countries', href: base + 'country/' }, { label: c.label }]) +
+    // no second path here: the buttons in the top bar show it, and Google reads it from the structured data
     '<header class="cp-head">' + flagImg(c, base, 96) +
       '<div><h1>' + esc(c.label) + ' coins</h1>' +
       '<p class="cp-sub">' + plural(c.count, 'coin', 'coins') + (span ? ' · ' + span : '') +
@@ -285,8 +279,8 @@ function countryPage(c) {
   if (c.speciality && c.speciality.length) {
     body += '<div class="cp-intro">' + c.speciality.map(p => '<p>' + esc(p) + '</p>').join('') + '</div>';
   }
-  body += '<p class="cp-actions"><a class="cp-btn" href="' + base + '#/c/' + esc(c.slug) + '">See the coins up close, front and back</a>' +
-    stories.map(s => '<a class="cp-btn cp-btn-ghost" href="' + base + s.href + '">' + esc(s.label) + '</a>').join('') + '</p>';
+  body += '<p class="cp-actions"><a class="s-btn s-btn-main" href="' + base + '#/c/' + esc(c.slug) + '">See the coins up close, front and back</a>' +
+    stories.map(s => '<a class="s-btn" href="' + base + s.href + '">' + esc(s.label) + '</a>').join('') + '</p>';
   if (multi) {
     body += '<nav class="cp-toc" aria-label="Issuers"><h2 class="cp-toc-title">Issuers</h2><ul>' +
       c.issuers.map(i => '<li><a href="#' + esc(i.slug) + '">' + esc(i.label) + ' <span>' + i.count + '</span></a></li>').join('') +
@@ -342,10 +336,9 @@ function countryIndex() {
     ],
   };
   const body = '<main class="wrap cp-main">' +
-    crumbs([{ label: 'World of Coins', href: base }, { label: 'Countries' }]) +
     '<header class="cp-head"><div><h1>Coins by country</h1>' +
     '<p class="cp-sub">' + plural(countries.length, 'country', 'countries') + ', grouped by region</p></div></header>' +
-    '<p class="cp-actions"><a class="cp-btn" href="' + base + '">Explore them on the world map</a></p>' +
+    '<p class="cp-actions"><a class="s-btn s-btn-main" href="' + base + '">Explore them on the world map</a></p>' +
     regionGroups().map(g =>
       '<section class="cp-region"><h2>' + esc(g.region) + '</h2><ul class="cp-country-list">' +
       g.items.map(c => '<li><a href="' + c.url + '/">' + esc(c.label) + ' <span>' + c.count + '</span></a></li>').join('') +
@@ -354,7 +347,17 @@ function countryIndex() {
   return head({ title, description, url, base, jsonld }) + body + foot();
 }
 
-/* ---------------- hub list (inside index.html) ---------------- */
+/* ---------------- hub title and list (inside index.html) ---------------- */
+
+// The same title app.js draws in renderHome(), so the page has its h1 before any script runs.
+function hubTitle() {
+  return '<!-- home-title:start (generated by scripts/build-country-pages.js) -->\n' +
+    '<section class="hero">\n' +
+    '  <div class="s-dial hero-dial" aria-hidden="true"><div class="s-dial-disc"></div></div>\n' +
+    '  <h1>A cabinet of <em>' + data.totalCoins + '</em> coins</h1>\n' +
+    '  <p>Collected by hand and catalogued one at a time, from ' + data.countryCount + ' countries and ' + data.issuerCount + ' separate issuing authorities. Open a drawer to begin.</p>\n' +
+    '</section>\n<!-- home-title:end -->';
+}
 
 function hubList() {
   return '<!-- country-list:start (generated by scripts/build-country-pages.js) -->\n' +
@@ -385,26 +388,32 @@ function sitemap() {
 
 /* ---------------- write ---------------- */
 
+// Line endings like the ones of this file, so a rebuild changes nothing else.
+const EOL = fs.readFileSync(__filename, 'utf8').includes('\r\n') ? '\r\n' : '\n';
+function write(file, text) { fs.writeFileSync(file, text.replace(/\r?\n/g, EOL)); }
+
 const outDir = path.join(ROOT, 'country');
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
-fs.writeFileSync(path.join(outDir, 'index.html'), countryIndex());
+write(path.join(outDir, 'index.html'), countryIndex());
 countries.forEach(c => {
   fs.mkdirSync(path.join(outDir, c.url), { recursive: true });
-  fs.writeFileSync(path.join(outDir, c.url, 'index.html'), countryPage(c));
+  write(path.join(outDir, c.url, 'index.html'), countryPage(c));
 });
 
 // slug map for app.js (ISO2/site slug -> page folder)
-fs.writeFileSync(path.join(ROOT, 'data/country-pages.json'),
+write(path.join(ROOT, 'data/country-pages.json'),
   JSON.stringify(Object.fromEntries(countries.map(c => [c.slug, c.url])), null, 0) + '\n');
 
 const indexPath = path.join(ROOT, 'index.html');
 let index = fs.readFileSync(indexPath, 'utf8');
-const re = /<!-- country-list:start[\s\S]*?<!-- country-list:end -->/;
-if (!re.test(index)) throw new Error('index.html is missing the country-list markers');
-index = index.replace(re, hubList());
-fs.writeFileSync(indexPath, index);
+[['country-list', hubList()], ['home-title', hubTitle()]].forEach(([mark, html]) => {
+  const re = new RegExp('<!-- ' + mark + ':start[\\s\\S]*?<!-- ' + mark + ':end -->');
+  if (!re.test(index)) throw new Error('index.html is missing the ' + mark + ' markers');
+  index = index.replace(re, () => html);
+});
+write(indexPath, index);
 
-fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap());
+write(path.join(ROOT, 'sitemap.xml'), sitemap());
 
 console.log('Wrote ' + countries.length + ' country pages + country/index.html, updated index.html and sitemap.xml');

@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en">
-<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<head><script async src="https://samsm.vercel.app/assets/gtm.js?v=51"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>World Map SVG with India's Complete Borders</title>
-<meta name="description" content="Free world map SVG with India's full official borders (Aksai Chin, PoK, Arunachal Pradesh, Andaman and Nicobar, Lakshadweep). No labels, ISO-coded paths, Robinson projection, public domain.">
+<meta name="description" content="Free world map SVG with India's full official borders, from Aksai Chin and PoK to Lakshadweep. No labels, ISO-coded paths, Robinson projection, public domain.">
 <meta name="keywords" content="world map svg, india map correct borders, india complete map, official india borders, aksai chin, pakistan occupied kashmir, arunachal pradesh, natural earth, robinson projection, iso 3166, blank world map, free svg map">
 <link rel="canonical" href="https://samsm.vercel.app/coins/world-map-svg-india-complete/">
 <meta property="og:type" content="website">
@@ -19,34 +19,52 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Dataset","name":"World Map SVG with India's Complete Borders","description":"Free, public-domain, text-free world map SVG in which India is drawn with its official borders (Aksai Chin, Pakistan-occupied Kashmir, Arunachal Pradesh, Andaman and Nicobar Islands, Lakshadweep). Countries carry ISO 3166-1 alpha-2 codes; Robinson projection.","license":"https://creativecommons.org/publicdomain/zero/1.0/","creator":{"@type":"Person","name":"Sameer Shreenivas Mittimani","url":"https://github.com/cercit"},"url":"https://samsm.vercel.app/coins/world-map-svg-india-complete/","keywords":["world map svg","india complete borders","aksai chin","arunachal pradesh","natural earth","robinson projection","iso 3166"],"isBasedOn":"https://www.naturalearthdata.com"}
 </script>
+<script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
+<link rel="stylesheet" href="https://samsm.vercel.app/assets/fonts.css">
+<link rel="stylesheet" href="https://samsm.vercel.app/assets/soft.css?v=51">
+<script defer src="https://samsm.vercel.app/assets/soft.js?v=51"></script>
 <style>
-  :root { --bg:#0d1611; --land:#2a2624; --border:#14100d; --hi:#efd07b; --accent:#c69a49; --ink:#ece6de; --dim:#9fb0a4; }
+  :root { --font: 'DM Sans', Arial, sans-serif; --land: #cfc9c2; --hover: #aa9284; }
+  [data-theme=dark] { --land: #35363d; --hover: #7b665e; }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 60px; }
-  h1 { font-size: clamp(1.5rem, 4vw, 2.2rem); margin: 0 0 6px; }
-  p.lede { color: var(--dim); margin: 0 0 20px; max-width: 70ch; }
-  .controls { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
-  button { font: inherit; padding:6px 14px; border-radius:999px; border:1px solid #3a4a40; background:#16211b; color:var(--dim); cursor:pointer; }
-  button.active { background:var(--hi); border-color:var(--hi); color:#171112; font-weight:600; }
-  #map { border:1px solid var(--border); border-radius:12px; overflow:hidden; background:var(--bg); }
-  #map svg { width:100%; height:auto; display:block; }
-  .map-countries path { fill:var(--land); stroke:var(--border); stroke-width:.5; transition: fill .15s; }
-  .map-countries path[data-iso="in"] { fill:var(--hi); }
-  .map-countries path:hover { fill:var(--accent); cursor:pointer; }
-  a { color: var(--hi); }
-  footer { margin-top:18px; color:var(--dim); font-size:.85rem; }
+  html { background: var(--s-bg); }
+  body { margin: 0; overflow-x: clip; background: var(--s-bg); color: var(--s-ink); font: 18px/1.65 var(--font); -webkit-font-smoothing: antialiased; }
+  .wrap { width: min(1240px, calc(100% - 96px)); margin: 0 auto; padding: 56px 0 100px; }
+  h1 { margin: 0; font-size: 56px; line-height: 1.06; letter-spacing: -.045em; text-wrap: balance; }
+  p.lede { max-width: 820px; margin: 20px 0 32px; text-wrap: pretty; color: var(--s-ink-2); }
+  strong { color: var(--s-ink); }
+  code { padding: 1px 7px 2px; border-radius: 9px; box-shadow: var(--s-in-1); font: 15px/1.5 ui-monospace, Consolas, monospace; color: var(--s-ink); }
+  a { font-weight: 600; color: var(--s-ink); text-decoration: underline; text-decoration-color: var(--s-off); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  a:hover { color: var(--s-accent-ink); }
+  a:focus-visible { outline: var(--s-focus); outline-offset: 4px; border-radius: 8px; }
+  .controls { margin-bottom: 28px; min-height: 50px; }
+  /* the pressed frame: its shade lies over the map, so it is drawn last */
+  #map { position: relative; display: grid; place-items: center; overflow: hidden; aspect-ratio: 2000 / 880; border-radius: var(--s-r-xl); color: var(--s-label); }
+  #map::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--s-in-3); pointer-events: none; }
+  #map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .map-countries path { fill: var(--land); stroke: var(--s-bg); stroke-width: .8; transition: fill .2s ease; }
+  .map-countries path:hover { fill: var(--hover); cursor: pointer; }
+  .map-countries path[data-iso="in"] { fill: var(--s-accent); }
+  footer { max-width: 820px; margin-top: 28px; font-size: 15px; color: var(--s-label); }
+  footer a { display: inline-block; padding-block: 4px; color: var(--s-ink-2); }
+  @media (max-width: 1000px) { .wrap { width: calc(100% - 56px); } h1 { font-size: 46px; } }
+  @media (max-width: 700px) {
+    body { font-size: 17px; } .wrap { width: calc(100% - 36px); padding-top: 34px; } h1 { font-size: 38px; }
+    .controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 28px; } .controls > button { min-height: 46px; padding: 0 6px; }
+    #map { border-radius: 24px; } #map[data-view]:not([data-view=World]) { aspect-ratio: 1; }
+  }
+  @media (max-width: 380px) { h1 { font-size: 33px; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>World Map SVG — India Complete</h1>
+  <h1>World Map SVG&nbsp;— India Complete</h1>
   <p class="lede">A free, text-free world map where <strong>India is drawn with its full official borders</strong>
     (Jammu&nbsp;&amp; Kashmir, Aksai Chin, PoK and Arunachal Pradesh). Every country is an ISO-coded
     <code>&lt;path&gt;</code>. India is highlighted below; hover any country. See the
     <a href="README.md">README</a> to use it in your own project.</p>
 
-  <div class="controls" id="views" role="group" aria-label="Zoom to a region"></div>
+  <div class="controls s-seg" data-seg id="views" role="group" aria-label="Zoom to a region"></div>
   <div id="map" aria-busy="true">Loading map…</div>
 
   <footer>
@@ -66,9 +84,11 @@
     var bar = document.getElementById('views');
     VIEWS.forEach(function (v, i) {
       var b = document.createElement('button');
-      b.textContent = v; if (i === 0) b.className = 'active';
+      b.type = 'button'; b.textContent = v; if (i === 0) b.className = 'active';
+      b.setAttribute('aria-pressed', String(i === 0));
       b.onclick = function () {
-        [].forEach.call(bar.children, function (c) { c.className = c === b ? 'active' : ''; });
+        [].forEach.call(bar.children, function (c) { if (c.tagName !== 'BUTTON') return; c.className = c === b ? 'active' : ''; c.setAttribute('aria-pressed', String(c === b)); });
+        box.setAttribute('data-view', v);
         if (regions[v]) svg.setAttribute('viewBox', regions[v]);
       };
       bar.appendChild(b);
