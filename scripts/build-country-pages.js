@@ -103,6 +103,8 @@ function head(o) {
 <html lang="en">
 <head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
 <meta charset="utf-8">
+<meta name="author" content="Sameer Shreenivas Mittimani">
+<meta name="copyright" content="© 2026-2027 Sameer Shreenivas Mittimani. All rights reserved. Photos, logos, quotes and work by other people belong to them.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(o.title)}</title>
 <meta name="description" content="${esc(o.description)}">
